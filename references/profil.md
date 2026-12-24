@@ -28,7 +28,7 @@ Baju boleh berganti sesuai cerita, asal warna utamanya tetap merah untuk Krisna 
 
 - Ceritanya bebas, tidak harus soal utang. Selalu tawarkan banyak ide dari berbagai jenis sebelum menulis naskah.
 - **Kucing oren** nyempil di setiap episode, tempatnya berganti-ganti, tidak pernah dibahas tokoh.
-- **Freeze frame** satu kali per episode, dengan tulisan tangan yang iseng.
+- Freeze frame tidak dipakai, kecuali pengguna memintanya.
 - Caption: hanya kata yang sedang diucapkan yang kuning, ukuran kecil (68).
 - Kamera pembuka lebar: badan tokoh utuh dengan ruang di sekelilingnya. Dekat hanya untuk momen lucu atau kaget.
 - Suara dibuat otomatis lewat Speko. Kalau terpaksa manual: satu kotak teks per tokoh, satu file per tokoh.

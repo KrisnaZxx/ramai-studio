@@ -118,7 +118,7 @@ Ciri kanal: satu kucing oren nyempil di setiap episode, dan penonton mencarinya.
 
 `"beku": { "teks": "belum tau apa-apa" }` di adegan dialog: setelah kalimatnya selesai, gambar berhenti 1,7 detik, memucat, muka pengucap dilingkari spidol, dan muncul tulisan tangan. Opsional: `tokoh` (yang dilingkari, bila bukan pengucap) dan `lama`.
 
-- **Satu kali per episode.** Dua kali sudah terasa seperti templat.
+- **Bukan bawaan.** Pakai hanya kalau pengguna meminta, paling banyak satu kali per episode. Efek ini mudah membocorkan kejutan cerita.
 - Taruh di tempat penonton boleh tahu lebih dulu daripada tokohnya: tepat sebelum rencananya gagal, atau saat dia terlalu percaya diri. Jangan di punchline utama.
 - Teks 2-5 kata, huruf kecil, seperti komentar iseng dari teman: "belum tau apa-apa", "yang nyuruh dia sendiri", "terakhir kali dia senyum". Jangan menjelaskan ceritanya.
 - Hanya untuk shot `sedang` atau `dekat` yang memperlihatkan muka tokohnya. Hindari di adegan yang punya `tengah`, `pergi`, atau `gerak`.
