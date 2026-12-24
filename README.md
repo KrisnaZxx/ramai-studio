@@ -48,7 +48,7 @@ Ketik: **"pakai ramai-studio, aku mau bikin video"**
 
 | Jenis | Jumlah | | Jenis | Jumlah |
 |---|---|---|---|---|
-| Baju | 38 | | Barang | 43 |
+| Baju | 38 | | Barang (termasuk kucing oren) | 44 |
 | Celana dan rok | 21 | | Motif kain | 25 |
 | Sepatu | 16 | | Ekspresi | 12 |
 | Rambut | 22 | | Stelan jadi | 22 |

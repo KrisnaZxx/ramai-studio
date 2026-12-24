@@ -181,10 +181,11 @@ Dibuat otomatis oleh `scripts/lemari.cjs daftar`. Jangan diedit manual.
 | `gelang` | Gelang warna-warni | tangan, santai | #ff5d8f #ffd23f #3ec6e0 |
 | `sarung-tinju` | Sarung tinju | tangan, olahraga, lucu | #d62f3a #f7f4ee |
 
-## barang (43)
+## barang (44)
 
 | id | nama | tag | warna bawaan |
 |---|---|---|---|
+| `kucing-oren` | Kucing oren (properti set) | hewan, lucu, lokal | #f59a3c #f7f4ee #d9762a |
 | `hp` | HP | gadget | #2f6fd6 #23202b |
 | `hp-jadul` | HP jadul | gadget, lucu | #3d4b66 #c9f25a |
 | `laptop` | Laptop | gadget, kampus | #aeb6c4 #1f2a44 |

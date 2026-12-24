@@ -30,10 +30,11 @@ Hal kecil yang membuat kanal dikenali dan terasa digarap orang. Tawarkan yang be
 
 | Sentuhan | Cara membuat |
 |---|---|
-| Angka berlanjut antar-episode ("TOTAL UTANG KRISNA: Rp180.000") | adegan penutup `aksi` dengan `keterangan`; catat angkanya di `profil.md` |
+| Angka berlanjut antar-episode (misalnya "HARI KE-12 TANPA GALON") | adegan penutup `aksi` dengan `keterangan`; catat angkanya di `profil.md` |
 | Kalimat andalan tokoh yang selalu muncul di situasi berbeda | dialog |
 | Orang di latar punya cerita sendiri | tokoh tambahan dengan `posisi` z -1.6, `gerak`, dan `barang` |
-| Barang tersembunyi yang ditebak penonton | taruh lewat `tambahan.js` di tempat berbeda tiap episode |
+| Kucing oren yang nyempil (sudah jadi ciri @ramaisebelum, selalu dipasang) | `hiasan`, lihat bagian Kucing oren di `arahan.md` |
+| Barang tersembunyi lain yang ditebak penonton | `hiasan` di tempat berbeda tiap episode |
 | Freeze frame dengan coretan ("3 detik sebelum sadar") | `tambahan.js` bagian `atas` |
 | Kostum yang berubah mengikuti nasib tokoh | `ganti` |
 | Akhir yang menyambung ke awal, atau ke episode berikutnya | naskah |

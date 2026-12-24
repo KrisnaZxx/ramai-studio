@@ -28,6 +28,7 @@ Tiap adegan adalah satu kalimat dialog (`tokoh` + `teks`) atau satu momen tanpa 
 | `pose` | `{ "krisna": { "ka": "angkat" } }`: diam, pegang, tunjuk, angkat, lambai, telepon, pinggang, jinjing, atau `[x, z]`. `null` = otomatis |
 | `barang` | `{ "nanda": { "ka": { "id": "hp" } } }`; `ki`/`ka` = kiri/kanan di layar; `null` melepas |
 | `ganti` | `{ "krisna": { "topi": "helm-ojol", "baju": "jaket-ojol" } }` ganti kostum |
+| `hiasan` | barang yang ditaruh di lokasi: `[{ "id": "kucing-oren", "pose": "tidur", "di": [x, y, z], "putar": 0.3, "skala": 1 }]`. Berlaku sampai pindah latar atau diisi lagi; `[]` mengosongkan |
 | `posisi` | `{ "krisna": [x, z, putar] }`. x -2..2, z 0; `putar` opsional (0 = menghadap kamera) |
 | `gerak` | `{ "krisna": { "ke": [x, z] atau [[x,z],[x,z]], "cara": "jalan" atau "lari", "lama": 0.8, "lalu": "hilang" } }` |
 | `pintu` | 1 buka, 0 tutup (kamar-kos, ruang-tamu, rumah-sakit). Pintu kamar-kos di sekitar `[-2.95, -3.2]`, ruang-tamu `[2.95, -3.2]` |
@@ -102,6 +103,15 @@ Semua efek dan musik berasal dari rekaman dan alat musik asli di `assets/suara/`
 **Efek milik pengguna:** kalau pengguna mengirim file suara (misalnya efek khas kanalnya), simpan di `efek-saya/<nama>.mp3` atau `musik-saya/<nama>.mp3` di folder proyek, lalu panggil dengan nama itu. Kerasnya disamakan otomatis. Ingatkan sekali kalau file itu potongan lagu, film, atau meme milik orang lain, karena bisa kena klaim hak cipta.
 
 Mengubah suara saja tidak perlu render gambar lagi: `susun` lalu `node render.cjs` selesai dalam hitungan detik.
+
+## Kucing oren
+
+Ciri kanal: satu kucing oren nyempil di setiap episode, dan penonton mencarinya. Pasang lewat `hiasan`, pose `duduk`, `tidur`, atau `berdiri`. Ekor, kepala, dan kedipannya bergerak sendiri.
+
+- Tempatnya **berbeda tiap episode** dan boleh berpindah antar-adegan, seolah dia punya cerita sendiri. Jangan pernah dibahas dalam dialog.
+- Terlihat tapi tidak mencolok: di sela dua tokoh, di atas barang, atau di pinggir layar. Jangan menutupi wajah atau caption, dan jangan tertutup penuh oleh tokoh di shot lebar.
+- Titik yang aman pada shot berdua: `[±2.3, 0, -1.6]` di lantai, atau `[0, y, -2.5]` di atas barang. Tiga tokoh: sela di x ±0.95. Contoh tinggi: atas etalase warteg y 3.0, bangku warteg y 0.77 (z -1.35).
+- Selalu cek di cuplikan.
 
 ## Resep
 

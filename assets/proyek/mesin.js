@@ -10,12 +10,13 @@ const nama = Object.keys(EP.tokoh), K = {}, dasar = {}; for (const n of nama) { 
 const cek = (n, di) => { if (!K[n]) throw new Error(`${di}: tokoh "${n}" tidak ada. Pilihan: ${nama.join(', ')}`); return n; };
 
 // ---------- susun keadaan per segmen ----------
-const SEG = [], SHOT = [], LATAR = {}; let st = { latar: null, tampak: [], pos: {}, eks: {}, lirik: {}, pose: {}, slot: {}, pintu: 0 };
+const SEG = [], SHOT = [], LATAR = {}; let st = { hiasan: [], latar: null, tampak: [], pos: {}, eks: {}, lirik: {}, pose: {}, slot: {}, pintu: 0 };
 const PER_TOKOH = { ekspresi: 'eks', lirik: 'lirik', pose: 'pose' };
 const tata = l => l.length === 1 ? [0] : l.length === 2 ? [-.97, .97] : l.map((_, i) => (i - (l.length - 1) / 2) * 1.85);
 function terapkan(e, di, bicara) {
   const b = { ...salin(st), gerak: null, guncang: !!e.guncang, pintu0: st.pintu };
-  if (e.latar) { b.latar = typeof e.latar === 'string' ? { id: e.latar } : e.latar; b.tampak = (e.hadir || (st.tampak.length ? st.tampak : nama)).map(n => cek(n, di)); b.pos = {}; const u = tata(b.tampak); b.tampak.forEach((n, i) => { b.pos[n] = [u[i], 0, null]; }); b.pose = {}; b.pintu = b.pintu0 = 0; b.lirik = {}; }
+  if (e.latar) { b.latar = typeof e.latar === 'string' ? { id: e.latar } : e.latar; b.tampak = (e.hadir || (st.tampak.length ? st.tampak : nama)).map(n => cek(n, di)); b.pos = {}; const u = tata(b.tampak); b.tampak.forEach((n, i) => { b.pos[n] = [u[i], 0, null]; }); b.pose = {}; b.pintu = b.pintu0 = 0; b.lirik = {}; b.hiasan = []; }
+  if (e.hiasan) b.hiasan = [].concat(e.hiasan).map(h => typeof h === 'string' ? { id: h } : h); for (const h of b.hiasan) if (!LACI.barang[h.id]) throw new Error(`${di}: hiasan "${h.id}" tidak ada di daftar barang`);
   for (const n of [].concat(e.muncul || [])) if (!b.tampak.includes(cek(n, di))) { b.tampak.push(n); b.pos[n] ||= [0, 0, null]; if (!e.posisi) { const u = tata(b.tampak); b.tampak.forEach((q, i) => { b.pos[q] = [u[i], 0, null]; }); } }
   if (e.hilang) b.tampak = b.tampak.filter(n => ![].concat(e.hilang).includes(n));
   for (const [k, q] of Object.entries(PER_TOKOH)) if (e[k] !== undefined) { if (typeof e[k] === 'string') { if (!bicara) throw new Error(`${di}: ${k} tanpa nama tokoh hanya untuk dialog`); b[q][bicara] = e[k]; } else for (const n in e[k]) b[q][cek(n, di)] = e[k][n]; }
@@ -23,7 +24,7 @@ function terapkan(e, di, bicara) {
   for (const n in e.posisi || {}) b.pos[cek(n, di)] = [e.posisi[n][0], e.posisi[n][1] || 0, e.posisi[n][2] ?? null];
   if (e.gerak) { b.gerak = {}; for (const n in e.gerak) { const g = e.gerak[n], ttk = [b.pos[cek(n, di)].slice(0, 2), ...(Array.isArray(g.ke[0]) ? g.ke : [g.ke])]; b.gerak[n] = { ...g, ttk }; b.pos[n] = [...ttk[ttk.length - 1], g.rot ?? null]; } }
   if (e.pintu !== undefined) b.pintu = e.pintu; if (!b.latar) throw new Error(`${di}: adegan pertama harus punya "latar"`);
-  b.kunci = JSON.stringify(b.latar); LATAR[b.kunci] ||= b.latar; st = salin({ latar: b.latar, tampak: b.tampak, pos: b.pos, eks: b.eks, lirik: b.lirik, pose: b.pose, slot: b.slot, pintu: b.pintu });
+  b.kunci = JSON.stringify(b.latar); LATAR[b.kunci] ||= b.latar; st = salin({ hiasan: b.hiasan, latar: b.latar, tampak: b.tampak, pos: b.pos, eks: b.eks, lirik: b.lirik, pose: b.pose, slot: b.slot, pintu: b.pintu });
   for (const n in b.gerak || {}) if (b.gerak[n].lalu === 'hilang') st.tampak = st.tampak.filter(q => q !== n); return b;
 }
 let akhirShot = '', nd = 0;
@@ -86,6 +87,9 @@ function tanda() { if (!EP.kanal) return; x.save(); x.globalAlpha = EP.watermark
 
 // Tokoh tidak boleh menembus dinding: di dalam ruang batasnya x -2.75..2.75 dan z > -2.6, kecuali lewat bukaan pintu atau maju melewati kamera.
 JD.segmen.forEach((g, i) => { const b = SEG[i], l = LATAR[b.kunci]; if (!l.dalam || g.bagian === 'datang' || g.bagian === 'pergi') return; for (const n in b.gerak || {}) for (const [x, z] of b.gerak[n].ttk) { const pintu = l.pintu && Math.abs(x - (l.id === 'ruang-tamu' ? 2.95 : -2.95)) < .5; if ((Math.abs(x) > 2.75 || z < -2.6) && !pintu) throw new Error(`adegan ${g.i + 1}: ${n} menembus dinding ${l.id} di [${x}, ${z}]. Untuk keluar, pakai "ke": [[x, 6], [x, 20]] (lari melewati kamera), atau lewat pintu bila latarnya punya pintu`); } });
+// Hiasan: barang atau kucing yang ditaruh di lokasi, ikut buram bersama latar saat close-up.
+const HIAS = new Map();
+function hiasi(b, l, t) { l._hias ||= []; for (const o of l._hias) o.visible = false; for (const h of b.hiasan) { const k = b.kunci + JSON.stringify(h); let o = HIAS.get(k); if (!o) { o = buatBarang({ layarKeDepan: true, ...h }); if (h.skala) o.scale.setScalar(h.skala); o.position.set(...(h.di || [2.4, 0, -1.6])); o.rotation.y = h.putar || 0; l.grup.add(o); l._hias.push(o); HIAS.set(k, o); } o.visible = true; o.traverse(m => { if (m.name === 'ekor') m.rotation.set(Math.sin(t * 2.1) * .12, 0, Math.sin(t * 2.7) * .28); if (m.name === 'kelopak') m.visible = (t + 1.3) % 3.4 < .13; if (m.name === 'kepala') m.rotation.set(0, Math.sin(t * .7) * .25, Math.sin(t * 1.1) * .05); if (m.name === 'baling') m.rotation.z = t * 17; }); } }
 SEG.forEach((b, i) => { b.urut = i; }); let latarKini;
 window.TOTAL = JD.total; window.SHOTS = SHOT.map(q => [+q.t.toFixed(2), q.j + (q.tg ? ':' + q.tg : '')]);
 const segDi = t => SEG[Math.max(0, SEG.findLastIndex(q => t >= q.t - 1e-4))], shotDi = t => Math.max(0, SHOT.findLastIndex(q => t >= q.t - 1e-4));
@@ -107,7 +111,7 @@ window.draw = t => {
 };
 function gambar(t, b, is) {
   const sh = SHOT[is], t1 = SHOT[is + 1]?.t ?? JD.total, l = LATAR[b.kunci]; if (l !== latarKini) { latarKini?.lepas(s); l.pasang(s); latarKini = l; }
-  l.gerak(t); if (l.pintu) l.pintu.rotation.y = -1.45 * (b.pintu0 + (b.pintu - b.pintu0) * halus((t - b.t) / .18)); akting(t, b); kamera(t, sh, t1, b); INS.visible = false; TAMBAHAN.tiap?.({ t, b, K, latar: l, kam, scene: s, T, shot: sh });
+  l.gerak(t); if (l.pintu) l.pintu.rotation.y = -1.45 * (b.pintu0 + (b.pintu - b.pintu0) * halus((t - b.t) / .18)); akting(t, b); hiasi(b, l, t); kamera(t, sh, t1, b); INS.visible = false; TAMBAHAN.tiap?.({ t, b, K, latar: l, kam, scene: s, T, shot: sh });
   const dekat = sh.tg || sh.j === 'insert', tampil = b.tampak.filter(n => K[n].grup.visible);
   if (!dekat) { l.grup.visible = true; s.background = l.langit; r.setSize(W, H, false); r.render(s, kam); x.drawImage(r.domElement, 0, 0, W, H); }
   else {

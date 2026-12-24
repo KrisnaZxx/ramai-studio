@@ -33,7 +33,7 @@ export const CARA = {
   rambut: id => [orang({ rambut: id }), { kotak: KEPALA }],
   topi: id => [orang({ topi: id, rambut: 'acak' }), { kotak: KEPALA }],
   aksesoris: id => { const d = L.LACI.aksesoris[id].di, lk = ['ransel', 'sayap', 'jubah'].includes(id); return [orang({ aksesoris: [id], ...(d === 'kepala' && { rambut: 'cepak' }) }), { kotak: d === 'kepala' ? KEPALA : d === 'badan' ? B(-1.05, .9, -.7, 1.05, 2.8, .5) : B(-1.1, .9, -.4, 1.1, 2.5, .4), putar: lk ? 2.7 : d === 'lenganKi' ? .9 : -.35 }]; },
-  barang: id => [naikkan(L.buatBarang({ id, layarKeDepan: true })), { putar: id === 'laptop' ? 2.7 : id === 'motor' ? -1 : id === 'hp' ? -.3 : -.45, naik: ['kasur', 'gorengan', 'seblak', 'wajan'].includes(id) ? .5 : .2, isi: .78 }],
+  barang: id => [naikkan(L.buatBarang({ id, layarKeDepan: true })), { putar: id === 'laptop' ? 2.7 : id === 'motor' ? -1 : id === 'hp' ? -.3 : id === 'kucing-oren' ? -.4 : -.45, naik: ['kasur', 'gorengan', 'seblak', 'wajan'].includes(id) ? .5 : .2, isi: .78 }],
   pola: id => [L.buatKarakter({ ...MANEKIN, baju: { id: 'kaos-polos', pola: id, warna: ['#2f6fd6', '#f7f4ee', '#ffd23f'] } }).grup, { kotak: B(-1.05, 1.1, -.5, 1.05, 2.6, .5) }],
   ekspresi: id => [orang({ rambut: 'acak', ekspresi: id }), { kotak: KEPALA, putar: 0 }],
   stelan: id => [L.buatKarakter(L.STELAN[id]).grup, { kotak: B(-1.25, 0, -.6, 1.25, 4.1, 1.2) }],

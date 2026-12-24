@@ -10,7 +10,7 @@ Profil ini milik pemilik kanal @ramaisebelum. Kalau pengguna menyebut kanal atau
 
 Konfigurasi lengkapnya ada di `assets/proyek/episode.json` (contoh episode yang sudah pernah jadi). Salin apa adanya supaya penampilannya konsisten antar-episode.
 
-- **Krisna** (cowok): hoodie merah, rambut belah tengah. Pede, banyak akal, suka ngutang, selalu punya alasan.
+- **Krisna** (cowok): hoodie merah, rambut belah tengah. Pede, banyak akal, selalu punya alasan.
 - **Nanda** (cowok): crewneck tosca berhuruf N, kupluk kuning, kacamata bulat. Polos, baik, telat sadar. Selalu dipanggil "Nanda", tidak pernah "Nan".
 
 ## Suara tetap (Speko AI)
@@ -26,6 +26,8 @@ Baju boleh berganti sesuai cerita, asal warna utamanya tetap merah untuk Krisna 
 
 ## Selera gaya
 
+- Ceritanya bebas, tidak harus soal utang. Selalu tawarkan banyak ide dari berbagai jenis sebelum menulis naskah.
+- **Kucing oren** nyempil di setiap episode, tempatnya berganti-ganti, tidak pernah dibahas tokoh.
 - Caption: hanya kata yang sedang diucapkan yang kuning, ukuran kecil (68).
 - Kamera pembuka lebar: badan tokoh utuh dengan ruang di sekelilingnya. Dekat hanya untuk momen lucu atau kaget.
 - Suara dibuat otomatis lewat Speko. Kalau terpaksa manual: satu kotak teks per tokoh, satu file per tokoh.
