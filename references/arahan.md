@@ -37,6 +37,7 @@ Tiap adegan adalah satu kalimat dialog (`tokoh` + `teks`) atau satu momen tanpa 
 | `efek` | `["piring", ["kasir", 0.9]]` (nama, detik sesudah adegan mulai) |
 | `musik` | nama musik atau `false`; berlaku terus sampai diganti |
 | `hening` | `true`: musik berhenti di adegan ini saja, untuk jeda canggung |
+| `gaya` | cara mengucapkan kalimat ini untuk suara Speko: `"enteng, seolah hal biasa"`. Kosong = mengikuti `ekspresi` |
 | `keras`, `tempo`, `jedaDalam` | volume kalimat (1), kecepatan suara (1), jeda dalam kalimat yang dibiarkan (0.3 detik) |
 
 **Berubah di tengah kalimat:** `"tengah": { "kata": 4, "ekspresi": "tertawa", "shot": "dua", "efek": ["pop"] }` berlaku mulai kata ke-4. Untuk `aksi`, pakai `"detik"` sebagai ganti `"kata"`.
@@ -108,4 +109,5 @@ Mengubah suara saja tidak perlu render gambar lagi: `susun` lalu `node render.cj
 - **Orang ketiga di belakang:** `"muncul": "ibu", "posisi": {"ibu": [0, -1.6, 0], "krisna": [-1.35, 0], "nanda": [1.35, 0]}, "shot": "dua"` (dua tokoh depan digeser agar wajahnya terlihat), tokoh depan belum sadar, lalu `sangat-dekat` ke ekspresi panik.
 - **Kabur:** `posisi`, `gerak` dengan `lalu: "hilang"`, `pintu: 1`, lalu `aksi` dengan `pintu: 0` dan efek `brak`. Lihat dua adegan terakhir di contoh.
 - **Flashback atau beda waktu:** `latar` sama dengan `waktu` berbeda.
+- **Lari keluar dari ruangan tanpa pintu:** ke arah penonton, `"ke": [[x, 6], [x, 20]]`. Mesin menolak gerakan yang menembus dinding.
 - Hal yang tidak bisa ditulis di sini (partikel, teks khusus) masuk ke `tambahan.js`.

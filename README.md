@@ -40,8 +40,8 @@ Ketik: **"pakai ramai-studio, aku mau bikin video"**
 
 1. Pilih ide dan durasi.
 2. Setujui atau revisi naskah.
-3. Salin teks ke Gemini TTS, satu file suara per tokoh.
-4. Kirim file suaranya. Suara dicek, lalu video dibuat.
+3. Suara dibuat otomatis lewat [Speko AI](https://speko.ai) kalau kamu punya API key-nya. Tanpa key, salin teksnya ke Gemini TTS dan kirim hasilnya.
+4. Ucapan dicek, lalu video dibuat.
 5. Revisi, atau terima caption dan hashtag untuk TikTok dan YouTube Shorts.
 
 ## Isi aset
@@ -111,6 +111,14 @@ Rekaman dan alat musik asli, bukan bunyi buatan kode. File: [efek](assets/suara/
 - Bisa pakai efek dan musik sendiri: kirim filenya ke AI
 
 Daftar lengkap item: [references/daftar.md](references/daftar.md)
+
+## API key Speko (opsional)
+
+- Claude Code cloud: AI akan memunculkan formulir aman untuk `api.speko.dev`.
+- Tempat lain: isi variabel lingkungan `SPEKO_API_KEY`.
+- Jangan menaruh key di file, repo, atau chat publik.
+
+Biaya sekitar 1-2 sen dolar per episode dengan Gemini 3.8 Flash TTS (diuji Desember 2026).
 
 ## Ganti kanal dan tokoh
 

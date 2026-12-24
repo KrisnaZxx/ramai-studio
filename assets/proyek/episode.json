@@ -35,8 +35,10 @@
     "jam"
    ],
    "suara": {
+    "penyedia": "google",
+    "model": "gemini-3.8-flash-tts",
     "voice": "Charon",
-    "gaya": "Cowok 20-an, santai dan pede, sok akrab, logat Jakarta. Tempo ngobrol cepat, nada iseng seperti sedang merayu teman."
+    "gaya": "Cowok dua puluhan, pede dan tengil, banyak akal. Ngobrol santai logat Jakarta, tempo cepat, meyakinkan."
    }
   },
   "nanda": {
@@ -77,15 +79,17 @@
     "kacamata-bulat"
    ],
    "suara": {
-    "voice": "Umbriel",
-    "gaya": "Anak kos polos dan agak lemot, suara ringan, logat Jakarta. Tempo ngobrol biasa, di akhir baru sadar dan kesal."
+    "penyedia": "google",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Puck",
+    "gaya": "Cowok dua puluhan, polos, baik, agak lemot. Ngobrol santai logat Jakarta, suara cowok muda yang ringan."
    }
   }
  },
  "adegan": [
   {
    "tokoh": "krisna",
-   "teks": "Nan, pinjem seratus ribu dong.",
+   "teks": "Nanda, pinjem seratus ribu dong.",
    "latar": "kamar-kos",
    "ekspresi": {
     "krisna": "senang",

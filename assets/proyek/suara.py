@@ -2,6 +2,7 @@
 """Suara episode. Jalankan di folder proyek:
   python3 suara.py taksir                              perkiraan durasi dari naskah
   python3 suara.py naskah                              teks siap tempel ke TTS, satu kotak per tokoh
+  python3 suara.py buat                                buat semua suara lewat Speko AI, cek, dan ulangi yang salah (nomor adegan opsional: buat 9 13)
   python3 suara.py cek krisna=a.mp3 nanda=b.mp3        cek isi rekaman, potong per kalimat, cari waktu tiap kata (satu file campuran: semua=a.mp3)
   python3 suara.py cek "krisna#9=c.mp3"                ganti satu kalimat saja (nomor adegan 9), yang lain tetap
   python3 suara.py efek                                daftar efek, musik, suasana
@@ -39,7 +40,7 @@ def dengar(R,f):   # -> [(huruf, detik)], dipecah di jeda karena model terbatas 
         s=R.create_stream();s.accept_waveform(16000,a[p:q]);R.decode_stream(s);o+=[(c,p/16000+t) for k,t in zip(s.result.tokens,s.result.timestamps) for c in (k.lower() if k.strip() else ' ')]+[(' ',q/16000)];p=q
     return o
 MIRIP=[set(x) for x in ('eiay','uo','kgcq','bp','dt','szjcx','fvp','lr','mn','uw','iy','hk','ea')]
-def nilai(a,b): return 2 if a==b else .6 if any(a in m and b in m for m in MIRIP) else -1
+def nilai(a,b): return 2 if a==b else 1.2 if not b.isascii() else .6 if any(a in m and b in m for m in MIRIP) else -1
 def sejajar(E,H):  # Needleman-Wunsch: huruf naskah -> indeks huruf terdengar
     n,m=len(E),len(H);S=np.zeros((n+1,m+1));S[:,0]=-.7*np.arange(n+1);S[0]=-.7*np.arange(m+1);B=np.zeros((n+1,m+1),np.int8)
     for i in range(1,n+1):
@@ -61,7 +62,7 @@ def cocokkan(baris,H0):
             for c in huruf(w): E.append(c);peta.append((b,k))
     o=sejajar(E,H);hasil=[]
     for b,i in enumerate(baris):
-        ix=[q for q,p in enumerate(peta) if p[0]==b];kena=[o[q] for q in ix if o[q] is not None];sk=sum(1 if E[q]==H[o[q]][0] else .6 for q in ix if o[q] is not None)/max(1,len(ix))
+        ix=[q for q,p in enumerate(peta) if p[0]==b];kena=[o[q] for q in ix if o[q] is not None];sk=sum(1 if E[q]==H[o[q]][0] else .85 if not H[o[q]][0].isascii() else .6 for q in ix if o[q] is not None)/max(1,len(ix))
         mw=[]
         for k in range(len(kata(i))):
             q=[z for z in ix if peta[z][1]==k];v=next(((n,o[z]) for n,z in enumerate(q) if o[z] is not None),None);mw.append(None if v is None else H[v[1]][1]-.03-.05*v[0])
@@ -105,7 +106,7 @@ def cek(args):
         if rata(x[0])+rata(y[0])>rata(H[a][0])+rata(H[b][0])+.4: print(f'CATATAN: file {a} dan {b} tertukar; sudah ditukar balik otomatis.');grup=[(a,fb,ba),(b,fa,bb)];H={a:x,b:y}
     os.makedirs(D+'audio',exist_ok=True);data={};masalah=0
     for k,f,b in grup:
-        a=baca(f,af='highpass=f=70');e=energi(a);thr=.05*np.percentile(e,95);h,eks=H[k];print(f'\n== {k}: {os.path.basename(f)}, {len(a)/SR:.1f} dtk, {len(b)} kalimat')
+        a=baca(f,af='highpass=f=70');e=energi(a);thr=.05*np.percentile(e,95);h,eks=H[k];(None if '#' in k and len(grup)>1 else print(f'\n== {k}: {os.path.basename(f)}, {len(a)/SR:.1f} dtk, {len(b)} kalimat'))
         for n,x in enumerate(h):
             i=x['i'];c=x['cocok']
             if x['awal'] is None or (c is not None and c<.4): st='HILANG/SALAH';masalah+=1
@@ -183,7 +184,7 @@ def susun(draf):
                 for r in [q for q in np.split(sp,np.where(np.diff(sp)>1)[0]+1) if len(q)>e.get('jedaDalam',.3)*100][::-1]:   # jeda panjang di dalam kalimat dipendekkan
                     if r[0]<5 or r[-1]>len(en)-5: continue
                     u,v=r[0]/100+.08,r[-1]/100-.08;a=np.r_[a[:int(u*SR)],a[int(v*SR):]];wk=[z-(v-u) if z>=v-.05 else min(z,u) for z in wk]
-                n=int(.012*SR);a[:n]*=np.linspace(0,1,n);a[-2*n:]*=np.linspace(1,0,2*n);tp=e.get('tempo',1)
+                n=int(.012*SR);a[:n]*=np.linspace(0,1,n);a[-2*n:]*=np.linspace(1,0,2*n);tp=e.get('tempo') or (round(float(np.clip(len(a)/SR/(taksiran(i)*1.1+.1),1,1.14)),3) if '/speko/' in p['file'] else 1)
                 if tp!=1: tulis(D+'audio/t.wav',a);a=baca(D+'audio/t.wav',af=f'atempo={tp}');os.remove(D+'audio/t.wav');wk=[z/tp for z in wk]
                 rm=np.sqrt(np.mean(a[:len(a)//882*882].reshape(-1,882)**2,1));a=np.tanh(a*(.2*e.get('keras',1)/np.percentile(rm,85))*1.1)/1.1*.95;d=len(a)/SR;SU.append((t,a))
                 rm=np.array([np.sqrt(np.mean(a[int(j*SR/FPS):int((j+1)*SR/FPS)]**2)+1e-9) for j in range(int(d*FPS))]);mul=[round(float(z),2) for z in np.clip(rm/np.percentile(rm,92),0,1)**.8]
@@ -254,6 +255,69 @@ def taksir():
     for i in dlg:
         if re.search(r'\d',AD[i]['teks']): print(f'  adegan {i+1}: tulis angka dengan huruf supaya TTS dan pengecek tidak salah: "{AD[i]["teks"]}"')
         if len(kata(i))>12: print(f'  adegan {i+1}: {len(kata(i))} kata, sebaiknya dipecah')
+# ---------- Speko AI ----------
+SPEKO=os.environ.get('SPEKO_URL','https://api.speko.dev')
+def speko(jalur,isi=None):
+    # Key dari SPEKO_API_KEY, atau disisipkan jaringan cloud. Dikirim lewat stdin curl supaya tidak muncul di daftar proses, dan tidak pernah ditulis ke berkas.
+    k=os.environ.get('SPEKO_API_KEY','').strip();cfg=f'url = "{SPEKO}{jalur}"\n'+(f'header = "Authorization: Bearer {k}"\n' if k else '')
+    os.makedirs(D+'suara/speko',exist_ok=True);u=f'{D}suara/speko/.{os.getpid()}-{np.random.randint(1e9)}'
+    try:
+        if isi is not None: open(u+'.q','w').write(json.dumps(isi));cfg+=f'header = "Content-Type: application/json"\ndata-binary = "@{u}.q"\n'
+        r=subprocess.run(['curl','-sS','-m','90','-D',u+'.h','-o',u+'.b','-w','%{http_code}','-K','-'],input=cfg.encode(),capture_output=True);kode=r.stdout.decode()[-3:];b=open(u+'.b','rb').read() if os.path.exists(u+'.b') else b'';h=open(u+'.h',errors='ignore').read() if os.path.exists(u+'.h') else ''
+        return kode,b,(re.findall(r'(?im)^content-type:\s*(.+?)\s*$',h) or [''])[-1],r.stderr.decode()[-200:]
+    finally:
+        for x in '.q','.h','.b':
+            if os.path.exists(u+x): os.remove(u+x)
+RASA=dict(senang='ceria',tertawa='sambil menahan tawa',kaget='kaget sekali, spontan',bingung='bingung, heran',marah='kesal dan membentak',sedih='sedih, suara melemah',malas='malas dan datar',licik='licik, sok meyakinkan',malu='malu-malu',panik='panik, terburu-buru',pingsan='lemas')
+def buat(nomor):
+    import hashlib,time;from concurrent.futures import ThreadPoolExecutor
+    kode,b,_,er=speko('/v1/credits/balance')
+    if kode in('401','403') or kode=='000': sys.exit(f'Speko belum bisa dipakai (kode {kode}). {er.strip()} Key belum ada, salah, atau alamat api.speko.dev belum diizinkan jaringan.')
+    saldo=json.loads(b).get('balanceUsd') if kode=='200' else None;print('saldo Speko:',saldo,'USD');R=pengenal();eks={};tugas=[]
+    for i,e in enumerate(AD):
+        x=e.get('ekspresi');eks.update({e['tokoh']:x} if isinstance(x,str) else x or {})
+        if not e.get('teks') or (nomor and i+1 not in nomor): continue
+        v=TK[e['tokoh']].get('suara',{})
+        if not v.get('voice'): sys.exit(f"tokoh {e['tokoh']} belum punya suara.voice")
+        if v.get('sumber')=='rekaman': continue   # tokoh yang suaranya dikirim pengguna
+        gy=(v.get('gaya','')+' Untuk kalimat ini: '+(e.get('gaya') or RASA.get(eks.get(e['tokoh'],''),'santai'))+'. Tempo ngobrol cepat seperti bercanda dengan teman, kata-kata nyambung tanpa jeda.').strip()
+        q=dict(text=e.get('tts',e['teks']),intent=dict(language=EP.get('bahasa','id')),voice=v['voice'],model=v.get('model','gemini-3.8-flash-tts'),instructions=gy,constraints=dict(allowedProviders=dict(tts=[v.get('penyedia','google')])));kc=hashlib.sha1(json.dumps(q,sort_keys=True).encode()).hexdigest()[:12];tugas.append((i,q,f'{D}suara/speko/{i+1:02d}-{kc}.wav'))
+    def satu(t):
+        i,q,f=t
+        if os.path.exists(f) and not nomor: return i,f,None,0
+        baik=(-1,None);n=0;gal=''
+        for _ in range(5):
+            kode,b,ct,er=speko('/v1/synthesize',q)
+            if kode!='200':
+                gal=f'kode {kode} '+(b[:160].decode(errors='ignore') if b[:1]==b'{' else er)
+                if kode in('400','401','402','403','422'): break
+                time.sleep(2);continue
+            n+=1;m=re.search(r'rate=(\d+)',ct);tm=f[:-4]+f'.{n}.tmp';open(tm,'wb').write(b);raw=['-f','s16le','-ar',m.group(1) if m else '24000','-ac','1'] if 'pcm' in ct or 'l16' in ct.lower() else [];subprocess.run(['ffmpeg','-v','error','-y',*raw,'-i',tm,'-f','wav',tm+'.wav'],check=True);os.remove(tm)
+            if R: h,x=cocokkan([i],dengar(R,tm+'.wav'));sk=h[0]['cocok']-.1*len(x)
+            else: sk=1
+            z=baca(tm+'.wav');en=energi(z);pj=float(np.sum(en>.06*np.percentile(en,95)))/100   # lama bersuara, tanpa hening
+            sk-=min(.5,max(0,pj/(taksiran(i)*1.2+.2)-1)*.6)   # ucapan melar kalah dari yang luwes
+            if sk>baik[0]:
+                if baik[1]: os.remove(baik[1])
+                baik=(sk,tm+'.wav')
+            else: os.remove(tm+'.wav')
+            if sk>=.8 or n>=3: break
+        if not baik[1]: return i,None,gal,n
+        for l in glob.glob(f'{D}suara/speko/{i+1:02d}-*.wav'):
+            if l!=baik[1]: os.remove(l)
+        os.replace(baik[1],f);return i,f,None,n
+    with ThreadPoolExecutor(4) as p: H=list(p.map(satu,tugas))
+    gagal=[(i,g) for i,f,g,_ in H if not f]
+    for i,g in gagal: print(f'GAGAL adegan {i+1}: {g}')
+    print('dibuat',sum(n for *_,n in H),'kali untuk',len(H),'kalimat')
+    if any(f for _,f,_,_ in H): cek([f"{AD[i]['tokoh']}#{i+1}={f}" for i,f,_,_ in H if f])
+    k,b,*_=speko('/v1/credits/balance')
+    if k=='200' and saldo is not None: s2=json.loads(b).get('balanceUsd');print(f'terpakai {saldo-s2:.3f} USD, sisa {s2:.2f} USD')
+def suara_speko():
+    k,b,_,er=speko('/v1/voices')
+    if k!='200': sys.exit(f'gagal, kode {k} {er}')
+    for v in json.loads(b)['voices']:
+        if v['vendor'] in('google','minimax','azure','openai','xai','alibaba'): print(v['vendor'],v['id'],'-',v['name'])
 def daftar():
     d=daftar_efek();k={}
     for n,x in d.items(): k.setdefault(x['kelompok'],[]).append(f"{n} ({x['untuk']})")
@@ -265,10 +329,14 @@ def naskah():
         if not l: continue
         s=c.get('suara',{});print(f"### {k} ({len(l)} kalimat)\nSuara: {s.get('voice','(pilih)')}\nGaya: {s.get('gaya','(isi)')}\n```\n"+'\n\n'.join(AD[i].get('tts',AD[i]['teks']) for i in l)+'\n```\n')
 if __name__=='__main__':
+    import signal
+    if hasattr(signal,'SIGPIPE'): signal.signal(signal.SIGPIPE,signal.SIG_DFL)
     a=sys.argv[1:] or ['']
     if a[0]=='taksir': taksir()
     elif a[0]=='naskah': naskah()
     elif a[0]=='efek': daftar()
+    elif a[0]=='buat': buat({int(x) for x in a[1:]})
+    elif a[0]=='suara': suara_speko()
     elif a[0]=='cek' and len(a)>1: cek(a[1:])
     elif a[0]=='susun': susun('--draf' in a)
     else: print(__doc__)

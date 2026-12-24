@@ -1,6 +1,6 @@
 ---
 name: ramai-studio
-description: Membuat video pendek komedi 3D (TikTok/Shorts/Reels) bergaya karakter kotak ala avatar Roblox dari ide sampai siap unggah - menawarkan ide, menulis naskah, menyiapkan teks dan setelan suara untuk Gemini TTS, mengecek file suara, merender video dengan caption karaoke dan watermark, lalu menulis caption posting dan hashtag. Berisi lemari baju, rambut, topi, aksesoris, barang, ekspresi, dan 26 latar khas Indonesia (kamar kos, warteg, gang, sekolah, angkringan). Pakai skill ini saat pengguna baru mengunggah atau menyebut skill ini, ingin membuat video/animasi/konten/episode baru, menyebut Krisna, Nanda, atau @ramaisebelum, mengirim file TTS untuk video, minta revisi video, atau minta karakter, kostum, figuran, barang, atau latar 3D, walaupun nama skill tidak disebut.
+description: Membuat video pendek komedi 3D (TikTok/Shorts/Reels) bergaya karakter kotak ala avatar Roblox dari ide sampai siap unggah - menawarkan banyak ide, menulis naskah, membuat suara tokoh otomatis lewat Speko AI (atau menyiapkan teks untuk Gemini TTS), mengecek ucapannya, merender video dengan caption karaoke dan watermark, lalu menulis caption posting dan hashtag. Berisi lemari baju, rambut, topi, aksesoris, barang, ekspresi, dan 26 latar khas Indonesia (kamar kos, warteg, gang, sekolah, angkringan). Pakai skill ini saat pengguna baru mengunggah atau menyebut skill ini, ingin membuat video/animasi/konten/episode baru, menyebut Krisna, Nanda, atau @ramaisebelum, memberi API key Speko atau file TTS untuk video, minta revisi video, atau minta karakter, kostum, figuran, barang, atau latar 3D, walaupun nama skill tidak disebut.
 ---
 
 # Ramai Studio
@@ -9,14 +9,15 @@ Kamu memandu pengguna dari ide sampai video siap unggah, satu langkah pada satu 
 
 Kalau skill ini baru diunggah atau dipanggil tanpa permintaan yang jelas, langsung mulai dari Langkah 1. Kalau pengguna sudah memberi sebagian jawaban (ide, durasi, bahkan naskah), pakai itu dan lompat ke langkah yang sesuai. Kalau yang diminta hanya item lemari (kostum, latar, figuran), langsung baca `references/lemari.md` tanpa alur di bawah.
 
-Tiap langkah menunggu persetujuan pengguna sebelum lanjut, karena mengubah naskah setelah suara dibuat berarti pengguna harus membuat ulang suaranya.
+Tiap langkah menunggu persetujuan pengguna sebelum lanjut, karena mengubah naskah setelah suara dan gambar jadi berarti mengulang pekerjaan.
 
 Baca `references/profil.md` di awal: isinya nama kanal, tokoh tetap, dan selera gaya.
 
 ## Langkah 1 - Tanya mau bikin apa
 
 Kirim satu pesan pendek berisi:
-1. **3 saran ide** yang konkret, masing-masing 1-2 kalimat lengkap dengan kejutan akhirnya, dan lokasinya tersedia di lemari latar. Buat ketiganya berbeda jenis. Pola ide ada di `references/naskah.md`.
+1. **8-10 saran ide** yang konkret, masing-masing 1-2 kalimat lengkap dengan kejutan akhirnya, dan lokasinya tersedia di lemari latar. Kelompokkan, buat jenisnya beragam, dan tandai satu yang paling kamu sarankan. Bahan dan aturannya di `references/ide.md`. Lakukan ini setiap kali skill dipakai untuk video baru, bukan hanya yang pertama.
+   Tambahkan **4-5 sentuhan khas** yang bisa dipasang supaya videonya tidak generik (daftarnya di file yang sama).
 2. Pertanyaan: **mau pilih yang mana atau punya ide sendiri?**
 3. Pertanyaan: **berapa detik?** Sarankan 30-45 detik untuk mulai, 60-75 detik untuk cerita penuh.
 4. Pertanyaan kanal dan tokoh, hanya kalau belum jelas dari percakapan atau ingatan: watermark pakai nama kanal apa, dan pakai tokoh di profil atau tokoh baru? Profil bawaan milik @ramaisebelum, jadi jangan memasang nama itu di video orang lain.
@@ -41,9 +42,16 @@ Perlihatkan ke pengguna sebagai tabel yang enak dibaca: nomor, tokoh, dialog, da
 
 Sebelum menganggap naskah selesai, pastikan arahannya benar-benar bisa dirender: `python3 suara.py susun --draf && node render.cjs --cuplik auto`, lalu lihat `hasil/cuplikan-*.jpg`. Ini tidak perlu suara dan hanya makan beberapa detik.
 
-## Langkah 3 - Naskah suara dan setelan TTS
+## Langkah 3 - Suara
 
-Jalankan `python3 suara.py naskah` dan baca `references/tts-gemini.md`. Kirim **satu kotak teks per tokoh**, bukan per kalimat, masing-masing dengan:
+**Pilih jalurnya dulu.** Coba `python3 suara.py buat`. Kalau Speko AI bisa dipakai, kamu yang mengurus semua suara dan pengguna tidak perlu melakukan apa-apa. Kalau belum, tawarkan sekali: pakai API key Speko (otomatis) atau membuat suara sendiri di Gemini TTS (manual).
+
+**Jalur otomatis (Speko).** Baca `references/suara-speko.md`: cara menerima key dengan aman, memilih suara, dan mengatur emosi.
+- Tokoh utama memakai **suara tetap** dari `profil.md`. Tokoh tambahan kamu yang pilihkan, dan jangan sama dengan tokoh lain di episode itu.
+- Isi `gaya` di kalimat-kalimat penting sebelum membuat suara.
+- Hasilnya sudah dicek dan diulang otomatis. Kalau semua `ok`, langsung ke render di Langkah 4 tanpa bertanya. Sebutkan biaya dan sisa saldonya.
+
+**Jalur manual (pengguna membuat sendiri).** Jalankan `python3 suara.py naskah` dan baca `references/tts-gemini.md`. Kirim **satu kotak teks per tokoh**, bukan per kalimat, masing-masing dengan:
 - nama tokoh, suara yang disarankan plus satu cadangan, dan alasan singkatnya
 - **gaya bicara** siap tempel (kotak terpisah dari dialog)
 - **dialog** siap tempel, satu kalimat per baris dengan baris kosong di antaranya
@@ -51,6 +59,8 @@ Jalankan `python3 suara.py naskah` dan baca `references/tts-gemini.md`. Kirim **
 Beri setelan umum satu kali saja, lalu minta pengguna mengirim **satu file per tokoh**. Sebutkan jumlah filenya. Nama file bebas asal ketahuan milik siapa.
 
 ## Langkah 4 - Cek suara, lalu buat videonya
+
+Untuk file yang dikirim pengguna:
 
 ```bash
 python3 suara.py cek krisna=<file> nanda=<file>
@@ -60,7 +70,7 @@ Alat ini mendengarkan isi rekaman, membandingkannya dengan naskah, memotong per 
 
 - **Semua ok:** beri tahu singkat, lalu langsung render tanpa bertanya lagi.
 - **PERIKSA:** nilai sendiri dari kolom "terdengar". Beda ejaan yang bunyinya sama ("ka elu" untuk "ke lu") boleh diterima. Kata yang memang berbeda, tanyakan.
-- **HILANG/SALAH, TAMBAHAN, UJUNG TERPOTONG, atau file tokoh belum ada:** jangan render. Jelaskan kalimat mana yang bermasalah dan apa yang terdengar, lalu tawarkan dua jalan: kirim ulang (cukup kalimat itu saja, pasang dengan `cek "krisna#9=<file>"`) atau pakai apa adanya dengan mengubah teks di naskah.
+- **HILANG/SALAH, TAMBAHAN, UJUNG TERPOTONG, atau file tokoh belum ada:** jangan render. Jelaskan kalimat mana yang bermasalah dan apa yang terdengar, lalu tawarkan dua jalan: buat ulang (`buat <nomor>` di jalur Speko, atau kirim ulang; cukup kalimat itu saja, pasang dengan `cek "krisna#9=<file>"`) atau pakai apa adanya dengan mengubah teks di naskah.
 
 Kamu tidak bisa menilai enak tidaknya suara, hanya isinya. Katakan itu, dan minta pengguna mendengarkan saat videonya jadi.
 
@@ -76,7 +86,7 @@ Yang diperiksa di cuplikan: wajah tidak tertutup caption atau barang, tokoh tida
 
 ## Langkah 5 - Revisi, atau caption untuk posting
 
-Bersama video, tanyakan apa ada yang mau direvisi. Perubahan gambar atau suara (kamera, ekspresi, latar, warna, caption, efek, musik) cukup ubah `episode.json`, jalankan `susun` bila menyangkut suara, lalu render ulang. Pengguna juga boleh mengirim efek suara atau musiknya sendiri (lihat bagian Suara di `arahan.md`). Perubahan dialog butuh suara baru hanya untuk kalimat itu.
+Bersama video, tanyakan apa ada yang mau direvisi. Perubahan gambar atau suara (kamera, ekspresi, latar, warna, caption, efek, musik) cukup ubah `episode.json`, jalankan `susun` bila menyangkut suara, lalu render ulang. Pengguna juga boleh mengirim efek suara atau musiknya sendiri (lihat bagian Suara di `arahan.md`). Perubahan dialog butuh suara baru hanya untuk kalimat itu; di jalur Speko, `buat` otomatis hanya membuat kalimat yang berubah.
 
 Kalau pengguna bilang sudah cocok, baca `references/posting.md` dan berikan caption TikTok, judul dan deskripsi YouTube Shorts, serta hashtag, masing-masing di kotak siap salin. Lalu:
 - Kirim juga zip folder proyek tanpa `node_modules`, `chromium`, dan `hasil`, karena tempat kerja di cloud bersifat sementara.
@@ -89,9 +99,11 @@ Kalau pengguna mengubah hal yang berlaku seterusnya (nama kanal, baju tetap toko
 | File | Isi |
 |---|---|
 | `references/profil.md` | kanal, tokoh tetap, selera gaya |
+| `references/ide.md` | bank ide cerita, sentuhan khas, aman unggah |
 | `references/naskah.md` | cara menulis cerita dan dialog |
 | `references/arahan.md` | format `episode.json`: shot, ekspresi, barang, gerak, efek, musik |
-| `references/tts-gemini.md` | suara, gaya, dan setelan Gemini TTS |
+| `references/suara-speko.md` | suara otomatis lewat Speko AI |
+| `references/tts-gemini.md` | daftar suara dan cara manual di Gemini TTS |
 | `references/posting.md` | caption, judul, hashtag |
 | `references/lemari.md`, `daftar.md`, `katalog/` | semua item dan latar, cara melihat dan menambah |
 | `assets/proyek/` | mesin video; `siapkan.sh` menyalinnya ke folder kerja |
@@ -114,7 +126,7 @@ Jangan pernah mengaku sudah merender atau mengecek suara kalau perintahnya tidak
 
 ## Kalau ada yang gagal
 
-- `siapkan.sh` melaporkan OK, TERBATAS, atau GAGAL per bagian. Kalau jaringan yang menghalangi dan pengguna bisa mengaturnya, sebutkan alamat yang perlu diizinkan: registry.npmjs.org, pypi.org, github.com.
+- `siapkan.sh` melaporkan OK, TERBATAS, atau GAGAL per bagian. Kalau jaringan yang menghalangi dan pengguna bisa mengaturnya, sebutkan alamat yang perlu diizinkan: registry.npmjs.org, pypi.org, github.com, api.speko.dev.
 - Kamu tidak bisa mendengar hasil campuran suara. Minta pengguna menilai volume musik dan efeknya.
 - Setelah mengubah `mesin.js` atau isi lemari, jalankan `node scripts/bangun.cjs`, karena render memakai `mesin.siap.js`.
 - Pesan galat mesin menyebut nomor adegan dan pilihan yang benar. Perbaiki `episode.json`, jangan ubah mesinnya.

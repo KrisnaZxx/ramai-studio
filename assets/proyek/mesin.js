@@ -2,7 +2,7 @@
 import { T, buatKarakter, buatBarang, buatLatar, LACI, KULIT } from './lemari/index.js';
 import { kotak, grup, FONT, bahanGaris } from './lemari/inti.js';
 import EP from './episode.json'; import JD from './jadwal.json'; import TAMBAHAN from './tambahan.js';
-const W = 1080, H = 1920, CAP = { ukuran: 86, y: .66, nyala: '#ffd92e', biasa: '#ffffff', ...EP.caption };
+const W = 1080, H = 1920, CAP = { ukuran: 68, y: .66, nyala: '#ffd92e', biasa: '#ffffff', ...EP.caption };
 const kv = document.createElement('canvas'); kv.width = W; kv.height = H; document.body.append(kv); const x = kv.getContext('2d');
 const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: true }); r.setSize(W, H); r.shadowMap.enabled = true;
 const s = new T.Scene(), kam = new T.PerspectiveCamera(30, W / H, .1, 100), halus = v => v < 0 ? 0 : v > 1 ? 1 : v * v * (3 - 2 * v), salin = o => JSON.parse(JSON.stringify(o));
@@ -84,6 +84,8 @@ function caption(t) {
 }
 function tanda() { if (!EP.kanal) return; x.save(); x.globalAlpha = EP.watermark?.opacity ?? .5; x.font = `800 40px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.shadowColor = 'rgba(20,15,35,.75)'; x.shadowBlur = 8; x.shadowOffsetY = 2; x.fillStyle = '#fff'; x.fillText(EP.kanal, W / 2, H * (EP.watermark?.y ?? .755)); x.restore(); }
 
+// Tokoh tidak boleh menembus dinding: di dalam ruang batasnya x -2.75..2.75 dan z > -2.6, kecuali lewat bukaan pintu atau maju melewati kamera.
+JD.segmen.forEach((g, i) => { const b = SEG[i], l = LATAR[b.kunci]; if (!l.dalam || g.bagian === 'datang' || g.bagian === 'pergi') return; for (const n in b.gerak || {}) for (const [x, z] of b.gerak[n].ttk) { const pintu = l.pintu && Math.abs(x - (l.id === 'ruang-tamu' ? 2.95 : -2.95)) < .5; if ((Math.abs(x) > 2.75 || z < -2.6) && !pintu) throw new Error(`adegan ${g.i + 1}: ${n} menembus dinding ${l.id} di [${x}, ${z}]. Untuk keluar, pakai "ke": [[x, 6], [x, 20]] (lari melewati kamera), atau lewat pintu bila latarnya punya pintu`); } });
 SEG.forEach((b, i) => { b.urut = i; }); let latarKini;
 window.TOTAL = JD.total; window.SHOTS = SHOT.map(q => [+q.t.toFixed(2), q.j + (q.tg ? ':' + q.tg : '')]);
 const segDi = t => SEG[Math.max(0, SEG.findLastIndex(q => t >= q.t - 1e-4))], shotDi = t => Math.max(0, SHOT.findLastIndex(q => t >= q.t - 1e-4));
