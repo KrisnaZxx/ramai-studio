@@ -1,6 +1,6 @@
 ---
 name: ramai-studio
-description: Membuat video pendek komedi 3D (TikTok/Shorts/Reels) bergaya karakter kotak ala avatar Roblox dari ide sampai siap unggah - menawarkan banyak ide, menulis naskah, membuat suara tokoh otomatis lewat Speko AI (atau menyiapkan teks untuk Gemini TTS), mengecek ucapannya, merender video dengan caption karaoke dan watermark, lalu menulis caption posting dan hashtag. Berisi lemari baju, rambut, topi, aksesoris, barang, ekspresi, dan 26 latar khas Indonesia (kamar kos, warteg, gang, sekolah, angkringan). Pakai skill ini saat pengguna baru mengunggah atau menyebut skill ini, ingin membuat video/animasi/konten/episode baru, menyebut Krisna, Nanda, atau @ramaisebelum, memberi API key Speko atau file TTS untuk video, minta revisi video, atau minta karakter, kostum, figuran, barang, atau latar 3D, walaupun nama skill tidak disebut.
+description: Membuat video pendek komedi 3D (TikTok/Shorts/Reels) bergaya karakter kotak ala avatar Roblox dari ide sampai siap unggah - menawarkan banyak ide, menulis naskah, membuat suara tokoh otomatis lewat Speko AI (atau menyiapkan teks untuk Gemini TTS), mengecek ucapannya, membuat storyboard, merender video dengan caption karaoke dan watermark, memeriksa hasilnya, lalu menulis caption posting dan hashtag. Berisi lemari baju, rambut, topi, aksesoris, barang, ekspresi, dan 26 latar khas Indonesia (kamar kos, warteg, gang, sekolah, angkringan). Pakai skill ini saat pengguna baru mengunggah atau menyebut skill ini, ingin membuat video/animasi/konten/episode baru, menyebut Krisna, Nanda, atau @ramaisebelum, memberi API key Speko atau file TTS untuk video, minta revisi video, atau minta karakter, kostum, figuran, barang, atau latar 3D, walaupun nama skill tidak disebut.
 ---
 
 # Ramai Studio
@@ -30,7 +30,7 @@ bash <folder-skill>/assets/proyek/siapkan.sh <folder-kerja>/<nama-episode>
 
 Yang penting didapat dari langkah ini: ide, durasi, tokoh, nama kanal. Sisanya kamu putuskan sendiri.
 
-## Langkah 2 - Naskah, lalu revisi sampai cocok
+## Langkah 2 - Naskah dan storyboard, lalu revisi sampai cocok
 
 Baca `references/naskah.md` (cara menulis) dan `references/arahan.md` (format `episode.json`). Tulis `episode.json` di folder proyek, lalu cek panjangnya:
 
@@ -38,9 +38,22 @@ Baca `references/naskah.md` (cara menulis) dan `references/arahan.md` (format `e
 python3 suara.py taksir     # sesuaikan sampai dalam 10% dari durasi yang diminta
 ```
 
-Perlihatkan ke pengguna sebagai tabel yang enak dibaca: nomor, tokoh, dialog, dan apa yang terlihat. Pisahkan per lokasi, dan sebutkan judul serta perkiraan durasinya. Tanyakan apa yang mau diubah. Ulangi sampai pengguna bilang cocok. Untuk tokoh atau latar baru, sertakan gambarnya (`lemari.md`, bagian "Melihat hasil") di langkah ini juga.
+Lalu buat **storyboard**: gambar tiap adegan lengkap dengan nomor, dialog, lokasi, dan durasinya. Ini dibuat dari draf, jadi belum butuh suara dan belum memakan biaya:
 
-Sebelum menganggap naskah selesai, pastikan arahannya benar-benar bisa dirender: `python3 suara.py susun --draf && node render.cjs --cuplik auto`, lalu lihat `hasil/cuplikan-*.jpg`. Ini tidak perlu suara dan hanya makan beberapa detik.
+```bash
+python3 suara.py susun --draf && node render.cjs --storyboard     # hasil/storyboard-1.jpg dst
+```
+
+Sebelum mengirim, **lihat sendiri semua halamannya** dan betulkan dulu yang janggal, termasuk yang dilaporkan sebagai TATA LETAK dan catatan dari `taksir`. Untuk momen tanpa dialog, isi `catatan` di adegannya supaya panelnya bisa dimengerti ("Nanda baru sadar").
+
+Kirim ke pengguna sekaligus:
+- **naskah** sebagai tabel: nomor, tokoh, dialog, dan apa yang terlihat, dipisah per lokasi, dengan judul dan perkiraan durasi
+- **gambar storyboard**, semua halaman
+- satu pertanyaan: ada yang mau diubah? Sebut nomor panelnya.
+
+Nomor panel storyboard tidak sama dengan nomor dialog; pahami maksud pengguna dari dialog atau gambarnya. Setelah revisi, kirim ulang hanya halaman yang berubah. Ulangi sampai pengguna bilang cocok. **Jangan membuat suara atau merender sebelum storyboard disetujui**, karena di tahap ini mengubah apa pun masih gratis dan cepat.
+
+Kalau pengguna meminta storyboard di tahap lain (dari ide saja, atau sesudah suara jadi), buatkan dengan cara yang sama; dari ide, tulis dulu `episode.json` kasarnya.
 
 ## Langkah 3 - Suara
 
@@ -78,11 +91,29 @@ Setelah suara beres:
 
 ```bash
 python3 suara.py susun
-node render.cjs --cuplik auto     # lihat semua hasil/cuplikan-*.jpg dulu, perbaiki yang janggal
+node render.cjs --tata            # periksa tata letak semua shot, beberapa detik
+node render.cjs --cuplik auto     # lihat semua hasil/cuplikan-*.jpg, perbaiki yang janggal
 node render.cjs                   # hasil/video.mp4; sekitar 5-8 detik render per detik video, jalankan di latar belakang bila lebih dari 1 menit
 ```
 
-Yang diperiksa di cuplikan: wajah tidak tertutup caption atau barang, tokoh tidak terpotong di shot lebar, barang ada di tangan yang benar, baju tidak menyatu dengan latar, ekspresi cocok dengan dialog. Periksa juga setiap pindah tempat atau lompat waktu: harus ada tokoh yang pergi dan datang, atau keterangan waktu, dan tidak ada barang atau orang yang muncul mendadak. Lalu kirim videonya.
+### Periksa hasilnya sebelum dikirim
+
+Wajib setelah **setiap** render, termasuk render ulang sesudah revisi kecil. Pengguna tidak boleh jadi orang pertama yang menemukan kesalahan.
+
+```bash
+python3 suara.py periksa
+```
+
+1. **Baca laporannya.** Alat ini memeriksa ukuran, durasi, volume, layar hitam, gambar macet, bagian sunyi, kejelasan dan ketepatan waktu tiap dialog di atas musik, muka yang terpotong atau tertutup, tokoh yang saling menembus, dan perpindahan yang mendadak.
+2. **Lihat sendiri semua `hasil/periksa-*.jpg`.** Itu diambil dari video jadi: tiap adegan dan tiap transisi. Alat tidak bisa menilai hal-hal ini, jadi kamu yang memeriksa:
+   - sama dengan storyboard yang disetujui
+   - ekspresi cocok dengan dialog, barang ada di tangan yang benar
+   - tidak ada barang atau orang yang muncul atau hilang mendadak
+   - tidak ada yang menembus dinding, meja, atau badan
+   - baju tidak menyatu dengan latar, caption terbaca
+   - shot terakhir utuh sampai habis
+3. **Perbaiki dan render ulang** kalau ada yang salah, lalu periksa lagi. Kalau suatu catatan memang disengaja (misalnya durasi yang sudah disetujui), biarkan dan sebutkan ke pengguna.
+4. **Kirim videonya** dengan ringkasan pendek: apa yang diperiksa, apa yang sempat diperbaiki, dan apa yang tidak bisa kamu nilai (enak tidaknya suara dan musik).
 
 ## Langkah 5 - Revisi, atau caption untuk posting
 

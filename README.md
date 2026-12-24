@@ -4,7 +4,7 @@ Skill AI untuk membuat video pendek komedi 3D (9:16, 1080×1920) dari ide sampai
 
 ![Demo](preview/demo.gif)
 
-[Tonton contoh hasil jadi dengan suara](preview/contoh-video.mp4)
+[Tonton contoh hasil jadi dengan suara](preview/contoh-video.mp4) | [Lihat contoh storyboard](preview/contoh-storyboard.jpg)
 
 ## Unduh
 
@@ -39,9 +39,9 @@ Syaratnya, AI tersebut bisa menjalankan kode. Kalau di sana tidak bisa, skill te
 Ketik: **"pakai ramai-studio, aku mau bikin video"**
 
 1. Pilih ide dan durasi.
-2. Setujui atau revisi naskah.
+2. Lihat naskah dan storyboard, lalu setujui atau revisi.
 3. Suara dibuat otomatis lewat [Speko AI](https://speko.ai) kalau kamu punya API key-nya. Tanpa key, salin teksnya ke Gemini TTS dan kirim hasilnya.
-4. Ucapan dicek, lalu video dibuat.
+4. Video dibuat, lalu diperiksa dulu sebelum dikirim ke kamu.
 5. Revisi, atau terima caption dan hashtag untuk TikTok dan YouTube Shorts.
 
 ## Isi aset

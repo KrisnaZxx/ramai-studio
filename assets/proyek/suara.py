@@ -5,6 +5,7 @@
   python3 suara.py buat                                buat semua suara lewat Speko AI, cek, dan ulangi yang salah (nomor adegan opsional: buat 9 13)
   python3 suara.py cek krisna=a.mp3 nanda=b.mp3        cek isi rekaman, potong per kalimat, cari waktu tiap kata (satu file campuran: semua=a.mp3)
   python3 suara.py cek "krisna#9=c.mp3"                ganti satu kalimat saja (nomor adegan 9), yang lain tetap
+  python3 suara.py periksa                             periksa hasil/video.mp4: teknis, volume, dialog, tata letak, lembar gambar
   python3 suara.py efek                                daftar efek, musik, suasana
   python3 suara.py susun [--draf]                      gabung suara+musik+efek -> audio/campuran.wav dan jadwal.json (--draf: tanpa rekaman)"""
 import sys,os,re,json,glob,wave,subprocess,numpy as np
@@ -252,11 +253,62 @@ def susun(draf):
     subprocess.run(['ffmpeg','-v','error','-y','-i',D+'audio/t.wav','-af',f'volume={gn}dB,alimiter=limit=0.84:level=false,aresample={SR}',D+'audio/campuran.wav'],check=True);os.remove(D+'audio/t.wav')
     json.dump(dict(fps=FPS,total=total,draf=draf,segmen=SG,transisi=TR,beku=BK,dialog=DL),open(D+'jadwal.json','w'));print(f'total {total} dtk'+(' (DRAF, tanpa suara)' if draf else ''))
     for q in DL: print(f"{q['mulai']:7.2f}  {q['tokoh']:<10} "+' / '.join(' '.join(w for w,_ in b) for b in q['baris']))
+def catatan_naskah():
+    o=[];hd=set();n=sum(len(x.get('efek',[])) for e in AD for x in (e,e.get('tengah') or {}));lama=sum(taksiran(i)+jeda(i) for i in dlg)+sum(e.get('aksi',0) for e in AD)
+    if n>max(4,lama/30*4): o.append(f'{n} efek suara untuk {lama:.0f} dtk, kebanyakan')
+    for i,e in enumerate(AD):
+        baru=set(e.get('hadir') or hd or TK) if e.get('latar') else hd;idl=e['latar'].get('id') if isinstance(e.get('latar'),dict) else e.get('latar')
+        if i and e.get('latar') and idl!='dramatis' and hd&baru and not e.get('keterangan') and e.get('transisi') not in('larut','gelap','iris') and not (AD[i-1].get('pergi') and e.get('datang')): o.append(f'adegan {i+1}: pindah ke {idl} terasa mendadak. Beri "pergi" di adegan {i} dan "datang" di sini, atau "keterangan"')
+        hd=baru|set([e['muncul']] if isinstance(e.get('muncul'),str) else e.get('muncul') or []);hd-=set([e['hilang']] if isinstance(e.get('hilang'),str) else e.get('hilang') or [])
+    return o
+def periksa(f):
+    f=f or D+'hasil/video.mp4'
+    if not os.path.exists(f): sys.exit('Belum ada hasil/video.mp4')
+    J=json.load(open(D+'jadwal.json'));M=[];ok=[];sh=lambda *a:subprocess.run(a,capture_output=True,text=True)
+    p=json.loads(sh('ffprobe','-v','error','-show_streams','-show_format','-of','json',f).stdout);v=next((s for s in p['streams'] if s['codec_type']=='video'),{});a=next((s for s in p['streams'] if s['codec_type']=='audio'),None);du=float(p['format']['duration'])
+    if (v.get('width'),v.get('height'))!=(1080,1920): M.append(f"ukuran {v.get('width')}x{v.get('height')}, seharusnya 1080x1920")
+    if abs(du-J['total'])>.3: M.append(f"durasi {du:.1f} dtk, jadwal {J['total']:.1f} dtk")
+    if EP.get('durasi') and abs(du-EP['durasi'])>EP['durasi']*.15: M.append(f"durasi {du:.0f} dtk, permintaan {EP['durasi']} dtk")
+    if J.get('draf'): M.append('video ini dari DRAF tanpa suara')
+    if not a: M.append('tidak ada suara')
+    ok.append(f"{v.get('width')}x{v.get('height')}, {du:.1f} dtk, {os.path.getsize(f)/1e6:.0f} MB")
+    r=sh('ffmpeg','-hide_banner','-i',f,'-vf','scale=270:-1,blackdetect=d=0.15:pix_th=0.04,freezedetect=n=-58dB:d=1.3','-af','ebur128=peak=true,silencedetect=n=-48dB:d=1.6','-f','null','-').stderr
+    L=float((re.findall(r'I:\s+(-?[\d.]+) LUFS',r) or [-99])[-1]);pk=float((re.findall(r'Peak:\s+(-?[\d.]+) dBFS',r) or [0])[-1]);ok.append(f'volume {L:.1f} LUFS, puncak {pk:.1f} dB')
+    if not -17<=L<=-12.5: M.append(f'volume keseluruhan {L:.1f} LUFS, idealnya sekitar -14,5')
+    if pk>-.3: M.append('suara pecah (puncak terlalu tinggi)')
+    bk=J.get('beku',[]);aman=lambda t:any(q['t']-.3<=t<=q['t']+q['lama'] for q in bk) or any(abs(t-q['t'])<=q['lama'] for q in J.get('transisi',[]))
+    for t in re.findall(r'black_start:([\d.]+)',r):
+        if not aman(float(t)): M.append(f'layar hitam di {float(t):.1f} dtk')
+    for t in re.findall(r'freeze_start: ([\d.]+)',r):
+        if not aman(float(t)): M.append(f'gambar diam/macet mulai {float(t):.1f} dtk')
+    for t in re.findall(r'silence_start: ([\d.]+)',r): M.append(f'sunyi total mulai {float(t):.1f} dtk')
+    R=pengenal()
+    if R and a and not J.get('draf'):
+        H,eks=cocokkan(dlg,dengar(R,f));jl=[x for x in H if x['cocok']<.6]
+        for x in jl: M.append(f"dialog adegan {x['i']+1} kurang jelas di video akhir: \"{AD[x['i']]['teks']}\" terdengar \"{x['terdengar']}\"")
+        for x in H:
+            q=next(d for d in J['dialog'] if d['i']==x['i'])
+            if x['awal'] is not None and x['cocok']>=.6 and abs(x['awal']-q['mulai']-.05)>.45: M.append(f"dialog adegan {x['i']+1} meleset {x['awal']-q['mulai']:+.1f} dtk dari gambarnya")
+        ok.append(f'{len(H)-len(jl)} dari {len(H)} dialog terdengar jelas di atas musik')
+    else: ok.append('isi dialog tidak bisa dicek di sini')
+    t=sh('node',D+'render.cjs','--tata');T=json.load(open(D+'hasil/tata.json')) if t.returncode==0 else None
+    if T:
+        k={}
+        for m in T['masalah']: k.setdefault(m['s'],[]).append(m)
+        M+=[f"{s} (adegan {', '.join(str(x) for x in sorted({m['no'] for m in l}))}; pertama di {l[0]['t']} dtk)" for s,l in k.items()];ok.append(f"{T['shot']} shot diperiksa tata letaknya")
+    else: M.append('tata letak tidak bisa diperiksa: '+t.stderr[-200:])
+    M+=catatan_naskah();tt=[]
+    for g in J['segmen']: tt+=[g['mulai']+(g['selesai']-g['mulai'])*k for k in ((.5,) if g['selesai']-g['mulai']<1.6 else (.25,.75))]
+    for q in J.get('transisi',[]): tt+=[q['t']-q['lama']*.3,q['t'],q['t']+q['lama']*.3]
+    tt=sorted(min(du-.05,x) for x in tt)+[du-.1];fr=sorted({int(x*FPS) for x in tt});[os.remove(x) for x in glob.glob(D+'hasil/periksa-*.jpg')]
+    subprocess.run(['ffmpeg','-v','error','-y','-i',f,'-vf',"select='"+'+'.join(f'eq(n,{x})' for x in fr)+"',scale=250:-1,tile=8x3:padding=5",'-fps_mode','vfr',D+'hasil/periksa-%d.jpg'],check=True)
+    print('BERES:');[print('  -',x) for x in ok];print('PERLU DILIHAT:' if M else 'Tidak ada masalah yang terdeteksi otomatis.');[print('  -',x) for x in M];print('Lihat sendiri:',' '.join(sorted(os.path.relpath(x,D) for x in glob.glob(D+'hasil/periksa-*.jpg'))))
 def taksir():
     t=sum(taksiran(i)+jeda(i) for i in dlg)+sum(e.get('aksi',0)+(e.get('lamaPergi',.6) if e.get('pergi') else 0)+(1.7 if e.get('beku') else 0)+(1.4 if e.get('keterangan') else 1.4 if e.get('datang') else .9 if e.get('latar') else 0) for e in AD[1:])+AD[0].get('aksi',0)+.6;print(f'perkiraan {t:.0f} dtk'+(f" (target {EP['durasi']} dtk)" if EP.get('durasi') else '')+f', {len(dlg)} kalimat')
     for k in TK:
         l=[i for i in dlg if AD[i]['tokoh']==k]
         if l: print(f'  {k}: {len(l)} kalimat, {sum(len(kata(i)) for i in l)} kata')
+    for x in catatan_naskah(): print('  '+x)
     for i in dlg:
         if re.search(r'\d',AD[i]['teks']): print(f'  adegan {i+1}: tulis angka dengan huruf supaya TTS dan pengecek tidak salah: "{AD[i]["teks"]}"')
         if len(kata(i))>12: print(f'  adegan {i+1}: {len(kata(i))} kata, sebaiknya dipecah')
@@ -342,6 +394,7 @@ if __name__=='__main__':
     elif a[0]=='efek': daftar()
     elif a[0]=='buat': buat({int(x) for x in a[1:]})
     elif a[0]=='suara': suara_speko()
+    elif a[0]=='periksa': periksa(a[1] if len(a)>1 else None)
     elif a[0]=='cek' and len(a)>1: cek(a[1:])
     elif a[0]=='susun': susun('--draf' in a)
     else: print(__doc__)

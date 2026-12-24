@@ -18,6 +18,7 @@ Tiap adegan adalah satu kalimat dialog (`tokoh` + `teks`) atau satu momen tanpa 
 |---|---|
 | `teks`, `tokoh` | kalimat dan pengucapnya. `tts`: ejaan khusus untuk TTS bila beda dari caption (jumlah dan bunyi katanya tetap sama) |
 | `aksi` | lama momen tanpa dialog, detik |
+| `catatan` | keterangan singkat untuk panel storyboard, tidak muncul di video |
 | `jeda` | diam sesudah kalimat (bawaan 0.12). Beri 0.3-0.6 sebelum punchline |
 | `latar` | pindah tempat: `"gang"` atau `{ "id": "gang", "waktu": "malam", "varian": 1, "teks": "..." }`. **Wajib di adegan pertama.** Posisi dan pose direset |
 | `transisi`, `pergi`, `datang`, `keterangan` | cara pindah tempat atau waktu, lihat bagian Perpindahan |
