@@ -34,6 +34,7 @@ Tiap adegan adalah satu kalimat dialog (`tokoh` + `teks`) atau satu momen tanpa 
 | `pintu` | 1 buka, 0 tutup (kamar-kos, ruang-tamu, rumah-sakit). Pintu kamar-kos di sekitar `[-2.95, -3.2]`, ruang-tamu `[2.95, -3.2]` |
 | `shot` | lihat di bawah; kosongkan agar dipilih otomatis |
 | `insert` | close-up barang: `{ "id": "hp", "pemegang": "nanda", "layar": {...} }` |
+| `beku` | freeze frame di akhir kalimat: `{ "teks": "belum tau apa-apa" }`. Lihat bagian Freeze frame |
 | `guncang` | `true` untuk kaget atau benturan |
 | `efek` | `["piring", ["kasir", 0.9]]` (nama, detik sesudah adegan mulai) |
 | `musik` | nama musik atau `false`; berlaku terus sampai diganti |
@@ -112,6 +113,15 @@ Ciri kanal: satu kucing oren nyempil di setiap episode, dan penonton mencarinya.
 - Terlihat tapi tidak mencolok: di sela dua tokoh, di atas barang, atau di pinggir layar. Jangan menutupi wajah atau caption, dan jangan tertutup penuh oleh tokoh di shot lebar.
 - Titik yang aman pada shot berdua: `[±2.3, 0, -1.6]` di lantai, atau `[0, y, -2.5]` di atas barang. Tiga tokoh: sela di x ±0.95. Contoh tinggi: atas etalase warteg y 3.0, bangku warteg y 0.77 (z -1.35).
 - Selalu cek di cuplikan.
+
+## Freeze frame
+
+`"beku": { "teks": "belum tau apa-apa" }` di adegan dialog: setelah kalimatnya selesai, gambar berhenti 1,7 detik, memucat, muka pengucap dilingkari spidol, dan muncul tulisan tangan. Opsional: `tokoh` (yang dilingkari, bila bukan pengucap) dan `lama`.
+
+- **Satu kali per episode.** Dua kali sudah terasa seperti templat.
+- Taruh di tempat penonton boleh tahu lebih dulu daripada tokohnya: tepat sebelum rencananya gagal, atau saat dia terlalu percaya diri. Jangan di punchline utama.
+- Teks 2-5 kata, huruf kecil, seperti komentar iseng dari teman: "belum tau apa-apa", "yang nyuruh dia sendiri", "terakhir kali dia senyum". Jangan menjelaskan ceritanya.
+- Hanya untuk shot `sedang` atau `dekat` yang memperlihatkan muka tokohnya. Hindari di adegan yang punya `tengah`, `pergi`, atau `gerak`.
 
 ## Resep
 

@@ -157,7 +157,7 @@ MALAM_BAWAAN={'angkringan','pos-ronda','kamar-gamer'};LUAR={'gang','jalan-raya',
 def susun(draf):
     pt={} if draf else {int(k):v for k,v in json.load(open(D+'audio/potongan.json')).items()} if os.path.exists(D+'audio/potongan.json') else sys.exit('Belum ada rekaman. Jalankan "cek" dulu, atau "susun --draf".');kur=[i+1 for i in dlg if i not in pt]
     if kur and not draf: sys.exit(f'Rekaman untuk adegan {kur} belum ada.')
-    src={f:baca(f,af='highpass=f=70') for f in {v['file'] for v in pt.values()}};t=.25 if AD[0].get('teks') else 0;SG=[];DL=[];SU=[];FX=[];MU=[];AM=[];ms=EP.get('musik','santai');DE=daftar_efek();oto=EP.get('efekOtomatis',True);lat=None;ss=None;TR=[];hadir=[]
+    src={f:baca(f,af='highpass=f=70') for f in {v['file'] for v in pt.values()}};t=.25 if AD[0].get('teks') else 0;SG=[];DL=[];SU=[];FX=[];MU=[];AM=[];ms=EP.get('musik','santai');DE=daftar_efek();oto=EP.get('efekOtomatis',True);lat=None;ss=None;TR=[];BK=[];hadir=[]
     if not ASET: sys.exit('Folder aset-suara tidak ada. Jalankan siapkan.sh lagi.')
     MUSIK={os.path.basename(f)[:-4]:f for f in glob.glob(ASET+'musik/*.mp3')+glob.glob(D+'musik-saya/*.*')};MUSIK.update({os.path.splitext(os.path.basename(f))[0].lower():f for f in glob.glob(D+'musik-saya/*.*')})
     for i,e in enumerate(AD):
@@ -192,7 +192,12 @@ def susun(draf):
             if len(br)>1: g['baris2']=round(t+wk[br[1][0]]-.04,3)
             tt=t+wk[min(len(ws),tg.get('kata',2))-1]-.05 if tg else None
         else: d=e['aksi'];tt=t+tg.get('detik',d/2) if tg else None
-        t+=d+(jeda(i) if e.get('teks') else 0);SG.append(g);akh=t
+        t+=d+(jeda(i) if e.get('teks') else 0);SG.append(g)
+        if e.get('beku'):   # gambar berhenti di akhir adegan, dicoret-coret, lalu lanjut
+            q=e['beku'] if isinstance(e['beku'],dict) else {'teks':e['beku']};n=q.get('tokoh') or e.get('tokoh')
+            if n not in TK: sys.exit(f'adegan {i+1}: beku butuh nama tokoh yang benar')
+            lb=q.get('lama',1.7);BK.append(dict(t=round(t,3),lama=lb,teks=q['teks'],tokoh=n));FX.append((t+.12,'catat',('potong',.75)));t+=lb
+        akh=t
         if e.get('pergi'): t+=e.get('lamaPergi',.6)
         if tg: g['selesai']=round(tt,3);SG.append(dict(i=i,bagian=1,mulai=round(tt,3)))
         if e.get('pergi'): SG.append(dict(i=i,bagian='pergi',mulai=round(akh,3)))
@@ -245,10 +250,10 @@ def susun(draf):
     os.makedirs(D+'audio',exist_ok=True);tulis(D+'audio/t.wav',M*.6)
     r=subprocess.run(['ffmpeg','-hide_banner','-i',D+'audio/t.wav','-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr;L=float(re.findall(r'I:\s+(-?[\d.]+) LUFS',r)[-1]);gn=max(-6,min(24,-14.5-L)) if L>-60 else 0
     subprocess.run(['ffmpeg','-v','error','-y','-i',D+'audio/t.wav','-af',f'volume={gn}dB,alimiter=limit=0.84:level=false,aresample={SR}',D+'audio/campuran.wav'],check=True);os.remove(D+'audio/t.wav')
-    json.dump(dict(fps=FPS,total=total,draf=draf,segmen=SG,transisi=TR,dialog=DL),open(D+'jadwal.json','w'));print(f'total {total} dtk'+(' (DRAF, tanpa suara)' if draf else ''))
+    json.dump(dict(fps=FPS,total=total,draf=draf,segmen=SG,transisi=TR,beku=BK,dialog=DL),open(D+'jadwal.json','w'));print(f'total {total} dtk'+(' (DRAF, tanpa suara)' if draf else ''))
     for q in DL: print(f"{q['mulai']:7.2f}  {q['tokoh']:<10} "+' / '.join(' '.join(w for w,_ in b) for b in q['baris']))
 def taksir():
-    t=sum(taksiran(i)+jeda(i) for i in dlg)+sum(e.get('aksi',0)+(e.get('lamaPergi',.6) if e.get('pergi') else 0)+(1.4 if e.get('keterangan') else 1.4 if e.get('datang') else .9 if e.get('latar') else 0) for e in AD[1:])+AD[0].get('aksi',0)+.6;print(f'perkiraan {t:.0f} dtk'+(f" (target {EP['durasi']} dtk)" if EP.get('durasi') else '')+f', {len(dlg)} kalimat')
+    t=sum(taksiran(i)+jeda(i) for i in dlg)+sum(e.get('aksi',0)+(e.get('lamaPergi',.6) if e.get('pergi') else 0)+(1.7 if e.get('beku') else 0)+(1.4 if e.get('keterangan') else 1.4 if e.get('datang') else .9 if e.get('latar') else 0) for e in AD[1:])+AD[0].get('aksi',0)+.6;print(f'perkiraan {t:.0f} dtk'+(f" (target {EP['durasi']} dtk)" if EP.get('durasi') else '')+f', {len(dlg)} kalimat')
     for k in TK:
         l=[i for i in dlg if AD[i]['tokoh']==k]
         if l: print(f'  {k}: {len(l)} kalimat, {sum(len(kata(i)) for i in l)} kata')

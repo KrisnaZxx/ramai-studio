@@ -35,7 +35,10 @@ Hal kecil yang membuat kanal dikenali dan terasa digarap orang. Tawarkan yang be
 | Orang di latar punya cerita sendiri | tokoh tambahan dengan `posisi` z -1.6, `gerak`, dan `barang` |
 | Kucing oren yang nyempil (sudah jadi ciri @ramaisebelum, selalu dipasang) | `hiasan`, lihat bagian Kucing oren di `arahan.md` |
 | Barang tersembunyi lain yang ditebak penonton | `hiasan` di tempat berbeda tiap episode |
-| Freeze frame dengan coretan ("3 detik sebelum sadar") | `tambahan.js` bagian `atas` |
+| Freeze frame dengan coretan tangan (sudah jadi ciri @ramaisebelum, satu per episode) | `beku`, lihat `arahan.md` |
+| Adegan kucing 1-2 detik setelah cerita selesai, seolah dia pemenangnya | adegan `aksi` penutup dengan `hiasan` |
+| Tulisan iseng di latar yang berganti tiap episode (spanduk, menu, poster) | `teks` pada `latar` |
+| Warga tetap yang muncul lagi di episode lain (ibu warteg, ibu kos, bapak ronda) | catat tokohnya di `profil.md` |
 | Kostum yang berubah mengikuti nasib tokoh | `ganti` |
 | Akhir yang menyambung ke awal, atau ke episode berikutnya | naskah |
 | Ide dari komentar penonton, nama pengomentar disebut | dialog atau `papan` |

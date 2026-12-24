@@ -4,6 +4,7 @@
 |---|---|---|
 | [three.js](https://github.com/mrdoob/three.js) | MIT | termasuk di `assets/proyek/mesin.siap.js` |
 | [Inter](https://github.com/rsms/inter) | SIL OFL 1.1 | huruf caption, di `assets/proyek/font/` |
+| [Permanent Marker](https://fonts.google.com/specimen/Permanent+Marker) | Apache 2.0 | tulisan tangan freeze frame, di `assets/proyek/font/` |
 | [Omnilingual ASR](https://github.com/facebookresearch/omnilingual-asr) | Apache 2.0 | pengecek suara, diunduh saat dipakai |
 | [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) | Apache 2.0 | menjalankan pengecek suara, diunduh saat dipakai |
 | [SFX Kit by Wyzowl](https://github.com/wyzowl/sfx-kit) | CC0 1.0 | sebagian besar efek di `assets/suara/efek/` |

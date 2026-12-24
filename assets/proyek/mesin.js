@@ -95,6 +95,7 @@ window.TOTAL = JD.total; window.SHOTS = SHOT.map(q => [+q.t.toFixed(2), q.j + (q
 const segDi = t => SEG[Math.max(0, SEG.findLastIndex(q => t >= q.t - 1e-4))], shotDi = t => Math.max(0, SHOT.findLastIndex(q => t >= q.t - 1e-4));
 const kvA = document.createElement('canvas'); kvA.width = W; kvA.height = H; const xa = kvA.getContext('2d');
 window.draw = t => {
+  const bk = (JD.beku || []).find(q => t >= q.t && t < q.t + q.lama); if (bk) { bekukan(t, bk); TAMBAHAN.atas?.({ t, x, W, H }); return; }
   const q = (JD.transisi || []).find(q => Math.abs(t - q.t) < q.lama / 2);
   if (!q) gambar(t, segDi(t), shotDi(t));
   else { // dua adegan disambung: a = lama, b = baru
@@ -109,6 +110,18 @@ window.draw = t => {
   }
   tanda(); caption(t); TAMBAHAN.atas?.({ t, x, W, H });
 };
+// Freeze frame: gambar berhenti, memucat, muka tokoh dilingkari dan diberi tulisan tangan.
+function bekukan(t, f) {
+  const tb = f.t - .001, w = t - f.t; gambar(tb, segDi(tb), shotDi(tb)); const kp = K[f.tokoh].kepala, a = kp.localToWorld(new T.Vector3(0, .46, .3)), c = kp.localToWorld(new T.Vector3(.5, .46, .3)); a.project(kam); c.project(kam);
+  const z = 1.06 + .05 * halus(w / .25), px = (a.x + 1) / 2 * W, py = (1 - a.y) / 2 * H, r0 = Math.max(120, Math.hypot((c.x - a.x) / 2 * W, (c.y - a.y) / 2 * H)), R = Math.min(r0 * 1.36 * z, Math.max(150, Math.min(px, W - px) - 58));
+  xa.drawImage(kv, 0, 0); x.save(); x.filter = 'grayscale(.88) contrast(1.12) brightness(.96)'; x.setTransform(z, 0, 0, z, px * (1 - z), py * (1 - z)); x.drawImage(kvA, 0, 0); x.restore(); if (w < .1) { x.fillStyle = `rgba(255,255,255,${.75 * (1 - w / .1)})`; x.fillRect(0, 0, W, H); }
+  const fr = Math.floor(t * 8), ac = k => { const s = Math.sin(fr * 12.9898 + k * 78.233) * 43758.5453; return s - Math.floor(s) - .5; }, coret = (p, warna, tebal, m) => { const n = Math.floor(p.length * m); if (n < 2) return; x.strokeStyle = warna; x.lineWidth = tebal; x.lineCap = x.lineJoin = 'round'; x.beginPath(); p.slice(0, n).forEach(([u, v], i) => i ? x.lineTo(u, v) : x.moveTo(u, v)); x.stroke(); };
+  const L = []; for (let i = 0; i <= 90; i++) { const u = -2.3 + i / 90 * 7.0; L.push([px + Math.cos(u) * (R + i * .35) + Math.sin(u * 3 + ac(1) * 2) * 5, py + Math.sin(u) * (R * .93 + i * .3) + Math.cos(u * 2 + ac(2) * 2) * 5]); } coret(L, '#ff3b30', 16, halus((w - .12) / .42));
+  const ty = Math.min(H * .735, Math.max(H * .6, py + R + 290)), sx = px > W / 2 ? W * .22 : W * .78, ex = px + (sx - px) * .5, ey = py + Math.sqrt(Math.max(0, R * R - (ex - px) ** 2)) * .93 + 46, qx = ex + (sx - ex) * .15, qy = ty - 60, P = []; for (let i = 0; i <= 24; i++) { const u = i / 24, m = (1 - u) ** 2, n = 2 * u * (1 - u), o = u * u; P.push([m * (sx + (sx < px ? -40 : 40)) + n * qx + o * ex, m * (ty - 20) + n * qy + o * ey]); }
+  if (ty - 60 > ey + 50) { coret(P, '#ffe14d', 13, halus((w - .5) / .2)); if (w > .68) { const [u, v] = P[24], [m, n] = P[20], s = Math.atan2(v - n, u - m); coret([[u - Math.cos(s - .6) * 58, v - Math.sin(s - .6) * 58], [u, v], [u - Math.cos(s + .6) * 58, v - Math.sin(s + .6) * 58]], '#ffe14d', 13, 1); } }
+  const k = Math.min(1, Math.max(0, (w - .6) / .14)); if (k > 0) { const kt = f.teks.split(' '), br = [''], u = 100; x.save(); x.font = `${u}px "Permanent Marker"`; for (const q of kt) { const g = (br[br.length - 1] + ' ' + q).trim(); if (x.measureText(g).width > 760 && br[br.length - 1]) br.push(q); else br[br.length - 1] = g; } if (br.length === 1 && kt.length > 2 && x.measureText(br[0]).width > 560) { const h = Math.ceil(kt.length / 2); br.splice(0, 1, kt.slice(0, h).join(' '), kt.slice(h).join(' ')); }
+    x.translate(W / 2 + ac(3) * 3, ty + ac(4) * 3); x.rotate(-.045 + ac(5) * .008); const s = .7 + .3 * k + .1 * Math.sin(k * Math.PI); x.scale(s, s); x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; br.forEach((q, i) => { x.lineWidth = 22; x.strokeStyle = '#17121f'; x.strokeText(q, 0, i * 108); }); br.forEach((q, i) => { x.fillStyle = '#ffe14d'; x.fillText(q, 0, i * 108); }); x.restore(); }
+}
 function gambar(t, b, is) {
   const sh = SHOT[is], t1 = SHOT[is + 1]?.t ?? JD.total, l = LATAR[b.kunci]; if (l !== latarKini) { latarKini?.lepas(s); l.pasang(s); latarKini = l; }
   l.gerak(t); if (l.pintu) l.pintu.rotation.y = -1.45 * (b.pintu0 + (b.pintu - b.pintu0) * halus((t - b.t) / .18)); akting(t, b); hiasi(b, l, t); kamera(t, sh, t1, b); INS.visible = false; TAMBAHAN.tiap?.({ t, b, K, latar: l, kam, scene: s, T, shot: sh });
