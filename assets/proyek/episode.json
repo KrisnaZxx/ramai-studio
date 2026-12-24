@@ -173,14 +173,10 @@
      ]
     }
    },
+   "hening": true,
    "efek": [
-    "srek",
-    [
-     "kertas",
-     0.1
-    ]
-   ],
-   "hening": true
+    "kertas"
+   ]
   },
   {
    "aksi": 1.2,
@@ -189,12 +185,6 @@
     "nanda": "malas",
     "krisna": "senang"
    },
-   "efek": [
-    [
-     "tik",
-     0.1
-    ]
-   ],
    "hening": true
   },
   {
@@ -221,10 +211,7 @@
        ]
       }
      }
-    },
-    "efek": [
-     "pop"
-    ]
+    }
    }
   },
   {
@@ -282,13 +269,7 @@
    "pose": {
     "krisna": null
    },
-   "jeda": 0.2,
-   "efek": [
-    [
-     "kasir",
-     0.1
-    ]
-   ]
+   "jeda": 0.2
   },
   {
    "aksi": 1.3,
@@ -313,10 +294,7 @@
       0,
       0
      ]
-    },
-    "efek": [
-     "dum"
-    ]
+    }
    }
   },
   {
@@ -387,9 +365,6 @@
     }
    },
    "guncang": true,
-   "efek": [
-    "wus-besar"
-   ],
    "hening": true,
    "jeda": 0.35
   },

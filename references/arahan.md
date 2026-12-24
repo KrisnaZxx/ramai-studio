@@ -52,26 +52,19 @@ Sebagian besar biarkan otomatis. Tulis sendiri hanya untuk: reaksi pendengar (`"
 
 Semua efek dan musik berasal dari rekaman dan alat musik asli di `assets/suara/`. Daftar lengkap dengan kegunaannya: `python3 suara.py efek`. Efek yang punya beberapa rekaman dipakai bergiliran supaya tidak terdengar diulang.
 
-**Efek yang paling sering dipakai**
+**Prinsip: sedikit dan nyata.** Yang membuat video terdengar generik adalah efek di setiap momen, bukan kurangnya efek. Mulai dari nol efek, lalu tambahkan hanya kalau adegannya terasa kosong tanpa bunyi itu.
 
-| Untuk | Efek |
-|---|---|
-| Punchline dan kegagalan | `gagal` (terompet sedih), `badumtss`, `kretek`, `jangkrik`, `salah`, `kempes`, `jatuh`, `melas` (biola) |
-| Kejutan | `kaget` (jreng jreng JRENG, pukulan utamanya di detik 0,8), `dum`, `dentum`, `petir`, `deg-degan`, `menegang` |
-| Sikap tokoh | `licik`, `tada`, `surga`, `cling`, `naik`, `boing` |
-| Khas lokal | `kentongan`, `gong`, `kendang`, `bel-toko` (masuk warteg) |
-| Benda | `kasir`, `koin`, `uang-kertas`, `buku`, `catat`, `piring`, `gelas`, `kunyah`, `notif`, `getar`, `dering`, `ketuk` |
+- Paling banyak **2-4 efek per 30 detik**, belum termasuk bunyi otomatis.
+- Utamakan bunyi benda yang terlihat di layar: `piring`, `gelas`, `kasir`, `buku`, `catat`, `bel-toko`, `notif`, `getar`, `dering`, `ketuk`, `koin`.
+- Punchline paling kuat biasanya **hening**: hentikan musik (`musik: false` atau `hening`) dan biarkan jedanya bekerja.
+- Efek hiasan (`wus`, `pop`, `ding`, `cling`, `srek`) dan efek komedi klise (`gagal`, `badumtss`, `kaget`, `boing`, `tada`) **jangan dipakai secara bawaan**. Paling banyak satu per episode, atau kalau pengguna memintanya.
+- Jangan menaruh efek di atas dialog.
 
-**Sudah otomatis, tidak perlu ditulis:** langkah kaki saat `gerak`, pintu saat `pintu` berubah, desir halus saat pindah latar, dan suasana tempat (burung di gang, jangkrik malam hari, keramaian di warteg). Matikan suasana di satu adegan dengan `"suasana": false`, atau semua bunyi otomatis dengan `"efekOtomatis": false` di tingkat episode.
+**Sudah otomatis, tidak perlu ditulis:** langkah kaki saat `gerak`, pintu saat `pintu` berubah, dan suasana tempat yang pelan (burung di gang, jangkrik malam hari, keramaian di warteg). Matikan suasana di satu adegan dengan `"suasana": false`, atau semua bunyi otomatis dengan `"efekOtomatis": false` di tingkat episode.
 
-**Musik** (`musik`): `santai` (ukulele), `kocak` (tuba dan klarinet), `licik` (jinjit), `kejar` (galop cepat), `dangdut` (kendang dan suling), `tegang`, `haru`, `sedih`, atau `false`. Ganti musik mengikuti cerita, dan hentikan tepat sebelum kejutan; perubahan itu lebih lucu daripada menambah efek.
+**Musik** (`musik`): `santai` (ukulele), `kocak` (tuba dan klarinet), `licik` (jinjit), `kejar` (galop cepat), `dangdut` (kendang dan suling), `tegang`, `haru`, `sedih`, atau `false`. Musik adalah latar yang pelan di belakang dialog; jangan dikeraskan kecuali diminta. Dua atau tiga pergantian per episode sudah cukup.
 
-**Supaya tidak generik**
-- Pilih bunyi yang memang ada di adegan (piring di warteg, kasir saat bayar) sebelum bunyi hiasan.
-- Satu momen satu efek. Sekitar 6-10 efek per 30 detik, dan jangan memakai `ding` atau `pop` di tiap kalimat.
-- Tempatkan efek komedi di jeda sesudah kalimat, bukan di atas dialog.
-- Waktu boleh negatif: `["kaget", -0.5]` mulai sebelum gambarnya muncul, supaya pukulannya pas.
-- Volume satu efek: isian ketiga, `["dum", 0, 0.6]`. Semua efek: `kerasEfek`, musik: `kerasMusik` (1 = bawaan).
+**Volume:** satu efek lewat isian ketiga, `["buku", 0, 0.6]`. Semua efek: `kerasEfek`, musik: `kerasMusik` (1 = bawaan, 0,5 = setengahnya). Waktu efek boleh negatif supaya pukulannya pas dengan gambar.
 
 **Efek milik pengguna:** kalau pengguna mengirim file suara (misalnya efek khas kanalnya), simpan di `efek-saya/<nama>.mp3` atau `musik-saya/<nama>.mp3` di folder proyek, lalu panggil dengan nama itu. Kerasnya disamakan otomatis. Ingatkan sekali kalau file itu potongan lagu, film, atau meme milik orang lain, karena bisa kena klaim hak cipta.
 
@@ -79,7 +72,7 @@ Mengubah suara saja tidak perlu render gambar lagi: `susun` lalu `node render.cj
 
 ## Resep
 
-- **Plot twist:** `"aksi": 0.8, "latar": "dramatis", "ekspresi": {"krisna":"kaget"}, "efek": ["kaget"], "guncang": true`, lalu kembali ke latar semula di adegan berikutnya (tulis `latar` lagi).
+- **Plot twist:** `"aksi": 0.8, "latar": "dramatis", "ekspresi": {"krisna":"kaget"}, "guncang": true, "hening": true`, lalu kembali ke latar semula di adegan berikutnya (tulis `latar` lagi).
 - **Orang ketiga di belakang:** `"muncul": "ibu", "posisi": {"ibu": [0, -1.6, 0], "krisna": [-1.35, 0], "nanda": [1.35, 0]}, "shot": "dua"` (dua tokoh depan digeser agar wajahnya terlihat), tokoh depan belum sadar, lalu `sangat-dekat` ke ekspresi panik.
 - **Kabur:** `posisi`, `gerak` dengan `lalu: "hilang"`, `pintu: 1`, lalu `aksi` dengan `pintu: 0` dan efek `brak`. Lihat dua adegan terakhir di contoh.
 - **Flashback atau beda waktu:** `latar` sama dengan `waktu` berbeda.

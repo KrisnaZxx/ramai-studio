@@ -196,8 +196,6 @@ def susun(draf):
                     if not {'derap','langkah','derap-lantai','langkah-lantai'}&tulis_: FX.append((b,nmf,('potong',k.get('lama') or t-b)))
                 if o.get('pintu')==1 and not {'pintu-buka','derit'}&tulis_: FX.append((b,'pintu-buka',1))
                 if o.get('pintu')==0 and i and not {'brak'}&tulis_: FX.append((b+.12,'brak',1))
-            if e.get('latar') and i and not {'wus','wus-besar','wus-pelan','kaget'}&tulis_: FX.append((vis,'wus-pelan',1))
-            if e.get('insert') and not tulis_: FX.append((vis,'srek',1))
         if ms and ms not in MUSIK: sys.exit(f'adegan {i+1}: musik "{ms}" tidak ada. Pilihan: {", ".join(sorted(MUSIK))}, false')
         nm=False if e.get('hening') else ms
         if MU and MU[-1][0]==nm: MU[-1][2]=t
@@ -215,13 +213,13 @@ def susun(draf):
         if n<SR//10: return
         b=np.take(a,np.arange(n)%len(a),0).copy();x,y=min(n//2,int(masuk*SR)),min(n//2,int(keluar*SR));b[:x]*=np.linspace(0,1,x)[:,None];b[n-y:]*=np.linspace(1,0,y)[:,None];pasang(M,p,b,v)
     for k,(nm,p,q) in enumerate(MU):
-        if nm: putar(MUSIK[nm],p,q,.62*EP.get('kerasMusik',1),.03,.05 if k<len(MU)-1 else .5)
+        if nm: putar(MUSIK[nm],p,q,.24*EP.get('kerasMusik',1),.03,.05 if k<len(MU)-1 else .5)
     for nm,p,q in AM:
-        if nm: putar(ASET+f'suasana/{nm}.mp3',p,q,.42,.25,.25)
+        if nm: putar(ASET+f'suasana/{nm}.mp3',p,q,.2,.25,.25)
     for t1,f,v in FX:
         a,pk=efek(f,DE)
         if isinstance(v,tuple): a=np.concatenate([a]*(1+int(v[1]*SR/len(a))))[:int(v[1]*SR)].copy();n=min(len(a),2000);a[-n:]*=np.linspace(1,0,n)[:,None];v=1
-        pasang(X,t1-pk,a,v*EP.get('kerasEfek',1))
+        pasang(X,t1-pk,a,.8*v*EP.get('kerasEfek',1))
     for t1,a in SU: pasang(V,t1,a)
     en=np.convolve(np.abs(V),np.ones(4000)/4000,'same');dk=np.clip(en*8,0,1)[:,None];M=(M*(1-.5*dk)+X*(1-.22*dk)+(V*.95)[:,None])[:int(total*SR)];y=int(.05*SR);M[-y:]*=np.linspace(1,0,y)[:,None]
     os.makedirs(D+'audio',exist_ok=True);tulis(D+'audio/t.wav',M*.6)
