@@ -1,0 +1,1016 @@
+{
+"derap": {
+"kelompok": "badan",
+"untuk": "lari di luar ruangan",
+"file": [
+[
+"derap-1.mp3",
+0
+],
+[
+"derap-2.mp3",
+0
+]
+]
+},
+"derap-lantai": {
+"kelompok": "badan",
+"untuk": "lari di lantai kayu atau ubin",
+"file": [
+[
+"derap-lantai-1.mp3",
+0
+],
+[
+"derap-lantai-2.mp3",
+0
+]
+]
+},
+"gedebuk": {
+"kelompok": "badan",
+"untuk": "jatuh ke lantai",
+"file": [
+[
+"gedebuk-1.mp3",
+0
+],
+[
+"gedebuk-2.mp3",
+0
+],
+[
+"gedebuk-3.mp3",
+0
+],
+[
+"gedebuk-4.mp3",
+0
+]
+]
+},
+"kain": {
+"kelompok": "badan",
+"untuk": "ganti baju, gerak cepat",
+"file": [
+[
+"kain-1.mp3",
+0
+],
+[
+"kain-2.mp3",
+0
+],
+[
+"kain-3.mp3",
+0
+],
+[
+"kain-4.mp3",
+0
+]
+]
+},
+"kunyah": {
+"kelompok": "badan",
+"untuk": "makan kerupuk atau gorengan",
+"file": [
+[
+"kunyah.mp3",
+0
+]
+]
+},
+"langkah": {
+"kelompok": "badan",
+"untuk": "jalan di luar ruangan",
+"file": [
+[
+"langkah-1.mp3",
+0
+],
+[
+"langkah-2.mp3",
+0
+]
+]
+},
+"langkah-lantai": {
+"kelompok": "badan",
+"untuk": "jalan di lantai kayu atau ubin",
+"file": [
+[
+"langkah-lantai-1.mp3",
+0
+],
+[
+"langkah-lantai-2.mp3",
+0
+]
+]
+},
+"sorak": {
+"kelompok": "badan",
+"untuk": "penonton ramai",
+"file": [
+[
+"sorak.mp3",
+0
+]
+]
+},
+"tabok": {
+"kelompok": "badan",
+"untuk": "pukul atau tabok lucu",
+"file": [
+[
+"tabok-1.mp3",
+0
+],
+[
+"tabok-2.mp3",
+0
+],
+[
+"tabok-3.mp3",
+0
+],
+[
+"tabok-4.mp3",
+0
+]
+]
+},
+"tepuk-tangan": {
+"kelompok": "badan",
+"untuk": "sedikit penonton",
+"file": [
+[
+"tepuk-tangan.mp3",
+0
+]
+]
+},
+"bel": {
+"kelompok": "benda",
+"untuk": "bel rumah",
+"file": [
+[
+"bel.mp3",
+0
+]
+]
+},
+"bel-toko": {
+"kelompok": "benda",
+"untuk": "masuk toko atau warteg",
+"file": [
+[
+"bel-toko.mp3",
+0
+]
+]
+},
+"brak": {
+"kelompok": "benda",
+"untuk": "pintu dibanting",
+"file": [
+[
+"brak-1.mp3",
+0.015
+],
+[
+"brak-2.mp3",
+0.015
+],
+[
+"brak-3.mp3",
+0.015
+]
+]
+},
+"buku": {
+"kelompok": "benda",
+"untuk": "buku dibanting ke meja",
+"file": [
+[
+"buku-1.mp3",
+0
+],
+[
+"buku-2.mp3",
+0
+],
+[
+"buku-3.mp3",
+0
+]
+]
+},
+"catat": {
+"kelompok": "benda",
+"untuk": "menulis bon",
+"file": [
+[
+"catat-1.mp3",
+0
+],
+[
+"catat-2.mp3",
+0
+]
+]
+},
+"cebur": {
+"kelompok": "benda",
+"untuk": "jatuh ke air",
+"file": [
+[
+"cebur.mp3",
+0
+]
+]
+},
+"derit": {
+"kelompok": "benda",
+"untuk": "pintu tua, mengendap",
+"file": [
+[
+"derit-1.mp3",
+0
+],
+[
+"derit-2.mp3",
+0
+],
+[
+"derit-3.mp3",
+0
+]
+]
+},
+"gelas": {
+"kelompok": "benda",
+"untuk": "gelas, es batu",
+"file": [
+[
+"gelas-1.mp3",
+0
+],
+[
+"gelas-2.mp3",
+0
+],
+[
+"gelas-3.mp3",
+0
+],
+[
+"gelas-4.mp3",
+0
+]
+]
+},
+"kardus": {
+"kelompok": "benda",
+"untuk": "paket dibuka",
+"file": [
+[
+"kardus.mp3",
+0
+]
+]
+},
+"kertas": {
+"kelompok": "benda",
+"untuk": "membalik halaman",
+"file": [
+[
+"kertas-1.mp3",
+0
+],
+[
+"kertas-2.mp3",
+0
+],
+[
+"kertas-3.mp3",
+0
+]
+]
+},
+"ketuk": {
+"kelompok": "benda",
+"untuk": "mengetuk pintu",
+"file": [
+[
+"ketuk.mp3",
+0
+]
+]
+},
+"kunci": {
+"kelompok": "benda",
+"untuk": "mengunci, gerendel",
+"file": [
+[
+"kunci-1.mp3",
+0
+],
+[
+"kunci-2.mp3",
+0
+]
+]
+},
+"panci": {
+"kelompok": "benda",
+"untuk": "panci, dapur",
+"file": [
+[
+"panci-1.mp3",
+0
+],
+[
+"panci-2.mp3",
+0
+],
+[
+"panci-3.mp3",
+0
+]
+]
+},
+"pecah": {
+"kelompok": "benda",
+"untuk": "kaca pecah",
+"file": [
+[
+"pecah-1.mp3",
+0
+],
+[
+"pecah-2.mp3",
+0
+],
+[
+"pecah-3.mp3",
+0
+]
+]
+},
+"pintu-buka": {
+"kelompok": "benda",
+"untuk": "pintu dibuka",
+"file": [
+[
+"pintu-buka-1.mp3",
+0
+],
+[
+"pintu-buka-2.mp3",
+0
+]
+]
+},
+"piring": {
+"kelompok": "benda",
+"untuk": "piring ditaruh",
+"file": [
+[
+"piring-1.mp3",
+0
+],
+[
+"piring-2.mp3",
+0
+],
+[
+"piring-3.mp3",
+0
+],
+[
+"piring-4.mp3",
+0
+]
+]
+},
+"ritsleting": {
+"kelompok": "benda",
+"untuk": "tas, jaket",
+"file": [
+[
+"ritsleting.mp3",
+0
+]
+]
+},
+"tetes": {
+"kelompok": "benda",
+"untuk": "keran bocor, sepi",
+"file": [
+[
+"tetes.mp3",
+0
+]
+]
+},
+"deg-degan": {
+"kelompok": "drama",
+"untuk": "jantung berdebar",
+"file": [
+[
+"deg-degan.mp3",
+0
+]
+]
+},
+"dentum": {
+"kelompok": "drama",
+"untuk": "momen paling besar",
+"file": [
+[
+"dentum-1.mp3",
+0
+],
+[
+"dentum-2.mp3",
+0
+]
+]
+},
+"dum": {
+"kelompok": "drama",
+"untuk": "tersadar, berat",
+"file": [
+[
+"dum-1.mp3",
+0
+],
+[
+"dum-2.mp3",
+0
+]
+]
+},
+"kaget": {
+"kelompok": "drama",
+"untuk": "jreng jreng JRENG: plot twist",
+"file": [
+[
+"kaget.mp3",
+0
+]
+]
+},
+"menegang": {
+"kelompok": "drama",
+"untuk": "menuju kejutan, 2 detik",
+"file": [
+[
+"menegang.mp3",
+0
+]
+]
+},
+"petir": {
+"kelompok": "drama",
+"untuk": "kabar buruk",
+"file": [
+[
+"petir.mp3",
+0
+]
+]
+},
+"dering": {
+"kelompok": "hp",
+"untuk": "telepon masuk",
+"file": [
+[
+"dering.mp3",
+0
+]
+]
+},
+"getar": {
+"kelompok": "hp",
+"untuk": "HP bergetar di meja",
+"file": [
+[
+"getar.mp3",
+0
+]
+]
+},
+"jepret": {
+"kelompok": "hp",
+"untuk": "foto",
+"file": [
+[
+"jepret-1.mp3",
+0
+],
+[
+"jepret-2.mp3",
+0
+]
+]
+},
+"ketik": {
+"kelompok": "hp",
+"untuk": "mengetik cepat",
+"file": [
+[
+"ketik.mp3",
+0
+]
+]
+},
+"kirim": {
+"kelompok": "hp",
+"untuk": "pesan terkirim",
+"file": [
+[
+"kirim-1.mp3",
+0
+],
+[
+"kirim-2.mp3",
+0
+]
+]
+},
+"klik": {
+"kelompok": "hp",
+"untuk": "menekan tombol",
+"file": [
+[
+"klik-1.mp3",
+0
+],
+[
+"klik-2.mp3",
+0
+]
+]
+},
+"notif": {
+"kelompok": "hp",
+"untuk": "pesan masuk",
+"file": [
+[
+"notif-1.mp3",
+0
+],
+[
+"notif-2.mp3",
+0
+]
+]
+},
+"telepon-jadul": {
+"kelompok": "hp",
+"untuk": "telepon rumah",
+"file": [
+[
+"telepon-jadul.mp3",
+0
+]
+]
+},
+"badumtss": {
+"kelompok": "komedi",
+"untuk": "ba-dum-tss setelah lelucon receh",
+"file": [
+[
+"badumtss.mp3",
+0
+]
+]
+},
+"boing": {
+"kelompok": "komedi",
+"untuk": "memantul, kena kepala",
+"file": [
+[
+"boing-1.mp3",
+0
+],
+[
+"boing-2.mp3",
+0
+]
+]
+},
+"gagal": {
+"kelompok": "komedi",
+"untuk": "terompet sedih: gagal, sial",
+"file": [
+[
+"gagal.mp3",
+0
+]
+]
+},
+"jangkrik": {
+"kelompok": "komedi",
+"untuk": "hening garing",
+"file": [
+[
+"jangkrik.mp3",
+0
+]
+]
+},
+"jatuh": {
+"kelompok": "komedi",
+"untuk": "peluit turun: jatuh, apes",
+"file": [
+[
+"jatuh.mp3",
+0
+]
+]
+},
+"kempes": {
+"kelompok": "komedi",
+"untuk": "semangat hilang",
+"file": [
+[
+"kempes.mp3",
+0
+]
+]
+},
+"kretek": {
+"kelompok": "komedi",
+"untuk": "bunyi derik: diam garing, mikir",
+"file": [
+[
+"kretek.mp3",
+0
+]
+]
+},
+"licik": {
+"kelompok": "komedi",
+"untuk": "jinjit licik: rencana busuk",
+"file": [
+[
+"licik.mp3",
+0
+]
+]
+},
+"melas": {
+"kelompok": "komedi",
+"untuk": "biola mendayu: pura-pura sedih",
+"file": [
+[
+"melas.mp3",
+0
+]
+]
+},
+"naik": {
+"kelompok": "komedi",
+"untuk": "peluit naik: melompat, kaget kecil",
+"file": [
+[
+"naik.mp3",
+0
+]
+]
+},
+"salah": {
+"kelompok": "komedi",
+"untuk": "jawaban salah, ditolak",
+"file": [
+[
+"salah-1.mp3",
+0
+],
+[
+"salah-2.mp3",
+0
+]
+]
+},
+"surga": {
+"kelompok": "komedi",
+"untuk": "cahaya surga: terharu, makanan enak",
+"file": [
+[
+"surga.mp3",
+0
+]
+]
+},
+"tada": {
+"kelompok": "komedi",
+"untuk": "ta-daa: pamer, berhasil",
+"file": [
+[
+"tada.mp3",
+0
+]
+]
+},
+"gong": {
+"kelompok": "lokal",
+"untuk": "gong: resmi dibuka, tersadar",
+"file": [
+[
+"gong.mp3",
+0
+]
+]
+},
+"kendang": {
+"kelompok": "lokal",
+"untuk": "kendang tak-dung: pembuka, goyang",
+"file": [
+[
+"kendang.mp3",
+0
+]
+]
+},
+"kentongan": {
+"kelompok": "lokal",
+"untuk": "kentongan ronda",
+"file": [
+[
+"kentongan.mp3",
+0
+]
+]
+},
+"cling": {
+"kelompok": "muncul",
+"untuk": "berkilau, ide bagus",
+"file": [
+[
+"cling-1.mp3",
+0
+],
+[
+"cling-2.mp3",
+0
+]
+]
+},
+"ding": {
+"kelompok": "muncul",
+"untuk": "ide, jawaban benar",
+"file": [
+[
+"ding-1.mp3",
+0
+],
+[
+"ding-2.mp3",
+0
+]
+]
+},
+"plop": {
+"kelompok": "muncul",
+"untuk": "menghilang, lepas",
+"file": [
+[
+"plop-1.mp3",
+0
+],
+[
+"plop-2.mp3",
+0
+]
+]
+},
+"pop": {
+"kelompok": "muncul",
+"untuk": "barang atau orang muncul",
+"file": [
+[
+"pop-1.mp3",
+0
+],
+[
+"pop-2.mp3",
+0
+],
+[
+"pop-3.mp3",
+0
+],
+[
+"pop-4.mp3",
+0
+]
+]
+},
+"puf": {
+"kelompok": "muncul",
+"untuk": "hilang jadi asap, ganti baju",
+"file": [
+[
+"puf-1.mp3",
+0
+],
+[
+"puf-2.mp3",
+0
+]
+]
+},
+"konfeti": {
+"kelompok": "pesta",
+"untuk": "kejutan ulang tahun",
+"file": [
+[
+"konfeti-1.mp3",
+0
+],
+[
+"konfeti-2.mp3",
+0
+]
+]
+},
+"petasan": {
+"kelompok": "pesta",
+"untuk": "kembang api",
+"file": [
+[
+"petasan.mp3",
+0
+]
+]
+},
+"sedot": {
+"kelompok": "pindah",
+"untuk": "tarikan sebelum kejutan",
+"file": [
+[
+"sedot-1.mp3",
+0.259
+],
+[
+"sedot-2.mp3",
+0.3
+]
+]
+},
+"srek": {
+"kelompok": "pindah",
+"untuk": "geser, sodorkan sesuatu",
+"file": [
+[
+"srek-1.mp3",
+0.0
+],
+[
+"srek-2.mp3",
+0.0
+],
+[
+"srek-3.mp3",
+0.0
+]
+]
+},
+"wus": {
+"kelompok": "pindah",
+"untuk": "gerak atau potongan cepat",
+"file": [
+[
+"wus-1.mp3",
+0.075
+],
+[
+"wus-2.mp3",
+0.07
+],
+[
+"wus-3.mp3",
+0.04
+],
+[
+"wus-4.mp3",
+0.055
+]
+]
+},
+"wus-besar": {
+"kelompok": "pindah",
+"untuk": "pindah adegan, orang melesat",
+"file": [
+[
+"wus-besar-1.mp3",
+0.18
+],
+[
+"wus-besar-2.mp3",
+0.07
+],
+[
+"wus-besar-3.mp3",
+0.16
+]
+]
+},
+"wus-pelan": {
+"kelompok": "pindah",
+"untuk": "pindah lokasi dengan halus",
+"file": [
+[
+"wus-pelan-1.mp3",
+0.3
+],
+[
+"wus-pelan-2.mp3",
+0.14
+]
+]
+},
+"kasir": {
+"kelompok": "uang",
+"untuk": "cha-ching: bayar, untung",
+"file": [
+[
+"kasir.mp3",
+0
+]
+]
+},
+"koin": {
+"kelompok": "uang",
+"untuk": "receh, bayar pas",
+"file": [
+[
+"koin-1.mp3",
+0
+],
+[
+"koin-2.mp3",
+0
+],
+[
+"koin-3.mp3",
+0
+]
+]
+},
+"koin-tumpah": {
+"kelompok": "uang",
+"untuk": "banyak uang receh",
+"file": [
+[
+"koin-tumpah.mp3",
+0
+]
+]
+},
+"uang-kertas": {
+"kelompok": "uang",
+"untuk": "menghitung lembaran",
+"file": [
+[
+"uang-kertas.mp3",
+0
+]
+]
+},
+"alarm": {
+"kelompok": "waktu",
+"untuk": "bangun kesiangan",
+"file": [
+[
+"alarm.mp3",
+0
+]
+]
+},
+"jam-cepat": {
+"kelompok": "waktu",
+"untuk": "dikejar waktu",
+"file": [
+[
+"jam-cepat.mp3",
+0
+]
+]
+},
+"tik": {
+"kelompok": "waktu",
+"untuk": "detik canggung",
+"file": [
+[
+"tik.mp3",
+0
+]
+]
+}
+}

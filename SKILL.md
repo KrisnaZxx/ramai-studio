@@ -76,7 +76,7 @@ Yang diperiksa di cuplikan: wajah tidak tertutup caption atau barang, tokoh tida
 
 ## Langkah 5 - Revisi, atau caption untuk posting
 
-Bersama video, tanyakan apa ada yang mau direvisi. Perubahan gambar (kamera, ekspresi, latar, warna, ukuran caption, efek, musik) cukup ubah `episode.json` lalu render ulang. Perubahan dialog butuh suara baru hanya untuk kalimat itu.
+Bersama video, tanyakan apa ada yang mau direvisi. Perubahan gambar atau suara (kamera, ekspresi, latar, warna, caption, efek, musik) cukup ubah `episode.json`, jalankan `susun` bila menyangkut suara, lalu render ulang. Pengguna juga boleh mengirim efek suara atau musiknya sendiri (lihat bagian Suara di `arahan.md`). Perubahan dialog butuh suara baru hanya untuk kalimat itu.
 
 Kalau pengguna bilang sudah cocok, baca `references/posting.md` dan berikan caption TikTok, judul dan deskripsi YouTube Shorts, serta hashtag, masing-masing di kotak siap salin. Lalu:
 - Kirim juga zip folder proyek tanpa `node_modules`, `chromium`, dan `hasil`, karena tempat kerja di cloud bersifat sementara.
@@ -96,6 +96,7 @@ Kalau pengguna mengubah hal yang berlaku seterusnya (nama kanal, baju tetap toko
 | `references/lemari.md`, `daftar.md`, `katalog/` | semua item dan latar, cara melihat dan menambah |
 | `assets/proyek/` | mesin video; `siapkan.sh` menyalinnya ke folder kerja |
 | `assets/lemari/`, `scripts/` | kode item dan alat katalog |
+| `assets/suara/` | 77 efek, 8 musik, 4 suasana; kegunaannya di `efek.json` |
 
 ## Render selalu di cloud AI ini
 
@@ -114,6 +115,7 @@ Jangan pernah mengaku sudah merender atau mengecek suara kalau perintahnya tidak
 ## Kalau ada yang gagal
 
 - `siapkan.sh` melaporkan OK, TERBATAS, atau GAGAL per bagian. Kalau jaringan yang menghalangi dan pengguna bisa mengaturnya, sebutkan alamat yang perlu diizinkan: registry.npmjs.org, pypi.org, github.com.
+- Kamu tidak bisa mendengar hasil campuran suara. Minta pengguna menilai volume musik dan efeknya.
 - Setelah mengubah `mesin.js` atau isi lemari, jalankan `node scripts/bangun.cjs`, karena render memakai `mesin.siap.js`.
 - Pesan galat mesin menyebut nomor adegan dan pilihan yang benar. Perbaiki `episode.json`, jangan ubah mesinnya.
 - Jangan pakai wajah orang nyata, karakter berhak cipta, atau logo merek; buat versi generiknya.

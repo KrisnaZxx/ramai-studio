@@ -2,6 +2,7 @@
 # bash siapkan.sh FOLDER_PROYEK -> menyiapkan proyek di tempat ini juga (cloud AI atau komputer). Yang sudah ada tidak dipasang lagi.
 set -u; SK="$(cd "$(dirname "$0")/../.." && pwd)"; P="${1:?tulis folder proyek}"; mkdir -p "$P/audio" "$P/suara"; P="$(cd "$P" && pwd)"
 for f in mesin.siap.js render.cjs suara.py font; do cp -r "$SK/assets/proyek/$f" "$P/"; done
+rm -rf "$P/aset-suara"; cp -r "$SK/assets/suara" "$P/aset-suara"; mkdir -p "$P/efek-saya" "$P/musik-saya"
 for f in episode.json tambahan.js; do [ -f "$P/$f" ] || cp "$SK/assets/proyek/$f" "$P/"; done
 KURANG=0; for c in node python3; do command -v $c >/dev/null || { echo "KURANG: $c"; KURANG=1; }; done
 command -v ffmpeg >/dev/null || { (apt-get install -y -qq ffmpeg || { apt-get update -qq && apt-get install -y -qq ffmpeg; }) >/dev/null 2>&1; command -v ffmpeg >/dev/null || { echo "KURANG: ffmpeg"; KURANG=1; }; }

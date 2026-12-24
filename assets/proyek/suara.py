@@ -4,8 +4,9 @@
   python3 suara.py naskah                              teks siap tempel ke TTS, satu kotak per tokoh
   python3 suara.py cek krisna=a.mp3 nanda=b.mp3        cek isi rekaman, potong per kalimat, cari waktu tiap kata (satu file campuran: semua=a.mp3)
   python3 suara.py cek "krisna#9=c.mp3"                ganti satu kalimat saja (nomor adegan 9), yang lain tetap
+  python3 suara.py efek                                daftar efek, musik, suasana
   python3 suara.py susun [--draf]                      gabung suara+musik+efek -> audio/campuran.wav dan jadwal.json (--draf: tanpa rekaman)"""
-import sys,os,re,json,glob,wave,subprocess,itertools,numpy as np
+import sys,os,re,json,glob,wave,subprocess,numpy as np
 D=os.path.dirname(os.path.abspath(__file__))+'/';SR=44100;FPS=30
 EP=json.load(open(D+'episode.json'));AD=EP['adegan'];TK=EP['tokoh']
 dlg=[i for i,e in enumerate(AD) if e.get('teks')]
@@ -18,7 +19,7 @@ huruf=lambda s:re.sub(r'[^a-z]','',s.lower())
 taksiran=lambda i:.12+.052*len(huruf(AD[i]['teks']))+.12*len(re.findall(r'[,.!?](?=\s)',AD[i]['teks']))
 jeda=lambda i:AD[i].get('jeda',.12)
 def tulis(n,a):
-    with wave.open(n,'wb') as w: w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(a,-1,1)*32767).astype(np.int16).tobytes())
+    with wave.open(n,'wb') as w: w.setnchannels(a.shape[1] if a.ndim>1 else 1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(a,-1,1)*32767).astype(np.int16).tobytes())
 def baca(f,sr=SR,af='anull'): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-af',af,'-ar',str(sr),'-ac','1','-f','s16le','-'],check=True,capture_output=True).stdout,np.int16)/32768
 def energi(a,h=SR//100): e=np.sqrt(np.mean(a[:len(a)//h*h].reshape(-1,h)**2,1)+1e-10);return np.convolve(e,np.ones(3)/3,'same')
 
@@ -136,25 +137,28 @@ def baris_caption(ws):  # pembagian baris paling seimbang: maks 19 huruf / 4 kat
     o=[];j=n
     while j: o.append((B[j],j));j=B[j]
     return o[::-1]
-def nada(f,d,h=(1,.45,.2),k=7): x=np.arange(int(d*SR))/SR;return sum(a*np.sin(2*np.pi*f*(j+1)*x) for j,a in enumerate(h))*np.exp(-k*x)*np.minimum(x*300,1)
-mid=lambda m:440*2**((m-69)/12);rg=np.random.default_rng(1)
-def _x(d): return np.arange(int(d*SR))/SR
-def tumpuk(*l):
-    o=np.zeros(max(int(t*SR)+len(a) for t,a in l))
-    for t,a in l: o[int(t*SR):int(t*SR)+len(a)]+=a
-    return o
-derau=lambda d,n:np.convolve(rg.normal(size=int(d*SR)),np.ones(n)/n,'same')
-EFEK={'wus':lambda:derau(.22,9)*np.sin(np.pi*_x(.22)/.22)**2*.45,'pop':lambda:np.sin(2*np.pi*(560*_x(.2)+900*_x(.2)**2))*np.exp(-28*_x(.2))*.3,
- 'ding':lambda:tumpuk((0,nada(1568,.9,(1,.3,.25),5)),(.08,nada(2093,.8,(1,.3),5)))*.13,'koin':lambda:tumpuk((0,nada(1976,.15,k=12)),(.07,nada(2637,.6,k=7)))*.14,
- 'dum':lambda:np.sin(2*np.pi*(95*_x(.5)-60*_x(.5)**2))*np.exp(-6*_x(.5))*.8,'tik':lambda:tumpuk(*[(q*.42,np.sin(2*np.pi*1400*_x(.1))*np.exp(-45*_x(.1))) for q in range(3)])*.08,
- 'brak':lambda:(derau(.35,25)*3+np.sin(2*np.pi*70*_x(.35)))*np.exp(-16*_x(.35))*.7,'derap':lambda:tumpuk(*[(q*.17,np.sin(2*np.pi*130*_x(.2))*np.exp(-45*_x(.2))) for q in range(5)])*.4,
- 'kaget':lambda:tumpuk(*[(0,nada(mid(m),1.1,(1,.6,.4,.3),3)) for m in (48,54,57,63)],(0,derau(.12,5)*.5))*.16,'gagal':lambda:tumpuk(*[(j*.26,nada(mid(m),.4 if j<3 else .9,(1,.6,.45,.3),4 if j<3 else 2.5)) for j,m in enumerate((58,57,56,55))])*.13,
- 'notif':lambda:tumpuk((0,nada(1319,.2,k=14)),(.11,nada(1760,.5,k=9)))*.16,'jangkrik':lambda:np.sin(2*np.pi*4300*_x(1.2))*(np.sin(2*np.pi*26*_x(1.2))>0)*(np.sin(2*np.pi*1.7*_x(1.2))>0)*.03,'kunyah':lambda:tumpuk(*[(q*.24,derau(.09,6)*np.hanning(int(.09*SR))) for q in range(4)])*.4}
-MUSIK={'santai':(118,[(48,60,64,67),(45,57,60,64),(41,57,60,65),(43,59,62,67)],.045,11),'tegang':(132,[(45,57,58,64),(45,57,58,63),(44,56,59,63),(44,56,57,62)],.045,14),'sedih':(76,[(45,57,60,64),(41,57,60,65),(48,55,60,64),(43,55,59,62)],.05,5),'kocak':(140,[(48,60,63,66),(48,60,64,67),(43,59,62,65),(43,59,63,67)],.045,16)}
+ASET=next((p for p in (D+'aset-suara/',D+'../suara/') if os.path.exists(p+'efek.json')),None);SAYA=D+'efek-saya/'
+_muat={}
+def muat(f):   # berkas suara stereo (n,2)
+    if f not in _muat: _muat[f]=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ar',str(SR),'-ac','2','-f','f32le','-'],check=True,capture_output=True).stdout,np.float32).reshape(-1,2)
+    return _muat[f]
+def daftar_efek():
+    d=json.load(open(ASET+'efek.json')) if ASET else {}
+    for f in sorted(glob.glob(SAYA+'*.*')): d[os.path.splitext(os.path.basename(f))[0].lower()]=dict(kelompok='saya',untuk='efek milik kanal',file=[[f,0]])   # efek kanal sendiri menang bila namanya sama
+    return d
+_giliran={}
+def efek(n,DE):   # variasi bergilir supaya bunyi yang sama tidak terdengar berulang
+    v=DE[n]['file'];i=_giliran.get(n,0);_giliran[n]=i+1;f,pk=v[i%len(v)];a=muat(f if os.path.isabs(f) else ASET+'efek/'+f)
+    if DE[n]['kelompok']=='saya': m=np.sqrt(np.convolve(np.mean(a,1)**2,np.ones(2205)/2205,'same').max()+1e-9);a=a*min(4,.13/m)
+    return a,pk
+SUASANA={'gang':('burung','jangkrik'),'teras-kos':('burung','jangkrik'),'taman':('burung','jangkrik'),'sekolah':('burung','jangkrik'),'sawah':('burung','jangkrik'),'rooftop':('angin','angin'),'pantai':('angin','angin'),'lapangan':('burung','jangkrik'),'pos-ronda':('jangkrik','jangkrik'),'angkringan':('rame','rame'),'warteg':('rame','rame'),'kafe':('rame','rame'),'pasar':('rame','rame'),'kondangan':('rame','rame'),'minimarket':('rame','rame')}
+MALAM_BAWAAN={'angkringan','pos-ronda','kamar-gamer'};LUAR={'gang','jalan-raya','taman','sekolah','pantai','sawah','angkringan','rooftop','lapangan','pasar','pos-ronda'}
 def susun(draf):
     pt={} if draf else {int(k):v for k,v in json.load(open(D+'audio/potongan.json')).items()} if os.path.exists(D+'audio/potongan.json') else sys.exit('Belum ada rekaman. Jalankan "cek" dulu, atau "susun --draf".');kur=[i+1 for i in dlg if i not in pt]
     if kur and not draf: sys.exit(f'Rekaman untuk adegan {kur} belum ada.')
-    src={f:baca(f,af='highpass=f=70') for f in {v['file'] for v in pt.values()}};t=.25 if AD[0].get('teks') else 0;SG=[];DL=[];SU=[];FX=[];MU=[];ms=EP.get('musik','santai')
+    src={f:baca(f,af='highpass=f=70') for f in {v['file'] for v in pt.values()}};t=.25 if AD[0].get('teks') else 0;SG=[];DL=[];SU=[];FX=[];MU=[];AM=[];ms=EP.get('musik','santai');DE=daftar_efek();oto=EP.get('efekOtomatis',True);lat=None;ss=None
+    if not ASET: sys.exit('Folder aset-suara tidak ada. Jalankan siapkan.sh lagi.')
+    MUSIK={os.path.basename(f)[:-4]:f for f in glob.glob(ASET+'musik/*.mp3')+glob.glob(D+'musik-saya/*.*')};MUSIK.update({os.path.splitext(os.path.basename(f))[0].lower():f for f in glob.glob(D+'musik-saya/*.*')})
     for i,e in enumerate(AD):
         ms=e.get('musik',ms);t0=t;vis=max(0,t-.06) if i else 0;tg=e.get('tengah');g=dict(i=i,bagian=0,mulai=round(vis,3))
         if e.get('teks'):
@@ -178,27 +182,49 @@ def susun(draf):
         for o,b in ((e,vis),(tg or {},tt)):
             for f in o.get('efek',[]):
                 f=[f] if isinstance(f,str) else f
-                if f[0] not in EFEK: sys.exit(f'adegan {i+1}: efek "{f[0]}" tidak ada. Pilihan: {", ".join(EFEK)}')
-                FX.append((b+(f[1] if len(f)>1 else 0),f[0]))
-        if ms and ms not in MUSIK: sys.exit(f'adegan {i+1}: musik "{ms}" tidak ada. Pilihan: {", ".join(MUSIK)}, false')
+                if f[0] not in DE: sys.exit(f'adegan {i+1}: efek "{f[0]}" tidak ada. Lihat daftarnya: python3 suara.py efek')
+                FX.append((b+(f[1] if len(f)>1 else 0),f[0],f[2] if len(f)>2 else 1))
+        if e.get('latar'): lat=e['latar'] if isinstance(e['latar'],dict) else {'id':e['latar']}
+        if e.get('latar') or 'suasana' in e: wk=lat.get('waktu') or ('malam' if lat['id'] in MALAM_BAWAAN else 'siang');q=SUASANA.get(lat['id']);ss=e['suasana'] if 'suasana' in e else q and q[wk=='malam']
+        if AM and AM[-1][0]==ss: AM[-1][2]=t
+        else: AM.append([ss,vis if AM else 0,t])
+        if oto:   # bunyi yang mengikuti gambar, kecuali sudah ditulis sendiri di adegan itu
+            tulis_={(f if isinstance(f,str) else f[0]) for o in (e,tg or {}) for f in o.get('efek',[])};lantai='' if lat['id'] in LUAR else '-lantai'
+            for o,b in ((e,vis),(tg or {},tt)):
+                for n,k in (o.get('gerak') or {}).items():
+                    lari=k.get('cara')=='lari';nmf=('derap' if lari else 'langkah')+lantai
+                    if not {'derap','langkah','derap-lantai','langkah-lantai'}&tulis_: FX.append((b,nmf,('potong',k.get('lama') or t-b)))
+                if o.get('pintu')==1 and not {'pintu-buka','derit'}&tulis_: FX.append((b,'pintu-buka',1))
+                if o.get('pintu')==0 and i and not {'brak'}&tulis_: FX.append((b+.12,'brak',1))
+            if e.get('latar') and i and not {'wus','wus-besar','wus-pelan','kaget'}&tulis_: FX.append((vis,'wus-pelan',1))
+            if e.get('insert') and not tulis_: FX.append((vis,'srek',1))
+        if ms and ms not in MUSIK: sys.exit(f'adegan {i+1}: musik "{ms}" tidak ada. Pilihan: {", ".join(sorted(MUSIK))}, false')
         nm=False if e.get('hening') else ms
         if MU and MU[-1][0]==nm: MU[-1][2]=t
         else: MU.append([nm,t0 if MU else 0,t])
     total=round(t+(.35 if AD[-1].get('teks') else 0),2)
     for g,h in zip(SG,SG[1:]): g.setdefault('selesai',h['mulai'])
-    SG[-1]['selesai']=total;M=np.zeros(int((total+2)*SR));V=np.zeros_like(M)
+    SG[-1]['selesai']=total;AM[-1][2]=total;NN=int((total+5)*SR);M=np.zeros((NN,2),np.float32);X=np.zeros((NN,2),np.float32);V=np.zeros(NN)
     def pasang(B,t,a,v=1):
-        i=max(0,int(t*SR));n=min(len(a),len(B)-i);B[i:i+n]+=a[:n]*v
-    for nm,p,q in MU:
-        if not nm: continue
-        bpm,ak,v,k=MUSIK[nm];b=30/bpm;z=0
-        while p+z*b<q:
-            c=ak[(z//8)%4]
-            if z%4==0: pasang(M,p+z*b,nada(mid(c[0]),.45),v*1.5)
-            pasang(M,p+z*b,nada(mid(c[1+[0,2,1,2][z%4]]+12),.35,k=k),v if z%2 else v*.7);z+=1
-    for t1,f in FX: pasang(M,t1,EFEK[f]())
+        i=int(t*SR)
+        if i<0: a=a[-i:];i=0
+        n=min(len(a),len(B)-i)
+        if n>0: B[i:i+n]+=a[:n]*v
+    def putar(f,p,q,v,masuk,keluar):   # memutar lagu/suasana dari detik p sampai q
+        a=muat(f);n=int((q-p)*SR)
+        if n<SR//10: return
+        b=np.take(a,np.arange(n)%len(a),0).copy();x,y=min(n//2,int(masuk*SR)),min(n//2,int(keluar*SR));b[:x]*=np.linspace(0,1,x)[:,None];b[n-y:]*=np.linspace(1,0,y)[:,None];pasang(M,p,b,v)
+    for k,(nm,p,q) in enumerate(MU):
+        if nm: putar(MUSIK[nm],p,q,.62*EP.get('kerasMusik',1),.03,.05 if k<len(MU)-1 else .5)
+    for nm,p,q in AM:
+        if nm: putar(ASET+f'suasana/{nm}.mp3',p,q,.42,.25,.25)
+    for t1,f,v in FX:
+        a,pk=efek(f,DE)
+        if isinstance(v,tuple): a=np.concatenate([a]*(1+int(v[1]*SR/len(a))))[:int(v[1]*SR)].copy();n=min(len(a),2000);a[-n:]*=np.linspace(1,0,n)[:,None];v=1
+        pasang(X,t1-pk,a,v*EP.get('kerasEfek',1))
     for t1,a in SU: pasang(V,t1,a)
-    en=np.convolve(np.abs(V),np.ones(4000)/4000,'same');M=(M*(1-.45*np.clip(en*8,0,1))+V*.95)[:int(total*SR)];os.makedirs(D+'audio',exist_ok=True);tulis(D+'audio/t.wav',M*.6)
+    en=np.convolve(np.abs(V),np.ones(4000)/4000,'same');dk=np.clip(en*8,0,1)[:,None];M=(M*(1-.5*dk)+X*(1-.22*dk)+(V*.95)[:,None])[:int(total*SR)];y=int(.05*SR);M[-y:]*=np.linspace(1,0,y)[:,None]
+    os.makedirs(D+'audio',exist_ok=True);tulis(D+'audio/t.wav',M*.6)
     r=subprocess.run(['ffmpeg','-hide_banner','-i',D+'audio/t.wav','-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr;L=float(re.findall(r'I:\s+(-?[\d.]+) LUFS',r)[-1]);gn=max(-6,min(24,-14.5-L)) if L>-60 else 0
     subprocess.run(['ffmpeg','-v','error','-y','-i',D+'audio/t.wav','-af',f'volume={gn}dB,alimiter=limit=0.84:level=false,aresample={SR}',D+'audio/campuran.wav'],check=True);os.remove(D+'audio/t.wav')
     json.dump(dict(fps=FPS,total=total,draf=draf,segmen=SG,dialog=DL),open(D+'jadwal.json','w'));print(f'total {total} dtk'+(' (DRAF, tanpa suara)' if draf else ''))
@@ -211,6 +237,11 @@ def taksir():
     for i in dlg:
         if re.search(r'\d',AD[i]['teks']): print(f'  adegan {i+1}: tulis angka dengan huruf supaya TTS dan pengecek tidak salah: "{AD[i]["teks"]}"')
         if len(kata(i))>12: print(f'  adegan {i+1}: {len(kata(i))} kata, sebaiknya dipecah')
+def daftar():
+    d=daftar_efek();k={}
+    for n,x in d.items(): k.setdefault(x['kelompok'],[]).append(f"{n} ({x['untuk']})")
+    for a,b in k.items(): print(f'{a}: '+', '.join(b))
+    print('musik: '+', '.join(sorted(os.path.splitext(os.path.basename(f))[0] for f in glob.glob(ASET+'musik/*.mp3')+glob.glob(D+'musik-saya/*.*'))));print('suasana: '+', '.join(sorted(os.path.basename(f)[:-4] for f in glob.glob(ASET+'suasana/*.mp3'))))
 def naskah():
     for k,c in TK.items():
         l=[i for i in dlg if AD[i]['tokoh']==k]
@@ -220,6 +251,7 @@ if __name__=='__main__':
     a=sys.argv[1:] or ['']
     if a[0]=='taksir': taksir()
     elif a[0]=='naskah': naskah()
+    elif a[0]=='efek': daftar()
     elif a[0]=='cek' and len(a)>1: cek(a[1:])
     elif a[0]=='susun': susun('--draf' in a)
     else: print(__doc__)

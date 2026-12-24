@@ -54,6 +54,7 @@ Ketik: **"pakai ramai-studio, aku mau bikin video"**
 | Rambut | 22 | | Stelan jadi | 22 |
 | Topi | 21 | | Latar | 26 |
 | Aksesoris | 31 | | Waktu | pagi, siang, sore, malam |
+| Efek suara | 77 | | Musik latar | 8 |
 
 **Latar**
 
@@ -100,7 +101,16 @@ Ketik: **"pakai ramai-studio, aku mau bikin video"**
 ![Ekspresi](references/katalog/katalog-ekspresi.jpg)
 </details>
 
-Daftar lengkap: [references/daftar.md](references/daftar.md)
+**Suara**
+
+Rekaman dan alat musik asli, bukan bunyi buatan kode. File: [efek](assets/suara/efek), [musik](assets/suara/musik), [suasana](assets/suara/suasana).
+
+- Efek komedi, drama, uang, HP, pintu, dapur, langkah kaki, kentongan, kendang, gong
+- Musik: santai, kocak, licik, kejar, dangdut, tegang, haru, sedih
+- Suasana tempat otomatis: burung, jangkrik, keramaian, angin
+- Bisa pakai efek dan musik sendiri: kirim filenya ke AI
+
+Daftar lengkap item: [references/daftar.md](references/daftar.md)
 
 ## Ganti kanal dan tokoh
 

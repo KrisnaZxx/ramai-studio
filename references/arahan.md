@@ -33,8 +33,8 @@ Tiap adegan adalah satu kalimat dialog (`tokoh` + `teks`) atau satu momen tanpa 
 | `shot` | lihat di bawah; kosongkan agar dipilih otomatis |
 | `insert` | close-up barang: `{ "id": "hp", "pemegang": "nanda", "layar": {...} }` |
 | `guncang` | `true` untuk kaget atau benturan |
-| `efek` | `["wus", ["ding", 0.15]]` (nama, detik sesudah adegan mulai) |
-| `musik` | santai, kocak, tegang, sedih, atau `false`; berlaku terus |
+| `efek` | `["piring", ["kasir", 0.9]]` (nama, detik sesudah adegan mulai) |
+| `musik` | nama musik atau `false`; berlaku terus sampai diganti |
 | `hening` | `true`: musik berhenti di adegan ini saja, untuk jeda canggung |
 | `keras`, `tempo`, `jedaDalam` | volume kalimat (1), kecepatan suara (1), jeda dalam kalimat yang dibiarkan (0.3 detik) |
 
@@ -48,9 +48,34 @@ Tiap adegan adalah satu kalimat dialog (`tokoh` + `teks`) atau satu momen tanpa 
 
 Sebagian besar biarkan otomatis. Tulis sendiri hanya untuk: reaksi pendengar (`"shot": "dekat:nanda"` saat Krisna bicara), punchline (`sangat-dekat`), serah terima barang (`dua`), momen bergerak (`lebar`). Kamera khusus: `"kamera": { "pos": [0.15, 2.6, 13], "arah": [-1, 2.2, -1.4], "dorong": 0.8, "miring": -0.03 }`.
 
-## Efek suara
+## Suara
 
-wus (pindah cepat), pop (barang muncul), ding, koin, notif, dum (sadar), kaget (plot twist), gagal (terompet sedih), tik (detik canggung), jangkrik (hening garing), brak (pintu), derap (lari), kunyah. Pakai 4-8 per 30 detik; terlalu sering jadi tidak lucu.
+Semua efek dan musik berasal dari rekaman dan alat musik asli di `assets/suara/`. Daftar lengkap dengan kegunaannya: `python3 suara.py efek`. Efek yang punya beberapa rekaman dipakai bergiliran supaya tidak terdengar diulang.
+
+**Efek yang paling sering dipakai**
+
+| Untuk | Efek |
+|---|---|
+| Punchline dan kegagalan | `gagal` (terompet sedih), `badumtss`, `kretek`, `jangkrik`, `salah`, `kempes`, `jatuh`, `melas` (biola) |
+| Kejutan | `kaget` (jreng jreng JRENG, pukulan utamanya di detik 0,8), `dum`, `dentum`, `petir`, `deg-degan`, `menegang` |
+| Sikap tokoh | `licik`, `tada`, `surga`, `cling`, `naik`, `boing` |
+| Khas lokal | `kentongan`, `gong`, `kendang`, `bel-toko` (masuk warteg) |
+| Benda | `kasir`, `koin`, `uang-kertas`, `buku`, `catat`, `piring`, `gelas`, `kunyah`, `notif`, `getar`, `dering`, `ketuk` |
+
+**Sudah otomatis, tidak perlu ditulis:** langkah kaki saat `gerak`, pintu saat `pintu` berubah, desir halus saat pindah latar, dan suasana tempat (burung di gang, jangkrik malam hari, keramaian di warteg). Matikan suasana di satu adegan dengan `"suasana": false`, atau semua bunyi otomatis dengan `"efekOtomatis": false` di tingkat episode.
+
+**Musik** (`musik`): `santai` (ukulele), `kocak` (tuba dan klarinet), `licik` (jinjit), `kejar` (galop cepat), `dangdut` (kendang dan suling), `tegang`, `haru`, `sedih`, atau `false`. Ganti musik mengikuti cerita, dan hentikan tepat sebelum kejutan; perubahan itu lebih lucu daripada menambah efek.
+
+**Supaya tidak generik**
+- Pilih bunyi yang memang ada di adegan (piring di warteg, kasir saat bayar) sebelum bunyi hiasan.
+- Satu momen satu efek. Sekitar 6-10 efek per 30 detik, dan jangan memakai `ding` atau `pop` di tiap kalimat.
+- Tempatkan efek komedi di jeda sesudah kalimat, bukan di atas dialog.
+- Waktu boleh negatif: `["kaget", -0.5]` mulai sebelum gambarnya muncul, supaya pukulannya pas.
+- Volume satu efek: isian ketiga, `["dum", 0, 0.6]`. Semua efek: `kerasEfek`, musik: `kerasMusik` (1 = bawaan).
+
+**Efek milik pengguna:** kalau pengguna mengirim file suara (misalnya efek khas kanalnya), simpan di `efek-saya/<nama>.mp3` atau `musik-saya/<nama>.mp3` di folder proyek, lalu panggil dengan nama itu. Kerasnya disamakan otomatis. Ingatkan sekali kalau file itu potongan lagu, film, atau meme milik orang lain, karena bisa kena klaim hak cipta.
+
+Mengubah suara saja tidak perlu render gambar lagi: `susun` lalu `node render.cjs` selesai dalam hitungan detik.
 
 ## Resep
 
