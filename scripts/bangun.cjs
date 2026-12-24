@@ -1,0 +1,7 @@
+// Membangun assets/proyek/mesin.siap.js dari mesin.js + lemari. Jalankan setelah mengubah mesin atau isi lemari: node scripts/bangun.cjs
+const fs = require('fs'), os = require('os'), path = require('path'), { execFileSync } = require('child_process');
+const K = path.join(os.tmpdir(), 'lemari-kerja'), nm = path.join(K, 'node_modules'), P = path.join(__dirname, '../assets/proyek');
+if (!fs.existsSync(path.join(nm, 'three')) || !fs.existsSync(path.join(nm, 'esbuild'))) { fs.mkdirSync(K, { recursive: true }); fs.writeFileSync(path.join(K, 'package.json'), '{"private":true}'); execFileSync('npm', ['i', '--no-audit', '--no-fund', '--silent', 'three@^0.180.0', 'esbuild@^0.25.0'], { cwd: K, stdio: 'inherit' }); }
+const G = { './episode.json': '__EP', './jadwal.json': '__JD', './tambahan.js': '__TB' };
+require(path.join(nm, 'esbuild')).build({ entryPoints: [path.join(P, 'mesin.js')], bundle: true, minify: true, legalComments: 'inline', outfile: path.join(P, 'mesin.siap.js'), nodePaths: [nm], logLevel: 'error',
+  plugins: [{ name: 'data', setup(b) { b.onResolve({ filter: /^\.\/(episode\.json|jadwal\.json|tambahan\.js)$/ }, a => ({ path: G[a.path], namespace: 'data' })); b.onLoad({ filter: /.*/, namespace: 'data' }, a => ({ contents: `export default window.${a.path} || {};` })); b.onResolve({ filter: /^\.\/lemari\// }, a => ({ path: path.join(P, '..', a.path) })); } }] }).then(() => console.log('mesin.siap.js', (fs.statSync(path.join(P, 'mesin.siap.js')).size / 1024).toFixed(0) + ' KB'));

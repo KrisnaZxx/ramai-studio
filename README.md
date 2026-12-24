@@ -1,0 +1,113 @@
+# Ramai Studio
+
+Skill AI untuk membuat video pendek komedi 3D (9:16, 1080×1920) dari ide sampai siap unggah.
+
+![Demo](preview/demo.gif)
+
+[Tonton contoh hasil jadi dengan suara](preview/contoh-video.mp4)
+
+## Unduh
+
+**[ramai-studio.zip](https://github.com/KrisnaZxx/ramai-studio/raw/main/unduh/ramai-studio.zip)** (dipakai untuk Claude, ChatGPT, dan Gemini)
+
+## Cara pasang
+
+| Aplikasi | Langkah |
+|---|---|
+| **Claude** (web/desktop) | Customize → Skills → unggah `ramai-studio.zip` |
+| **Claude Code** | `git clone https://github.com/KrisnaZxx/ramai-studio ~/.claude/skills/ramai-studio` |
+| **ChatGPT** | Plugins → tab Skills → Add → Upload from your computer → `ramai-studio.zip` |
+| **Codex** | `git clone https://github.com/KrisnaZxx/ramai-studio ~/.codex/skills/ramai-studio` |
+| **Gemini** (web/Mac) | Skills → Create → Upload → `ramai-studio.zip` |
+| **Gemini CLI** | `gemini skills install https://github.com/KrisnaZxx/ramai-studio` |
+
+Skill di ChatGPT saat ini untuk paket Business, Enterprise, Healthcare, dan Edu. Nama menu bisa berubah.
+
+## Render di cloud AI
+
+Video dirender langsung di cloud AI yang kamu pakai. Tidak perlu memasang apa pun di komputer.
+
+| AI | Status render |
+|---|---|
+| Claude Code (cloud) | ✅ sudah dites |
+| Claude, ChatGPT, Codex, Gemini, Gemini CLI | Bawaannya sama, belum dites |
+
+Syaratnya, AI tersebut bisa menjalankan kode. Kalau di sana tidak bisa, skill tetap mengerjakan ide, naskah, teks TTS, dan caption, lalu memberi file proyeknya.
+
+## Cara pakai
+
+Ketik: **"pakai ramai-studio, aku mau bikin video"**
+
+1. Pilih ide dan durasi.
+2. Setujui atau revisi naskah.
+3. Salin teks ke Gemini TTS, satu file suara per tokoh.
+4. Kirim file suaranya. Suara dicek, lalu video dibuat.
+5. Revisi, atau terima caption dan hashtag untuk TikTok dan YouTube Shorts.
+
+## Isi aset
+
+| Jenis | Jumlah | | Jenis | Jumlah |
+|---|---|---|---|---|
+| Baju | 38 | | Barang | 43 |
+| Celana dan rok | 21 | | Motif kain | 25 |
+| Sepatu | 16 | | Ekspresi | 12 |
+| Rambut | 22 | | Stelan jadi | 22 |
+| Topi | 21 | | Latar | 26 |
+| Aksesoris | 31 | | Waktu | pagi, siang, sore, malam |
+
+**Latar**
+
+![Latar](references/katalog/katalog-latar.jpg)
+
+**Stelan jadi**
+
+![Stelan](references/katalog/katalog-stelan.jpg)
+
+<details><summary>Baju</summary>
+
+![Baju](references/katalog/katalog-baju.jpg)
+</details>
+<details><summary>Celana dan rok</summary>
+
+![Celana](references/katalog/katalog-celana.jpg)
+</details>
+<details><summary>Sepatu</summary>
+
+![Sepatu](references/katalog/katalog-sepatu.jpg)
+</details>
+<details><summary>Rambut</summary>
+
+![Rambut](references/katalog/katalog-rambut.jpg)
+</details>
+<details><summary>Topi</summary>
+
+![Topi](references/katalog/katalog-topi.jpg)
+</details>
+<details><summary>Aksesoris</summary>
+
+![Aksesoris](references/katalog/katalog-aksesoris.jpg)
+</details>
+<details><summary>Barang</summary>
+
+![Barang](references/katalog/katalog-barang.jpg)
+</details>
+<details><summary>Motif kain</summary>
+
+![Motif](references/katalog/katalog-pola.jpg)
+</details>
+<details><summary>Ekspresi</summary>
+
+![Ekspresi](references/katalog/katalog-ekspresi.jpg)
+</details>
+
+Daftar lengkap: [references/daftar.md](references/daftar.md)
+
+## Ganti kanal dan tokoh
+
+- Nama kanal dan tokoh tetap: [references/profil.md](references/profil.md)
+- Format naskah: [references/arahan.md](references/arahan.md)
+- Menambah baju, barang, atau latar: [references/lemari.md](references/lemari.md)
+
+## Lisensi
+
+[MIT](LICENSE). Bebas dipakai, diubah, dan dijual, asal menyertakan teks lisensinya. Komponen pihak ketiga: [NOTICE.md](NOTICE.md).

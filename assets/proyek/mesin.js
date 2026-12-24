@@ -1,0 +1,95 @@
+// Mesin episode: membaca episode.json (naskah + arahan) dan jadwal.json (waktu dari suara.py), lalu menggambar frame lewat window.draw(t).
+import { T, buatKarakter, buatBarang, buatLatar, LACI, KULIT } from './lemari/index.js';
+import { kotak, grup, FONT, bahanGaris } from './lemari/inti.js';
+import EP from './episode.json'; import JD from './jadwal.json'; import TAMBAHAN from './tambahan.js';
+const W = 1080, H = 1920, CAP = { ukuran: 86, y: .66, nyala: '#ffd92e', biasa: '#ffffff', ...EP.caption };
+const kv = document.createElement('canvas'); kv.width = W; kv.height = H; document.body.append(kv); const x = kv.getContext('2d');
+const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: true }); r.setSize(W, H); r.shadowMap.enabled = true;
+const s = new T.Scene(), kam = new T.PerspectiveCamera(30, W / H, .1, 100), halus = v => v < 0 ? 0 : v > 1 ? 1 : v * v * (3 - 2 * v), salin = o => JSON.parse(JSON.stringify(o));
+const nama = Object.keys(EP.tokoh), K = {}, dasar = {}; for (const n of nama) { const { suara, ...c } = EP.tokoh[n]; dasar[n] = c; K[n] = buatKarakter(salin(c)); K[n].grup.visible = false; s.add(K[n].grup); }
+const cek = (n, di) => { if (!K[n]) throw new Error(`${di}: tokoh "${n}" tidak ada. Pilihan: ${nama.join(', ')}`); return n; };
+
+// ---------- susun keadaan per segmen ----------
+const SEG = [], SHOT = [], LATAR = {}; let st = { latar: null, tampak: [], pos: {}, eks: {}, lirik: {}, pose: {}, slot: {}, pintu: 0 };
+const PER_TOKOH = { ekspresi: 'eks', lirik: 'lirik', pose: 'pose' };
+const tata = l => l.length === 1 ? [0] : l.length === 2 ? [-.97, .97] : l.map((_, i) => (i - (l.length - 1) / 2) * 1.85);
+function terapkan(e, di, bicara) {
+  const b = { ...salin(st), gerak: null, guncang: !!e.guncang, pintu0: st.pintu };
+  if (e.latar) { b.latar = typeof e.latar === 'string' ? { id: e.latar } : e.latar; b.tampak = (e.hadir || (st.tampak.length ? st.tampak : nama)).map(n => cek(n, di)); b.pos = {}; const u = tata(b.tampak); b.tampak.forEach((n, i) => { b.pos[n] = [u[i], 0, null]; }); b.pose = {}; b.pintu = b.pintu0 = 0; b.lirik = {}; }
+  for (const n of [].concat(e.muncul || [])) if (!b.tampak.includes(cek(n, di))) { b.tampak.push(n); b.pos[n] ||= [0, 0, null]; if (!e.posisi) { const u = tata(b.tampak); b.tampak.forEach((q, i) => { b.pos[q] = [u[i], 0, null]; }); } }
+  if (e.hilang) b.tampak = b.tampak.filter(n => ![].concat(e.hilang).includes(n));
+  for (const [k, q] of Object.entries(PER_TOKOH)) if (e[k] !== undefined) { if (typeof e[k] === 'string') { if (!bicara) throw new Error(`${di}: ${k} tanpa nama tokoh hanya untuk dialog`); b[q][bicara] = e[k]; } else for (const n in e[k]) b[q][cek(n, di)] = e[k][n]; }
+  for (const n in e.barang || {}) b.slot[cek(n, di)] = { ...b.slot[n], ...e.barang[n] }; for (const n in e.ganti || {}) b.slot[cek(n, di)] = { ...b.slot[n], ...e.ganti[n] };
+  for (const n in e.posisi || {}) b.pos[cek(n, di)] = [e.posisi[n][0], e.posisi[n][1] || 0, e.posisi[n][2] ?? null];
+  if (e.gerak) { b.gerak = {}; for (const n in e.gerak) { const g = e.gerak[n], ttk = [b.pos[cek(n, di)].slice(0, 2), ...(Array.isArray(g.ke[0]) ? g.ke : [g.ke])]; b.gerak[n] = { ...g, ttk }; b.pos[n] = [...ttk[ttk.length - 1], g.rot ?? null]; } }
+  if (e.pintu !== undefined) b.pintu = e.pintu; if (!b.latar) throw new Error(`${di}: adegan pertama harus punya "latar"`);
+  b.kunci = JSON.stringify(b.latar); LATAR[b.kunci] ||= b.latar; st = salin({ latar: b.latar, tampak: b.tampak, pos: b.pos, eks: b.eks, lirik: b.lirik, pose: b.pose, slot: b.slot, pintu: b.pintu });
+  for (const n in b.gerak || {}) if (b.gerak[n].lalu === 'hilang') st.tampak = st.tampak.filter(q => q !== n); return b;
+}
+let akhirShot = '', nd = 0;
+const tambahShot = (t, sp, di, ins) => { let [j, tg] = String(sp).split(':'); if (tg) cek(tg, di); if (!['lebar', 'dua', 'sedang', 'dekat', 'sangat-dekat', 'insert', 'kamera'].includes(j)) throw new Error(`${di}: shot "${j}" tidak ada`); if (['sedang', 'dekat', 'sangat-dekat'].includes(j) && !tg) throw new Error(`${di}: shot "${j}" butuh nama tokoh, contoh "${j}:${nama[0]}"`); SHOT.push({ t, j, tg, ins, no: SHOT.length }); akhirShot = sp; };
+JD.segmen.forEach(g => {
+  const e0 = EP.adegan[g.i], di = `adegan ${g.i + 1}`, e = g.bagian ? e0.tengah : e0, b = terapkan(e, di, e0.tokoh); SEG.push({ ...b, t: g.mulai, sampai: g.selesai, bicara: e0.tokoh, no: g.i });
+  const sp = e.kamera ? 'kamera' : e.shot || (e.insert ? 'insert' : null), lengkap = q => /^(sedang|dekat|sangat-dekat)$/.test(q) && e0.tokoh ? `${q}:${e0.tokoh}` : q;
+  if (sp) return tambahShot(g.mulai, lengkap(sp), di, e.kamera || e.insert); if (g.bagian) return;
+  if (e.latar) { tambahShot(g.mulai, 'lebar', di); if (e0.tokoh && g.baris2 && g.selesai - g.mulai > 1.1) tambahShot(g.baris2, `sedang:${e0.tokoh}`, di); return; }
+  if (!e0.tokoh) return tambahShot(g.mulai, 'dua', di);
+  const m = `sedang:${e0.tokoh}`; tambahShot(g.mulai, ++nd % 5 === 0 && akhirShot !== 'dua' ? 'dua' : akhirShot === m ? `dekat:${e0.tokoh}` : m, di);
+});
+for (const k in LATAR) LATAR[k] = buatLatar(LATAR[k]);
+const INS = grup(s, 0, 50, 0); const insert = new Map();
+function buatInsert(o) { const g = new T.Group(), b = buatBarang({ layarKeDepan: true, ...o }); g.add(b); g.updateMatrixWorld(true); const q = new T.Box3().setFromObject(b), c = q.getCenter(new T.Vector3()), u = q.getSize(new T.Vector3()); b.position.sub(c); g.userData.jarak = Math.max(u.y, u.x * 1.75) * 2.55; if (o.pemegang && /^hp/.test(o.id)) { const p = dasar[cek(o.pemegang, 'insert')], kl = KULIT[p.kulit] || p.kulit || KULIT.kuning, bj = p.baju?.warna?.[0] || LACI.baju[p.baju?.id || p.baju]?.warna[0] || '#cccccc'; kotak(g, .34, .5, .3, kl, -.33, -.34, -.04, { r: .1 }); kotak(g, .16, .34, .14, kl, -.2, -.42, .11, { r: .06, rot: [0, 0, -.6] }); kotak(g, .5, .7, .4, bj, -.46, -.82, -.08, { r: .1 }); } return g; }
+
+// ---------- akting ----------
+const bicaraKini = t => JD.dialog.find(d => t >= d.mulai && t < d.mulai + d.lama), kedip = (t, o) => (t + o) % 2.9 < .11;
+const arahMuka = (b, n) => { const [px, , rot] = b.pos[n]; if (rot !== null && rot !== undefined) return rot; const l = b.tampak.filter(q => q !== n); if (!l.length) return 0; const m = l.reduce((a, q) => a + b.pos[q][0], 0) / l.length; return Math.sign(m - px || 1) * .42; };
+const GERAK_BICARA = [[-.25, .08], [-.9, .12], [-.45, .3], [-.7, .02]];
+function akting(t, b) {
+  const d = bicaraKini(t), slotKini = n => ({ ki: null, ka: null, ...dasar[n], ...b.slot[n] });
+  for (const n of nama) {
+    const k = K[n], g = b.gerak?.[n]; k.grup.visible = b.tampak.includes(n); if (!k.grup.visible) continue; const i = nama.indexOf(n), slot = slotKini(n);
+    k._slot ||= { ki: null, ka: null, ...salin(dasar[n]) }; for (const q in { ...slot, ...k._slot }) { if (!['baju', 'celana', 'sepatu', 'rambut', 'topi', 'aksesoris', 'ki', 'ka'].includes(q)) continue; const a = JSON.stringify(slot[q] ?? null); if (a !== JSON.stringify(k._slot[q] ?? null)) { k.ganti(q, salin(slot[q] ?? null)); k._slot[q] = salin(slot[q] ?? null); } }
+    const m = d?.tokoh === n ? d.mulut[Math.min(d.mulut.length - 1, Math.floor((t - d.mulai) * JD.fps))] : 0, [px, pz] = b.pos[n]; k.grup.position.set(px, 0, pz); k.grup.rotation.y = arahMuka(b, n);
+    k.kepala.rotation.set(-m * .07, 0, Math.sin(t * 2.3 + i * 2) * .025 + m * Math.sin(t * 13 + i) * .035); k.atas.rotation.x = 0; k.atas.position.y = 0; k.atas.scale.y = 1 + Math.sin(t * 3.4 + i * 1.7) * .006 + m * .012; k.kaki.forEach(q => { q.rotation.x = 0; });
+    const ps = b.pose[n] || {}, sisi = px > 0 ? 'ki' : 'ka'; for (const q of ['ki', 'ka']) { let p = ps[q] ?? (slot[q] ? 'pegang' : null); if (!p) { const gb = GERAK_BICARA[b.no % 4]; p = d?.tokoh === n && q === sisi ? [gb[0] * Math.min(1, (t - d.mulai) / .15) + Math.sin(t * 9) * .05, gb[1]] : 'diam'; } k.pose(q, p); }
+    let e = b.eks[n] || dasar[n].ekspresi || 'netral'; const lawan = d ? (d.tokoh === n ? b.tampak.find(q => q !== n) : d.tokoh) : b.tampak.find(q => q !== n), lk = b.lirik[n] || (lawan && b.pos[lawan] ? [Math.sign(b.pos[lawan][0] - px) * .6, 0] : [0, 0]);
+    k.wajah({ ekspresi: e, mulut: m > .05 ? Math.max(.2, m) : ['tertawa', 'kaget', 'panik'].includes(e) && d?.tokoh !== n ? undefined : 0, lirik: lk, kedip: kedip(t, .4 + i * 1.1) && !['kaget', 'panik'].includes(e) });
+    const awal = t - b.t; if (e === 'kaget' && awal < .16 && awal >= 0 && (SEG[b.urut - 1]?.eks[n] || '') !== 'kaget') k.atas.position.y = Math.sin(awal / .16 * Math.PI) * .12;
+    if (g) { const L = g.ttk.slice(1).map((p, j) => Math.hypot(p[0] - g.ttk[j][0], p[1] - g.ttk[j][1])), tot = L.reduce((a, c) => a + c, 0), lama = g.lama || b.sampai - b.t, q = Math.min(1, awal / lama), lari = g.cara === 'lari', f = lari ? 18 : 10; if (q >= 1 && g.lalu === 'hilang') { k.grup.visible = false; continue; }
+      if (q < 1 && tot) { let w = q * tot, j = 0; while (j < L.length - 1 && w > L[j]) w -= L[j++]; const [a, c] = [g.ttk[j], g.ttk[j + 1]], u = w / (L[j] || 1); k.grup.position.set(a[0] + (c[0] - a[0]) * u, Math.abs(Math.sin(awal * f)) * (lari ? .14 : .05), a[1] + (c[1] - a[1]) * u); k.grup.rotation.y = Math.atan2(c[0] - a[0], c[1] - a[1]); k.atas.rotation.x = lari ? .2 : .04; const ay = lari ? 1 : .5; k.kaki.forEach((z, v) => { z.rotation.x = Math.sin(awal * f + v * Math.PI) * ay; }); if (!slot.ka) k.pose('ka', [Math.sin(awal * f) * ay, .1]); if (!slot.ki) k.pose('ki', [-Math.sin(awal * f) * ay, .1]); } }
+  }
+}
+// ---------- kamera ----------
+function kamera(t, sh, t1, b) {
+  const q = Math.min(1, (t - sh.t) / (t1 - sh.t)), arahKe = sh.no % 2 ? 1 : -1; let P, L, fov = 30, dorong = .35, roll = .028 * arahKe;
+  if (sh.j === 'kamera') { ({ pos: P, arah: L, fov = 30, dorong = .4, miring: roll = 0 } = sh.ins); }
+  else if (sh.tg) { const k = K[sh.tg], [px, pz] = b.pos[sh.tg], h = dasar[sh.tg].tinggi || 1, D = { sedang: [7.9, 2.42, 2.75, .35], dekat: [6.2, 2.45, 2.75, .4], 'sangat-dekat': [4.7, 2.7, 2.88, .5] }[sh.j]; P = [px * .2 + (sh.no % 3 - 1) * .12, D[2] * h + (sh.no % 2) * .12, pz + D[0] * (h < .9 ? .88 : 1)]; L = [px * .965, D[1] * h, pz]; dorong = D[3]; if (sh.j === 'sangat-dekat') roll *= 1.6; }
+  else { const X = b.tampak.map(n => b.pos[n][0]), a = Math.min(...X, 0), c = Math.max(...X, 0), Z = Math.max(...b.tampak.map(n => b.pos[n][1]), 0), l = sh.j === 'lebar', d = Math.min(26, Math.max(l ? 18 : 13.5, (c - a + 2.3) / .2805 * (l ? 1.27 : 1.03))); fov = 28; P = [(a + c) / 2, l ? 3.1 : 2.75, Z + d]; L = [(a + c) / 2, l ? 2.05 : 2.15, Z]; dorong = l ? .9 : .4; roll = 0; }
+  const p = new T.Vector3(...P), o = new T.Vector3(...L); p.lerp(o, dorong * q / p.distanceTo(o)); const g = b.guncang ? Math.exp(-(t - b.t) * 7) * .07 : 0; p.x += Math.sin(t * 71) * g; p.y += Math.cos(t * 83) * g;
+  kam.fov = fov; kam.position.copy(p); kam.lookAt(o); kam.rotateZ(roll); kam.updateProjectionMatrix(); kam.updateMatrixWorld(); bahanGaris.uniforms.tebal.value = sh.tg || sh.j === 'insert' ? .0023 : .0019;
+}
+// ---------- tulisan ----------
+function caption(t) {
+  const d = JD.dialog.findLast(d => t >= d.mulai - .02); if (!d || t > d.mulai + d.lama + .22) return; const w = t - d.mulai, kb = Math.max(0, d.baris.findLastIndex(b => w >= b[0][1] - .03)), kt = d.baris[kb], m = kb ? kt[0][1] : 0, kini = Math.max(0, kt.findLastIndex(([, a]) => w >= a - .015));
+  const p = Math.min(1, (w - m + .03) / .1), sk = .85 + .15 * p + .05 * Math.sin(p * Math.PI); let u = CAP.ukuran; const huruf = () => { x.font = `900 ${u}px ${FONT}`; }, ukur = () => { huruf(); const sp = x.measureText(' ').width + u * .1, l = kt.map(([a]) => x.measureText(a).width); return [sp, l, l.reduce((a, c) => a + c, 0) + sp * (l.length - 1)]; }; let [sp, l, lb] = ukur(); if (lb > 900) { u *= 900 / lb; [sp, l, lb] = ukur(); }
+  x.save(); x.translate(W / 2, H * CAP.y); x.scale(sk, sk); x.textBaseline = 'middle'; x.textAlign = 'center'; x.lineJoin = 'round';
+  for (const lapis of [0, 1]) { let a = -lb / 2; kt.forEach(([k, w0], j) => { const q = j === kini ? Math.min(1, Math.max(0, (w - w0 + .015) / .07)) : 0; x.save(); x.translate(a + l[j] / 2, 0); x.scale(1 + .06 * q, 1 + .06 * q); if (!lapis) { x.lineWidth = u * .24; x.strokeStyle = '#15111f'; x.strokeText(k, 0, 0); x.strokeText(k, 0, u * .06); } else { x.fillStyle = j === kini ? CAP.nyala : CAP.biasa; x.fillText(k, 0, 0); } x.restore(); a += l[j] + sp; }); } x.restore();
+}
+function tanda() { if (!EP.kanal) return; x.save(); x.globalAlpha = EP.watermark?.opacity ?? .5; x.font = `800 40px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.shadowColor = 'rgba(20,15,35,.75)'; x.shadowBlur = 8; x.shadowOffsetY = 2; x.fillStyle = '#fff'; x.fillText(EP.kanal, W / 2, H * (EP.watermark?.y ?? .755)); x.restore(); }
+
+SEG.forEach((b, i) => { b.urut = i; }); let latarKini;
+window.TOTAL = JD.total; window.SHOTS = SHOT.map(q => [+q.t.toFixed(2), q.j + (q.tg ? ':' + q.tg : '')]);
+window.draw = t => {
+  const b = SEG[Math.max(0, SEG.findLastIndex(q => t >= q.t))], is = Math.max(0, SHOT.findLastIndex(q => t >= q.t)), sh = SHOT[is], t1 = SHOT[is + 1]?.t ?? JD.total, l = LATAR[b.kunci]; if (l !== latarKini) { latarKini?.lepas(s); l.pasang(s); latarKini = l; }
+  l.gerak(t); if (l.pintu) l.pintu.rotation.y = -1.45 * (b.pintu0 + (b.pintu - b.pintu0) * halus((t - b.t) / .18)); akting(t, b); kamera(t, sh, t1, b); INS.visible = false; TAMBAHAN.tiap?.({ t, b, K, latar: l, kam, scene: s, T, shot: sh });
+  const dekat = sh.tg || sh.j === 'insert', tampil = b.tampak.filter(n => K[n].grup.visible);
+  if (!dekat) { l.grup.visible = true; s.background = l.langit; r.setSize(W, H, false); r.render(s, kam); x.drawImage(r.domElement, 0, 0, W, H); }
+  else {
+    const ins = sh.j === 'insert'; nama.forEach(n => { K[n].grup.visible = false; }); l.grup.visible = true; s.background = l.langit; if (ins) { kam.position.set(.6, 2.8, 5); kam.lookAt(.8, 2.6, 0); kam.updateMatrixWorld(); }
+    r.setSize(W / 2, H / 2, false); r.render(s, kam); x.filter = `blur(${ins ? 16 : 7}px)`; x.drawImage(r.domElement, -24, -40, W + 48, H + 80); x.filter = 'none'; l.grup.visible = false; s.background = null; r.setSize(W, H, false);
+    if (ins) { const k = JSON.stringify(sh.ins); if (!insert.has(k)) { insert.set(k, buatInsert(sh.ins)); INS.add(insert.get(k)); } INS.children.forEach(c => { c.visible = c === insert.get(k); }); INS.visible = true; const j = insert.get(k).userData.jarak * (1 - .07 * (t - sh.t) / (t1 - sh.t)); kam.position.set(j * .04, 50 + j * .05, j); kam.lookAt(0, 49.98 - j * .025, 0); kam.rotateZ(.045); kam.updateMatrixWorld(); } else K[sh.tg].grup.visible = tampil.includes(sh.tg);
+    r.render(s, kam); x.drawImage(r.domElement, 0, 0); l.grup.visible = true; tampil.forEach(n => { K[n].grup.visible = true; });
+  }
+  tanda(); caption(t); TAMBAHAN.atas?.({ t, x, W, H });
+};
+window.siap = true;
