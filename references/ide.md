@@ -1,28 +1,36 @@
-# Bank ide
+# Meracik ide
 
-Setiap kali skill dipakai, tawarkan **8-10 ide cerita** dan **4-5 sentuhan khas**. Bank ini bahan mentah, bukan naskah: gabungkan, balik, dan sesuaikan dengan percakapan, musim, atau hal yang baru dialami pengguna. Jangan menawarkan ide yang sudah pernah jadi episode, dan jangan memberi dua ide dengan jenis kejutan yang sama berurutan. Kanal yang alurnya mirip terus terasa produksi massal dan bisa tidak dimonetisasi YouTube.
+Setiap video baru mendapat **8-10 ide yang diracik saat itu juga**. File ini sengaja tidak berisi contoh ide, karena contoh membuat hasilnya berputar di situ-situ saja. Kanal yang alurnya mirip terus juga terasa produksi massal dan bisa tidak dimonetisasi YouTube.
 
-## Ide cerita
+## Caranya
 
-**Uang dan utang:** nagih utang malah ditagih balik; patungan yang bayar cuma satu orang; "transfer dulu, nanti diganti"; dompet ketinggalan tiap kali makan; belanja diskon yang malah lebih mahal.
+1. **Baca `riwayat.md`** dan ingatan percakapan: episode yang sudah jadi dan ide yang sudah pernah ditawarkan.
+2. **Ambil benih acak**, jalankan dari folder skill: `python3 scripts/benih.py 14` (tambah `--tema kampus` kalau pengguna sudah menyebut tema). Jalankan lagi setiap kali butuh ide; jangan memakai hasil lama.
+3. **Racik.** Dari tiap benih, ambil 2-4 unsur yang paling menarik dan buang sisanya. Benih adalah pemancing, bukan resep: kalau gabungannya terpaksa, lewati. Temukan satu situasi yang konkret, lalu tanyakan "apa yang paling tidak disangka tapi masuk akal di sini?"
+4. **Saring.** Buang ide yang:
+   - mirip riwayat dalam masalah, kejutan, **atau** susunan tempatnya
+   - pertama kali terlintas tanpa benih; itu hampir pasti ide umum yang juga muncul di kanal lain
+   - kejutannya bisa ditebak dari kalimat pertama
+   - kejutannya tidak pernah ditanam di awal cerita
+   - bisa terjadi pada tokoh mana pun; harus karena sifat Krisna atau Nanda
+5. **Ragamkan.** Dalam satu daftar: paling banyak dua ide per tema, tidak ada jenis kejutan yang sama, setidaknya dua ide dengan bentuk cerita yang tidak biasa, dan setidaknya satu ide di mana Krisna bukan biang masalahnya.
+6. **Pakai bahan asli.** Tanyakan satu hal: "ada kejadian lucu atau nyebelin yang kamu alami minggu ini?" Ide dari pengalaman pengguna selalu didahulukan, karena tidak dimiliki kanal lain.
 
-**Kos dan rumah:** kunci tertinggal di dalam; jemuran tertukar; WiFi mati, semua penghuni keluar kamar untuk pertama kali; ibu kos inspeksi mendadak; suara aneh di kamar sebelah; galon habis, saling tuduh.
+## Tema
 
-**Makanan:** mi instan terakhir; diet yang batal lima menit kemudian; pesan "pedas dikit"; berebut gorengan terakhir sambil sok sopan; warteg yang hafal pesanan kita lebih baik dari pacar.
+Hanya penunjuk arah, supaya pengguna bisa memilih suasana. Jangan menulis ide langsung dari daftar ini tanpa benih.
 
-**Kampus dan sekolah:** kerja kelompok satu orang; presentasi dengan file yang salah; titip absen ke orang yang juga titip absen; dosen ternyata ada di grup; revisi skripsi "sedikit lagi".
+kos, rumah dan keluarga, makanan, sekolah dan kampus, kerja, HP dan media sosial, pertemanan, cinta, kampung dan tetangga, belanja, perjalanan, olahraga, liburan, hari besar, kejadian aneh
 
-**Kerja:** izin sakit lalu bertemu bos di mal; rapat yang bisa jadi satu pesan; lembur demi pujian; wawancara kerja yang pewawancaranya mantan.
+Perhatikan juga waktunya: tanggal tua, musim hujan, Ramadan, awal semester, atau hal yang baru disebut pengguna.
 
-**HP dan media sosial:** salah kirim ke grup keluarga; baterai satu persen; foto candid yang diulang dua puluh kali; panggilan penipu yang malah curhat; status "online" yang membongkar kebohongan.
+## Cara menawarkan
 
-**Pertemanan dan cinta:** jadi mak comblang malah ditembak; minta saran cuma untuk tidak didengar; menunggu balasan sambil pura-pura sibuk; kado yang ternyata pernah dia berikan.
+Judul pendek, 1-2 kalimat cerita, lokasi, dan **kejutannya**. Kelompokkan per tema, tandai satu yang kamu sarankan beserta alasannya, dan jangan menyebut soal benih acak. Kalau pengguna bilang idenya kurang, ambil benih baru; jangan memoles daftar yang sama.
 
-**Kampung dan sekitar:** ronda yang ketakutan sendiri; ojek salah jemput; kondangan mantan demi prasmanan; hujan turun tepat setelah jemuran digelar; tetangga yang tahu segalanya.
+## Mencatat
 
-**Aneh tapi masuk akal:** kucing yang jadi penengah; satu hari tanpa bicara; mesin waktu untuk memperbaiki hal sepele; tokoh sadar dirinya ada di video.
-
-Format menawarkan: judul pendek, 1-2 kalimat cerita, lokasi, dan **kejutannya**. Kelompokkan supaya mudah dipilih, tandai satu yang kamu sarankan beserta alasannya.
+Setelah ide dipilih dan setelah episode jadi, tambahkan ke `riwayat.md`: judul, masalahnya, jenis kejutannya, dan tempatnya. Catat juga ide yang ditawarkan tapi tidak dipilih. Folder skill di cloud bersifat sementara, jadi simpan catatannya di tempat yang bertahan: repo skill kalau punya akses, ingatan AI kalau ada, atau kirim ulang zip skill ke pengguna di akhir episode.
 
 ## Sentuhan khas
 

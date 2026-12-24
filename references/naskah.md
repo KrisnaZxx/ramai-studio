@@ -8,15 +8,9 @@
 4. **Kejutan akhir:** membalik anggapan penonton memakai sesuatu yang sudah ditanam di awal.
 5. **Tutup cepat:** berhenti 0,5-1 detik setelah kejutan. Lebih bagus lagi bila kalimat terakhir menyambung ke kalimat pertama supaya video terasa berulang.
 
-## Pola ide yang cocok
+## Dari ide ke cerita
 
-| Pola | Contoh |
-|---|---|
-| Logika terbalik yang terdengar masuk akal | bayar utang pakai uang dari orang yang diutangi |
-| Rahasia ketahuan karena hal kecil | ngaku sakit, tapi suara gerobak bakso di telepon |
-| Salah paham yang makin jauh | "mau nembak" dikira mau melamar |
-| Balas dendam yang mengenai diri sendiri | mengunci teman di luar, kuncinya di teman |
-| Orang ketiga muncul di saat salah | ibu kos berdiri di belakang waktu dijelekkan |
+Ide diracik lewat `ide.md`. Sebelum menulis dialog, pastikan tiga hal: apa yang diinginkan tokoh, apa yang menghalangi, dan benda atau kalimat mana di awal cerita yang nanti dibalik oleh kejutannya.
 
 Hindari menertawakan fisik, agama, suku, atau musibah orang; lelucon datang dari kelakuan tokohnya.
 

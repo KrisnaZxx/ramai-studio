@@ -26,7 +26,7 @@ Baju boleh berganti sesuai cerita, asal warna utamanya tetap merah untuk Krisna 
 
 ## Selera gaya
 
-- Ceritanya bebas, tidak harus soal utang. Selalu tawarkan banyak ide dari berbagai jenis sebelum menulis naskah.
+- Ceritanya bebas, tidak harus soal utang. Selalu tawarkan banyak ide yang diracik baru sebelum menulis naskah; jangan mengulang yang ada di `riwayat.md`.
 - **Kucing oren** nyempil di setiap episode, tempatnya berganti-ganti, tidak pernah dibahas tokoh.
 - Freeze frame tidak dipakai, kecuali pengguna memintanya.
 - Caption: hanya kata yang sedang diucapkan yang kuning, ukuran kecil (68).

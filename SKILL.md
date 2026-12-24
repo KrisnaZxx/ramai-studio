@@ -16,7 +16,7 @@ Baca `references/profil.md` di awal: isinya nama kanal, tokoh tetap, dan selera 
 ## Langkah 1 - Tanya mau bikin apa
 
 Kirim satu pesan pendek berisi:
-1. **8-10 saran ide** yang konkret, masing-masing 1-2 kalimat lengkap dengan kejutan akhirnya, dan lokasinya tersedia di lemari latar. Kelompokkan, buat jenisnya beragam, dan tandai satu yang paling kamu sarankan. Bahan dan aturannya di `references/ide.md`. Lakukan ini setiap kali skill dipakai untuk video baru, bukan hanya yang pertama.
+1. **8-10 saran ide** yang konkret, masing-masing 1-2 kalimat lengkap dengan kejutan akhirnya, dan lokasinya tersedia di lemari latar. Kelompokkan per tema, buat jenisnya beragam, dan tandai satu yang paling kamu sarankan. **Idenya harus diracik baru setiap kali**, dari benih acak (`python3 scripts/benih.py 14`) dan setelah membaca `references/riwayat.md`; caranya di `references/ide.md`. Jangan mengarang dari kepala tanpa benih, karena hasilnya akan mirip terus. Lakukan ini setiap kali skill dipakai untuk video baru.
    Tambahkan **4-5 sentuhan khas** yang bisa dipasang supaya videonya tidak generik (daftarnya di file yang sama).
 2. Pertanyaan: **mau pilih yang mana atau punya ide sendiri?**
 3. Pertanyaan: **berapa detik?** Sarankan 30-45 detik untuk mulai, 60-75 detik untuk cerita penuh.
@@ -90,7 +90,7 @@ Bersama video, tanyakan apa ada yang mau direvisi. Perubahan gambar atau suara (
 
 Kalau pengguna bilang sudah cocok, baca `references/posting.md` dan berikan caption TikTok, judul dan deskripsi YouTube Shorts, serta hashtag, masing-masing di kotak siap salin. Lalu:
 - Kirim juga zip folder proyek tanpa `node_modules`, `chromium`, dan `hasil`, karena tempat kerja di cloud bersifat sementara.
-- Tawarkan ide episode berikutnya yang menyambung.
+- Tambahkan episode ini dan ide yang tidak terpilih ke `references/riwayat.md`, lalu simpan supaya bertahan (caranya di `references/ide.md`, bagian Mencatat).
 
 Kalau pengguna mengubah hal yang berlaku seterusnya (nama kanal, baju tetap tokoh, gaya caption), pakai untuk seterusnya di percakapan ini, dan tawarkan memperbarui `references/profil.md` lalu mengirim ulang skill-nya.
 
@@ -99,7 +99,7 @@ Kalau pengguna mengubah hal yang berlaku seterusnya (nama kanal, baju tetap toko
 | File | Isi |
 |---|---|
 | `references/profil.md` | kanal, tokoh tetap, selera gaya |
-| `references/ide.md` | bank ide cerita, sentuhan khas, aman unggah |
+| `references/ide.md`, `riwayat.md` | cara meracik ide baru, sentuhan khas, aman unggah; ide yang sudah pernah dipakai |
 | `references/naskah.md` | cara menulis cerita dan dialog |
 | `references/arahan.md` | format `episode.json`: shot, ekspresi, barang, gerak, efek, musik |
 | `references/suara-speko.md` | suara otomatis lewat Speko AI |
