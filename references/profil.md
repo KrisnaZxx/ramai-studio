@@ -21,3 +21,4 @@ Baju boleh berganti sesuai cerita, asal warna utamanya tetap merah untuk Krisna 
 - Kamera pembuka lebar: badan tokoh utuh dengan ruang di sekelilingnya. Dekat hanya untuk momen lucu atau kaget.
 - Naskah suara dikirim satu kotak per tokoh; pengguna membalas dengan satu file per tokoh.
 - Suara: musik pelan di belakang dialog, efek sedikit dan hanya bunyi benda nyata di adegan. Efek yang ramai terdengar generik.
+- Pindah lokasi tidak boleh tiba-tiba: tokoh berjalan keluar, layar bergeser, lalu masuk ke tempat baru. Lompat waktu selalu diberi keterangan.

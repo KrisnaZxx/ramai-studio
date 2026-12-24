@@ -72,7 +72,7 @@ node render.cjs --cuplik auto     # lihat semua hasil/cuplikan-*.jpg dulu, perba
 node render.cjs                   # hasil/video.mp4; sekitar 5-8 detik render per detik video, jalankan di latar belakang bila lebih dari 1 menit
 ```
 
-Yang diperiksa di cuplikan: wajah tidak tertutup caption atau barang, tokoh tidak terpotong di shot lebar, barang ada di tangan yang benar, baju tidak menyatu dengan latar, ekspresi cocok dengan dialog. Lalu kirim videonya.
+Yang diperiksa di cuplikan: wajah tidak tertutup caption atau barang, tokoh tidak terpotong di shot lebar, barang ada di tangan yang benar, baju tidak menyatu dengan latar, ekspresi cocok dengan dialog. Periksa juga setiap pindah tempat atau lompat waktu: harus ada tokoh yang pergi dan datang, atau keterangan waktu, dan tidak ada barang atau orang yang muncul mendadak. Lalu kirim videonya.
 
 ## Langkah 5 - Revisi, atau caption untuk posting
 

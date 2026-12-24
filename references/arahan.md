@@ -20,6 +20,7 @@ Tiap adegan adalah satu kalimat dialog (`tokoh` + `teks`) atau satu momen tanpa 
 | `aksi` | lama momen tanpa dialog, detik |
 | `jeda` | diam sesudah kalimat (bawaan 0.12). Beri 0.3-0.6 sebelum punchline |
 | `latar` | pindah tempat: `"gang"` atau `{ "id": "gang", "waktu": "malam", "varian": 1, "teks": "..." }`. **Wajib di adegan pertama.** Posisi dan pose direset |
+| `transisi`, `pergi`, `datang`, `keterangan` | cara pindah tempat atau waktu, lihat bagian Perpindahan |
 | `hadir` | saat pindah latar: siapa saja yang ada, urut dari kiri |
 | `muncul`, `hilang` | nama atau daftar nama yang masuk/keluar layar. Bila `posisi` tidak ditulis, semua yang tampak dijajarkan ulang |
 | `ekspresi` | `"kaget"` untuk pengucap, atau `{ "nanda": "malas" }`. netral, senang, tertawa, kaget, bingung, marah, sedih, malas, licik, malu, panik, pingsan |
@@ -47,6 +48,37 @@ Tiap adegan adalah satu kalimat dialog (`tokoh` + `teks`) atau satu momen tanpa 
 `lebar` (semua tokoh, longgar), `dua` (semua tokoh, lebih dekat), `sedang:nama`, `dekat:nama`, `sangat-dekat:nama`, `insert`. Tanpa nama berarti pengucapnya. Bila kosong: pindah latar dibuka `lebar` lalu ke pengucap, kalimat biasa `sedang`, dan sesekali `dua`.
 
 Sebagian besar biarkan otomatis. Tulis sendiri hanya untuk: reaksi pendengar (`"shot": "dekat:nanda"` saat Krisna bicara), punchline (`sangat-dekat`), serah terima barang (`dua`), momen bergerak (`lebar`). Kamera khusus: `"kamera": { "pos": [0.15, 2.6, 13], "arah": [-1, 2.2, -1.4], "dorong": 0.8, "miring": -0.03 }`.
+
+## Perpindahan tempat dan waktu
+
+Penonton harus selalu tahu tokohnya pindah ke mana, kapan, dan bagaimana. Potongan keras hanya untuk ganti kamera di tempat dan waktu yang sama. Mesin sudah memberi transisi otomatis setiap `latar` berganti, dengan jeda sebentar sebelum dialog pertama; tugasmu memberi alasan perpindahannya.
+
+**Pindah tempat bersama** (pola utama):
+
+```json
+{ "tokoh": "krisna", "teks": "Ayo ke warteg!", "pergi": "kanan" },
+{ "tokoh": "krisna", "teks": "Bu! Ayamnya dua!", "latar": "warteg", "hadir": ["krisna", "nanda", "ibu"], "datang": ["krisna", "nanda"] }
+```
+
+- `pergi`: `"kanan"` atau `"kiri"`, semua tokoh berjalan keluar setelah kalimat selesai.
+- `datang`: `true` atau daftar nama yang berjalan masuk sebelum bicara; yang sudah ada di tempat itu jangan dimasukkan. Masuk dari kiri; bila `pergi` ke kiri, tambahkan `"dari": "kanan"`.
+- Dialog sebelum pindah sebaiknya menyebut tujuannya.
+
+**Lompat waktu di tempat yang sama:** `"keterangan": "SETENGAH JAM KEMUDIAN"` di adegan pertama sesudah lompatan. Layar gelap sebentar dengan tulisan. Wajib setiap kali keadaan berubah tanpa ditunjukkan (makanan tiba-tiba ada, baju ganti, hari berganti). Bisa juga bersama `latar`.
+
+**Jenis `transisi`** (kosongkan agar dipilih otomatis):
+
+| Jenis | Bawaan untuk |
+|---|---|
+| `geser` | tokoh yang sama pindah tempat; arahnya mengikuti `pergi` |
+| `larut` | pindah ke tokoh lain di tempat lain, misalnya telepon |
+| `gelap` | lompat waktu, ganti babak |
+| `iris` | lingkaran menutup lalu membuka, hanya bila cocok dengan leluconnya |
+| `putus` | masuk dan keluar `dramatis`. Selain itu hanya untuk bolak-balik telepon yang cepat, setelah kedua tempat sudah diperkenalkan |
+
+Pengaturan halus: `lamaTransisi`, `lamaPergi`, dan `masuk` (detik sebelum dialog pertama di tempat baru).
+
+**Barang** jangan muncul begitu saja di shot yang sama. Munculkan di potongan kamera berikutnya, sesudah lompatan waktu, atau sebut di dialog dulu.
 
 ## Suara
 

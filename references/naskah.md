@@ -20,6 +20,14 @@
 
 Hindari menertawakan fisik, agama, suku, atau musibah orang; lelucon datang dari kelakuan tokohnya.
 
+## Sambungan antar-adegan
+
+- Sebelum pindah tempat, ada kalimat atau gerak yang membawa ke sana ("Ayo ke warteg!", lalu mereka jalan). Jangan langsung muncul di tempat baru.
+- Kalimat pertama di tempat baru langsung menjelaskan di mana mereka berada.
+- Kalau waktu melompat, tulis keterangannya ("setengah jam kemudian").
+- Baca naskahnya hanya dari kolom "yang terlihat". Kalau ada yang terasa loncat, tambahkan jembatannya.
+- Tiap pindah tempat memakan sekitar 2 detik, jadi 30 detik cukup satu perpindahan.
+
 ## Dialog
 
 - Kalimat 2-8 kata. Lebih dari 12 kata harus dipecah, karena caption dan gerak mulut jadi melelahkan.
