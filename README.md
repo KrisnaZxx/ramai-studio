@@ -4,7 +4,22 @@ Skill AI untuk membuat video pendek komedi 3D (9:16, 1080×1920) dari ide sampai
 
 ![Demo](preview/demo.gif)
 
-[Tonton contoh hasil jadi dengan suara](preview/contoh-video.mp4) | [Lihat contoh storyboard](preview/contoh-storyboard.jpg)
+## Contoh hasil
+
+[![Contoh video](preview/contoh-video.gif)](https://cdn.jsdelivr.net/gh/KrisnaZxx/ramai-studio@main/preview/contoh-video.mp4)
+
+**[▶ Putar dengan suara](https://cdn.jsdelivr.net/gh/KrisnaZxx/ramai-studio@main/preview/contoh-video.mp4)**
+
+## Contoh storyboard
+
+Dibuat sebelum suara dan video, supaya bisa direvisi dulu.
+
+![Storyboard halaman 1](preview/storyboard-1.jpg)
+
+<details><summary>Halaman 2</summary>
+
+![Storyboard halaman 2](preview/storyboard-2.jpg)
+</details>
 
 ## Unduh
 
@@ -123,7 +138,7 @@ Rekaman dan alat musik asli, bukan bunyi buatan kode. File: [efek](assets/suara/
 - Efek komedi, drama, uang, HP, pintu, dapur, langkah kaki, kentongan, kendang, gong
 - Musik: santai, kocak, licik, kejar, dangdut, tegang, haru, sedih
 - Suasana tempat otomatis: burung, jangkrik, keramaian, angin
-- Sampel suara 10 warga: [assets/suara/warga](assets/suara/warga)
+- Sampel suara 10 warga: [dengarkan di bawah](#sampel-suara-warga)
 - Bisa pakai efek dan musik sendiri: kirim filenya ke AI
 
 Daftar lengkap item: [references/daftar.md](references/daftar.md)
@@ -143,6 +158,27 @@ Biaya sekitar 2-3 sen dolar per episode dengan Gemini 3.8 Flash TTS (diuji Desem
 - Warga tetap dan suaranya: [references/warga.md](references/warga.md)
 - Format naskah: [references/arahan.md](references/arahan.md)
 - Menambah baju, barang, atau latar: [references/lemari.md](references/lemari.md)
+
+## Sampel suara warga
+
+Klik gambarnya untuk mendengar. Atau **[▶ putar semuanya sekaligus](https://cdn.jsdelivr.net/gh/KrisnaZxx/ramai-studio@main/preview/perkenalan-warga.mp4)** (1,5 menit).
+
+<table>
+<tr>
+<td align="center" width="20%"><a href="https://cdn.jsdelivr.net/gh/KrisnaZxx/ramai-studio@main/assets/suara/warga/bagas.mp3"><img src="preview/warga/bagas.jpg" alt="Dengarkan Bagas" width="160"></a></td>
+<td align="center" width="20%"><a href="https://cdn.jsdelivr.net/gh/KrisnaZxx/ramai-studio@main/assets/suara/warga/nanda.mp3"><img src="preview/warga/nanda.jpg" alt="Dengarkan Nanda" width="160"></a></td>
+<td align="center" width="20%"><a href="https://cdn.jsdelivr.net/gh/KrisnaZxx/ramai-studio@main/assets/suara/warga/bu-yati.mp3"><img src="preview/warga/bu-yati.jpg" alt="Dengarkan Bu Yati" width="160"></a></td>
+<td align="center" width="20%"><a href="https://cdn.jsdelivr.net/gh/KrisnaZxx/ramai-studio@main/assets/suara/warga/bu-ratna.mp3"><img src="preview/warga/bu-ratna.jpg" alt="Dengarkan Bu Ratna" width="160"></a></td>
+<td align="center" width="20%"><a href="https://cdn.jsdelivr.net/gh/KrisnaZxx/ramai-studio@main/assets/suara/warga/pak-darmo.mp3"><img src="preview/warga/pak-darmo.jpg" alt="Dengarkan Pak Darmo" width="160"></a></td>
+</tr>
+<tr>
+<td align="center" width="20%"><a href="https://cdn.jsdelivr.net/gh/KrisnaZxx/ramai-studio@main/assets/suara/warga/maya.mp3"><img src="preview/warga/maya.jpg" alt="Dengarkan Maya" width="160"></a></td>
+<td align="center" width="20%"><a href="https://cdn.jsdelivr.net/gh/KrisnaZxx/ramai-studio@main/assets/suara/warga/reza.mp3"><img src="preview/warga/reza.jpg" alt="Dengarkan Reza" width="160"></a></td>
+<td align="center" width="20%"><a href="https://cdn.jsdelivr.net/gh/KrisnaZxx/ramai-studio@main/assets/suara/warga/ical.mp3"><img src="preview/warga/ical.jpg" alt="Dengarkan Ical" width="160"></a></td>
+<td align="center" width="20%"><a href="https://cdn.jsdelivr.net/gh/KrisnaZxx/ramai-studio@main/assets/suara/warga/mbah-karto.mp3"><img src="preview/warga/mbah-karto.jpg" alt="Dengarkan Mbah Karto" width="160"></a></td>
+<td align="center" width="20%"><a href="https://cdn.jsdelivr.net/gh/KrisnaZxx/ramai-studio@main/assets/suara/warga/bang-jupri.mp3"><img src="preview/warga/bang-jupri.jpg" alt="Dengarkan Bang Jupri" width="160"></a></td>
+</tr>
+</table>
 
 ## Lisensi
 
