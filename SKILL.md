@@ -11,7 +11,7 @@ Kalau skill ini baru diunggah atau dipanggil tanpa permintaan yang jelas, langsu
 
 Tiap langkah menunggu persetujuan pengguna sebelum lanjut, karena mengubah naskah setelah suara dan gambar jadi berarti mengulang pekerjaan.
 
-Baca `references/profil.md` di awal: isinya nama kanal, tokoh tetap, dan selera gaya.
+Baca `references/profil.md` dan `references/warga.md` di awal: isinya nama kanal, tokoh dan warga tetap beserta suaranya, dan selera gaya.
 
 ## Langkah 1 - Tanya mau bikin apa
 
@@ -60,7 +60,7 @@ Kalau pengguna meminta storyboard di tahap lain (dari ide saja, atau sesudah sua
 **Pilih jalurnya dulu.** Coba `python3 suara.py buat`. Kalau Speko AI bisa dipakai, kamu yang mengurus semua suara dan pengguna tidak perlu melakukan apa-apa. Kalau belum, tawarkan sekali: pakai API key Speko (otomatis) atau membuat suara sendiri di Gemini TTS (manual).
 
 **Jalur otomatis (Speko).** Baca `references/suara-speko.md`: cara menerima key dengan aman, memilih suara, dan mengatur emosi.
-- Tokoh utama memakai **suara tetap** dari `profil.md`. Tokoh tambahan kamu yang pilihkan, dan jangan sama dengan tokoh lain di episode itu.
+- Warga tetap memakai **suara tetap** masing-masing (`references/warga.md`). Tokoh sekali pakai kamu yang pilihkan, dan jangan sama dengan tokoh lain di episode itu.
 - Isi `gaya` di kalimat-kalimat penting sebelum membuat suara.
 - Hasilnya sudah dicek dan diulang otomatis. Kalau semua `ok`, langsung ke render di Langkah 4 tanpa bertanya. Sebutkan biaya dan sisa saldonya.
 
@@ -129,7 +129,8 @@ Kalau pengguna mengubah hal yang berlaku seterusnya (nama kanal, baju tetap toko
 
 | File | Isi |
 |---|---|
-| `references/profil.md` | kanal, tokoh tetap, selera gaya |
+| `references/profil.md` | kanal, tokoh utama, selera gaya |
+| `references/warga.md` | 10 warga tetap: penampilan, sifat, suara |
 | `references/ide.md`, `riwayat.md` | cara meracik ide baru, sentuhan khas, aman unggah; ide yang sudah pernah dipakai |
 | `references/naskah.md` | cara menulis cerita dan dialog |
 | `references/arahan.md` | format `episode.json`: shot, ekspresi, barang, gerak, efek, musik |

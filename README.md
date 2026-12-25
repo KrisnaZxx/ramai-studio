@@ -56,6 +56,10 @@ Ketik: **"pakai ramai-studio, aku mau bikin video"**
 | Aksesoris | 31 | | Waktu | pagi, siang, sore, malam |
 | Efek suara | 77 | | Musik latar | 8 |
 
+**Warga tetap** (penampilan dan suara tetap)
+
+![Warga](references/katalog/katalog-warga.jpg)
+
 **Latar**
 
 ![Latar](references/katalog/katalog-latar.jpg)

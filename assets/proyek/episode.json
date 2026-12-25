@@ -3,89 +3,10 @@
  "kanal": "@ramaisebelum",
  "durasi": 16,
  "musik": "santai",
- "tokoh": {
-  "krisna": {
-   "kulit": "sawo",
-   "baju": {
-    "id": "hoodie",
-    "warna": [
-     "#e23b3b",
-     "#fff4e6"
-    ]
-   },
-   "celana": {
-    "id": "jogger",
-    "warna": [
-     "#2b2f45",
-     "#fff4e6"
-    ]
-   },
-   "sepatu": {
-    "id": "sandal-slide",
-    "warna": [
-     "#23202b",
-     "#e23b3b"
-    ]
-   },
-   "rambut": {
-    "id": "belah-tengah",
-    "warna": "#2a2029"
-   },
-   "aksesoris": [
-    "jam"
-   ],
-   "suara": {
-    "penyedia": "google",
-    "model": "gemini-3.8-flash-tts",
-    "voice": "Charon",
-    "gaya": "Cowok dua puluhan, pede dan tengil, banyak akal. Ngobrol santai logat Jakarta, tempo cepat, meyakinkan."
-   }
-  },
-  "nanda": {
-   "kulit": "kuning",
-   "baju": {
-    "id": "crewneck",
-    "warna": [
-     "#17a398",
-     "#0d6f68",
-     "#fff4e6"
-    ],
-    "teks": "N"
-   },
-   "celana": {
-    "id": "pendek",
-    "warna": [
-     "#e8d2a6"
-    ]
-   },
-   "sepatu": {
-    "id": "sandal-jepit",
-    "warna": [
-     "#ffc93c"
-    ]
-   },
-   "rambut": {
-    "id": "acak",
-    "warna": "#5b3323"
-   },
-   "topi": {
-    "id": "beanie",
-    "warna": [
-     "#ffc93c",
-     "#e8a91c"
-    ]
-   },
-   "aksesoris": [
-    "kacamata-bulat"
-   ],
-   "suara": {
-    "penyedia": "google",
-    "model": "gemini-3.8-flash-tts",
-    "voice": "Puck",
-    "gaya": "Cowok dua puluhan, polos, baik, agak lemot. Ngobrol santai logat Jakarta, suara cowok muda yang ringan."
-   }
-  }
- },
+ "tokoh": [
+  "krisna",
+  "nanda"
+ ],
  "adegan": [
   {
    "tokoh": "krisna",

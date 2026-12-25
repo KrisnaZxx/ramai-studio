@@ -12,7 +12,7 @@ Setiap video baru mendapat **8-10 ide yang diracik saat itu juga**. File ini sen
    - pertama kali terlintas tanpa benih; itu hampir pasti ide umum yang juga muncul di kanal lain
    - kejutannya bisa ditebak dari kalimat pertama
    - kejutannya tidak pernah ditanam di awal cerita
-   - bisa terjadi pada tokoh mana pun; harus karena sifat Krisna atau Nanda
+   - bisa terjadi pada tokoh mana pun; harus karena sifat Krisna, Nanda, atau salah satu warga di `warga.md`
 5. **Ragamkan.** Dalam satu daftar: paling banyak dua ide per tema, tidak ada jenis kejutan yang sama, setidaknya dua ide dengan bentuk cerita yang tidak biasa, dan setidaknya satu ide di mana Krisna bukan biang masalahnya.
 6. **Pakai bahan asli.** Tanyakan satu hal: "ada kejadian lucu atau nyebelin yang kamu alami minggu ini?" Ide dari pengalaman pengguna selalu didahulukan, karena tidak dimiliki kanal lain.
 
@@ -46,7 +46,7 @@ Hal kecil yang membuat kanal dikenali dan terasa digarap orang. Tawarkan yang be
 | Freeze frame dengan coretan tangan (@ramaisebelum tidak memakainya) | `beku`, lihat `arahan.md` |
 | Adegan kucing 1-2 detik setelah cerita selesai, seolah dia pemenangnya | adegan `aksi` penutup dengan `hiasan` |
 | Tulisan iseng di latar yang berganti tiap episode (spanduk, menu, poster) | `teks` pada `latar` |
-| Warga tetap yang muncul lagi di episode lain (ibu warteg, ibu kos, bapak ronda) | catat tokohnya di `profil.md` |
+| Warga tetap yang muncul lagi di episode lain | `warga.md` |
 | Kostum yang berubah mengikuti nasib tokoh | `ganti` |
 | Akhir yang menyambung ke awal, atau ke episode berikutnya | naskah |
 | Ide dari komentar penonton, nama pengomentar disebut | dialog atau `papan` |

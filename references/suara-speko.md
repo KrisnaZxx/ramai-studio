@@ -29,8 +29,8 @@ Di `episode.json`, bagian `tokoh.<nama>.suara`:
 { "penyedia": "google", "model": "gemini-3.8-flash-tts", "voice": "Puck", "gaya": "Cowok dua puluhan, polos, baik, agak lemot. Ngobrol santai logat Jakarta." }
 ```
 
-- **Tokoh utama selalu memakai suara tetap** dari `profil.md`. Jangan menggantinya tanpa diminta, karena penonton mengenali tokoh dari suaranya.
-- **Tokoh tambahan** kamu yang pilihkan. Suara Gemini yang ada di daftar resmi Speko: Charon dan Puck (cowok), Kore, Aoede, Zephyr (cewek). Nama suara Gemini lain di `tts-gemini.md` juga diterima. Pilih yang tidak dipakai tokoh lain di episode itu, dan pakai suara yang sama kalau tokohnya muncul lagi.
+- **Warga tetap selalu memakai suaranya masing-masing** dari `warga.md`, otomatis bila ditulis dengan id-nya. Jangan menggantinya tanpa diminta, karena penonton mengenali tokoh dari suaranya.
+- **Tokoh sekali pakai** kamu yang pilihkan, bebas. Suara Gemini yang ada di daftar resmi Speko: Charon dan Puck (cowok), Kore, Aoede, Zephyr (cewek). Nama suara Gemini lain di `tts-gemini.md` juga diterima. Pilih yang tidak dipakai tokoh lain di episode itu, dan pakai suara yang sama kalau tokohnya muncul lagi.
 - `"sumber": "rekaman"` untuk tokoh yang suaranya dikirim sendiri oleh pengguna; `buat` melewatinya, pasang dengan `cek ibu=<file>`.
 - **Emosi per kalimat** diambil otomatis dari `ekspresi`. Untuk kalimat penting, tulis `"gaya"` di adegannya: `"enteng sekali, seolah hal biasa"`, `"teriak kesal"`, `"terharu, suara bergetar"`. Ini yang membuat dialog terdengar hidup, jadi isi untuk setidaknya sepertiga kalimat.
 - ElevenLabs di Speko butuh isi saldo dulu; penyedia lain bisa memakai saldo gratis.

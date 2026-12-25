@@ -8,7 +8,7 @@ Contoh lengkap yang sudah terbukti: `assets/proyek/episode.json`. Mulai dari sit
   "adegan": [ ... ] }
 ```
 
-`tokoh` memakai item dari `daftar.md` (baju, celana, sepatu, rambut, topi, aksesoris, kulit, cewek, tinggi). Urutan tokoh = urutan berdiri dari kiri. Opsional: `caption: { ukuran, y, nyala }`, `watermark: { opacity, y }`.
+`tokoh` paling mudah ditulis sebagai daftar warga tetap: `["krisna", "nanda", "bu-ratna"]` (lihat `warga.md`). Untuk tokoh baru, pakai item dari `daftar.md` (baju, celana, sepatu, rambut, topi, aksesoris, kulit, cewek, tinggi). Urutan tokoh = urutan berdiri dari kiri. Opsional: `caption: { ukuran, y, nyala }`, `watermark: { opacity, y }`.
 
 ## Satu adegan
 

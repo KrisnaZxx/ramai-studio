@@ -8,19 +8,12 @@ Profil ini milik pemilik kanal @ramaisebelum. Kalau pengguna menyebut kanal atau
 
 ## Tokoh tetap
 
-Konfigurasi lengkapnya ada di `assets/proyek/episode.json` (contoh episode yang sudah pernah jadi). Salin apa adanya supaya penampilannya konsisten antar-episode.
+Konfigurasi lengkapnya ada di `assets/proyek/warga.json`; di `episode.json` cukup tulis namanya.
 
 - **Krisna** (cowok): hoodie merah, rambut belah tengah. Pede, banyak akal, selalu punya alasan.
 - **Nanda** (cowok): crewneck tosca berhuruf N, kupluk kuning, kacamata bulat. Polos, baik, telat sadar. Selalu dipanggil "Nanda", tidak pernah "Nan".
 
-## Suara tetap (Speko AI)
-
-| Tokoh | Penyedia | Model | Suara |
-|---|---|---|---|
-| Krisna | google | gemini-3.8-flash-tts | **Charon** |
-| Nanda | google | gemini-3.8-flash-tts | **Puck** |
-
-Gaya dasarnya ada di `episode.json` contoh. Tokoh lain dipilihkan per episode; catat di sini kalau sering muncul.
+Penampilan dan suara tetap semua tokoh, termasuk delapan warga lain (Bu Yati, Bu Ratna, Pak Darmo, Maya, Reza, Ical, Mbah Karto, Bang Jupri), ada di `warga.md`.
 
 Baju boleh berganti sesuai cerita, asal warna utamanya tetap merah untuk Krisna dan tosca untuk Nanda.
 
@@ -32,5 +25,5 @@ Baju boleh berganti sesuai cerita, asal warna utamanya tetap merah untuk Krisna 
 - Caption: hanya kata yang sedang diucapkan yang kuning, ukuran kecil (68).
 - Kamera pembuka lebar: badan tokoh utuh dengan ruang di sekelilingnya. Dekat hanya untuk momen lucu atau kaget.
 - Suara dibuat otomatis lewat Speko. Kalau terpaksa manual: satu kotak teks per tokoh, satu file per tokoh.
-- Suara: musik pelan di belakang dialog, efek sedikit dan hanya bunyi benda nyata di adegan. Efek yang ramai terdengar generik.
+- Suara: musik sangat pelan di belakang dialog (sudah tiga kali diminta dikecilkan, jangan dikeraskan), efek sedikit dan hanya bunyi benda nyata di adegan. Efek yang ramai terdengar generik.
 - Pindah lokasi tidak boleh tiba-tiba: tokoh berjalan keluar, layar bergeser, lalu masuk ke tempat baru. Lompat waktu selalu diberi keterangan.

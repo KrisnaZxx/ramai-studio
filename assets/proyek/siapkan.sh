@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # bash siapkan.sh FOLDER_PROYEK -> menyiapkan proyek di tempat ini juga (cloud AI atau komputer). Yang sudah ada tidak dipasang lagi.
 set -u; SK="$(cd "$(dirname "$0")/../.." && pwd)"; P="${1:?tulis folder proyek}"; mkdir -p "$P/audio" "$P/suara"; P="$(cd "$P" && pwd)"
-for f in mesin.siap.js render.cjs suara.py font; do cp -r "$SK/assets/proyek/$f" "$P/"; done
+for f in mesin.siap.js render.cjs suara.py warga.json font; do cp -r "$SK/assets/proyek/$f" "$P/"; done
 rm -rf "$P/aset-suara"; cp -r "$SK/assets/suara" "$P/aset-suara"; mkdir -p "$P/efek-saya" "$P/musik-saya"
 for f in episode.json tambahan.js; do [ -f "$P/$f" ] || cp "$SK/assets/proyek/$f" "$P/"; done
 KURANG=0; for c in node python3; do command -v $c >/dev/null || { echo "KURANG: $c"; KURANG=1; }; done
 command -v ffmpeg >/dev/null || { (apt-get install -y -qq ffmpeg || { apt-get update -qq && apt-get install -y -qq ffmpeg; }) >/dev/null 2>&1; command -v ffmpeg >/dev/null || { echo "KURANG: ffmpeg"; KURANG=1; }; }
 coba() { # render satu frame contoh di folder terpisah, supaya episode pengguna tidak tersentuh
-  local c="$P/.coba"; rm -rf "$c"; mkdir -p "$c"; for f in mesin.siap.js render.cjs font episode.json; do cp -r "$SK/assets/proyek/$f" "$c/"; done; cp "$SK/assets/proyek/contoh-jadwal.json" "$c/jadwal.json"
+  local c="$P/.coba"; rm -rf "$c"; mkdir -p "$c"; for f in mesin.siap.js render.cjs warga.json font episode.json; do cp -r "$SK/assets/proyek/$f" "$c/"; done; cp "$SK/assets/proyek/contoh-jadwal.json" "$c/jadwal.json"
   for d in node_modules chromium; do [ -d "$P/$d" ] && ln -s "$P/$d" "$c/$d"; done; (cd "$c" && timeout 60 node render.cjs --cuplik 0.5 >/dev/null 2>"$P/audio/galat.txt" && [ -s hasil/cuplikan-1.jpg ]); local r=$?; rm -rf "$c"; return $r; }
 M="${LEMARI_ASR:-$HOME/.cache/lemari-asr}"; N=sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12
 ( if coba; then echo "OK: render (browser sudah ada di sini)"

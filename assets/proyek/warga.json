@@ -1,0 +1,370 @@
+{
+ "krisna": {
+  "nama": "Krisna",
+  "peran": "Tokoh utama",
+  "sifat": "Pede, banyak akal, selalu punya alasan",
+  "khas": "Tenang, gua punya ide.",
+  "tampilan": {
+   "kulit": "sawo",
+   "baju": {
+    "id": "hoodie",
+    "warna": [
+     "#e23b3b",
+     "#fff4e6"
+    ]
+   },
+   "celana": {
+    "id": "jogger",
+    "warna": [
+     "#2b2f45",
+     "#fff4e6"
+    ]
+   },
+   "sepatu": {
+    "id": "sandal-slide",
+    "warna": [
+     "#23202b",
+     "#e23b3b"
+    ]
+   },
+   "rambut": {
+    "id": "belah-tengah",
+    "warna": "#2a2029"
+   },
+   "aksesoris": [
+    "jam"
+   ]
+  },
+  "suara": {
+   "penyedia": "google",
+   "model": "gemini-3.8-flash-tts",
+   "voice": "Charon",
+   "gaya": "Cowok dua puluhan, pede dan tengil, banyak akal. Ngobrol santai logat Jakarta, tempo cepat, meyakinkan."
+  },
+  "sampel": "Halo, gua Krisna. Telat itu bukan salah gua, jamnya aja yang kecepetan. Tenang, gua punya ide!"
+ },
+ "nanda": {
+  "nama": "Nanda",
+  "peran": "Tokoh utama",
+  "sifat": "Polos, baik, telat sadar",
+  "khas": "Perasaan gua ga enak.",
+  "tampilan": {
+   "kulit": "kuning",
+   "baju": {
+    "id": "crewneck",
+    "warna": [
+     "#17a398",
+     "#0d6f68",
+     "#fff4e6"
+    ],
+    "teks": "N"
+   },
+   "celana": {
+    "id": "pendek",
+    "warna": [
+     "#e8d2a6"
+    ]
+   },
+   "sepatu": {
+    "id": "sandal-jepit",
+    "warna": [
+     "#ffc93c"
+    ]
+   },
+   "rambut": {
+    "id": "acak",
+    "warna": "#5b3323"
+   },
+   "topi": {
+    "id": "beanie",
+    "warna": [
+     "#ffc93c",
+     "#e8a91c"
+    ]
+   },
+   "aksesoris": [
+    "kacamata-bulat"
+   ]
+  },
+  "suara": {
+   "penyedia": "google",
+   "model": "gemini-3.8-flash-tts",
+   "voice": "Puck",
+   "gaya": "Cowok dua puluhan, polos, baik, agak lemot. Ngobrol santai logat Jakarta, suara cowok muda yang ringan."
+  },
+  "sampel": "Halo, gua Nanda. Kata Krisna ini cuma sebentar. Itu tiga jam yang lalu. Perasaan gua ga enak."
+ },
+ "bu-yati": {
+  "nama": "Bu Yati",
+  "peran": "Pemilik warteg",
+  "sifat": "Ramah, ceplas-ceplos, hafal rahasia semua pelanggan",
+  "khas": "Ibu sih cuma nyatet.",
+  "tampilan": {
+   "cewek": true,
+   "kulit": "sawo",
+   "baju": {
+    "id": "celemek",
+    "warna": [
+     "#fff4e6",
+     "#7c4dff"
+    ]
+   },
+   "celana": "kain-batik",
+   "sepatu": "sandal-jepit",
+   "rambut": "cepol",
+   "aksesoris": [
+    "anting"
+   ]
+  },
+  "suara": {
+   "penyedia": "google",
+   "model": "gemini-3.8-flash-tts",
+   "voice": "Sulafat",
+   "gaya": "Bu Yati, ibu pemilik warteg umur empat puluhan. Ramah, ceplas-ceplos, medok Jawa ringan, datar seolah semua hal biasa saja."
+  },
+  "sampel": "Saya Bu Yati, yang punya warteg. Siapa jadian, siapa putus, saya tau semua. Ibu sih cuma nyatet."
+ },
+ "bu-ratna": {
+  "nama": "Bu Ratna",
+  "peran": "Ibu kos",
+  "sifat": "Galak, hemat listrik, muncul di saat yang salah",
+  "khas": "Kos saya bukan hotel!",
+  "tampilan": {
+   "cewek": true,
+   "kulit": "kuning",
+   "baju": {
+    "id": "daster",
+    "warna": [
+     "#c2410c",
+     "#ffd9a0"
+    ]
+   },
+   "celana": {
+    "id": "legging",
+    "warna": [
+     "#3b1f1a"
+    ]
+   },
+   "sepatu": {
+    "id": "sandal-jepit",
+    "warna": [
+     "#c2410c"
+    ]
+   },
+   "rambut": {
+    "id": "ibu-ibu",
+    "warna": "#4a1f2b"
+   },
+   "aksesoris": [
+    "anting",
+    {
+     "id": "liontin"
+    }
+   ],
+   "ekspresi": "marah"
+  },
+  "suara": {
+   "penyedia": "google",
+   "model": "gemini-3.8-flash-tts",
+   "voice": "Gacrux",
+   "gaya": "Bu Ratna, ibu kos umur lima puluhan. Galak, cerewet, tegas, suara lantang, hobi menyindir."
+  },
+  "sampel": "Saya Bu Ratna, yang punya kos! Itu lampu kamar mandi nyala dari kemarin, siapa? Kos saya bukan hotel!"
+ },
+ "pak-darmo": {
+  "nama": "Pak Darmo",
+  "peran": "Ketua RT",
+  "sifat": "Sok resmi, semua hal dirapatkan",
+  "khas": "Ini harus dimusyawarahkan.",
+  "tampilan": {
+   "kulit": "sawo",
+   "baju": "batik-parang",
+   "celana": {
+    "id": "bahan",
+    "warna": [
+     "#2b2f45"
+    ]
+   },
+   "sepatu": "pantofel",
+   "rambut": "cepak",
+   "topi": "peci",
+   "aksesoris": [
+    "kumis",
+    "jam"
+   ]
+  },
+  "suara": {
+   "penyedia": "google",
+   "model": "gemini-3.8-flash-tts",
+   "voice": "Orus",
+   "gaya": "Pak Darmo, bapak ketua RT umur lima puluhan. Sok resmi seperti pejabat, suara berat dan mantap, serius untuk hal sepele."
+  },
+  "sampel": "Selamat siang, saya Pak Darmo, ketua RT. Sandal saya tertukar sebelah. Ini harus dimusyawarahkan."
+ },
+ "maya": {
+  "nama": "Maya",
+  "peran": "Mahasiswi, tetangga kos",
+  "sifat": "Paling waras, sarkastik, selalu benar",
+  "khas": "Bagus. Bodoh, tapi bagus.",
+  "tampilan": {
+   "cewek": true,
+   "kulit": "kuning",
+   "baju": {
+    "id": "jaket-denim"
+   },
+   "celana": {
+    "id": "rok-plisket",
+    "warna": [
+     "#2b2733"
+    ]
+   },
+   "sepatu": "sneakers-tinggi",
+   "rambut": {
+    "id": "bob",
+    "warna": "#3a1f33"
+   },
+   "aksesoris": [
+    "tws"
+   ],
+   "ekspresi": "malas"
+  },
+  "suara": {
+   "penyedia": "google",
+   "model": "gemini-3.8-flash-tts",
+   "voice": "Despina",
+   "gaya": "Maya, mahasiswi umur dua puluhan. Cerdas, santai, sarkastik, nada kalem dan sedikit meledek."
+  },
+  "sampel": "Gua Maya. Kalian mau manjat pagar, padahal pintunya ga dikunci? Bagus. Bodoh, tapi bagus."
+ },
+ "reza": {
+  "nama": "Reza",
+  "peran": "Penghuni kamar sebelah",
+  "sifat": "Gamer kurang tidur, tidak tahu hari apa",
+  "khas": "Bentar, satu match lagi.",
+  "tampilan": {
+   "kulit": "terang",
+   "baju": {
+    "id": "hoodie",
+    "warna": [
+     "#3a2d6b",
+     "#26c6b9"
+    ]
+   },
+   "celana": {
+    "id": "jogger",
+    "warna": [
+     "#4a4a5c",
+     "#26c6b9"
+    ]
+   },
+   "sepatu": "kaos-kaki",
+   "rambut": {
+    "id": "gondrong",
+    "warna": "#2b2430"
+   },
+   "aksesoris": [
+    "headphone"
+   ],
+   "ekspresi": "malas"
+  },
+  "suara": {
+   "penyedia": "google",
+   "model": "gemini-3.8-flash-tts",
+   "voice": "Enceladus",
+   "gaya": "Reza, cowok gamer umur dua puluhan yang kurang tidur. Ngantuk, lemas, bicara pelan setengah sadar."
+  },
+  "sampel": "Gua Reza, kamar sebelah. Sarapan? Bukannya barusan makan malem? Bentar, satu match lagi."
+ },
+ "ical": {
+  "nama": "Ical",
+  "peran": "Bocah SD",
+  "sifat": "Terlalu jujur, saksi semua kejadian",
+  "khas": "Kata Mama, bohong itu dosa.",
+  "tampilan": {
+   "tinggi": 0.78,
+   "kulit": "sawo",
+   "baju": "seragam-sd",
+   "celana": "merah-sd",
+   "sepatu": "sekolah-hitam",
+   "rambut": "mangkok",
+   "aksesoris": [
+    "ransel",
+    "plester"
+   ],
+   "ekspresi": "senang"
+  },
+  "suara": {
+   "penyedia": "google",
+   "model": "gemini-3.8-flash-tts",
+   "voice": "Leda",
+   "gaya": "Ical, anak laki-laki SD umur delapan tahun. Suara anak kecil, ceria, polos, terlalu jujur, semangat.",
+   "nada": 3
+  },
+  "sampel": "Aku Ical, kelas dua! Tadi Kak Krisna bilang jangan bilang siapa-siapa. Tapi kata Mama, bohong itu dosa!"
+ },
+ "mbah-karto": {
+  "nama": "Mbah Karto",
+  "peran": "Sesepuh kampung",
+  "sifat": "Nasihatnya bijak di awal, ngawur di akhir",
+  "khas": "Zaman Mbah dulu...",
+  "tampilan": {
+   "kulit": "sawo",
+   "baju": {
+    "id": "koko",
+    "warna": [
+     "#f3ead6",
+     "#8a6a3f"
+    ]
+   },
+   "celana": "sarung",
+   "sepatu": "sandal-jepit",
+   "rambut": {
+    "id": "botak-tengah",
+    "warna": "#d9d6d0"
+   },
+   "topi": "blangkon",
+   "aksesoris": [
+    {
+     "id": "jenggot",
+     "warna": [
+      "#e4e0d8"
+     ]
+    },
+    "kacamata-bulat"
+   ]
+  },
+  "suara": {
+   "penyedia": "google",
+   "model": "gemini-3.8-flash-tts",
+   "voice": "Algenib",
+   "gaya": "Mbah Karto, kakek umur tujuh puluh lima tahun. Suara tua, serak, sedikit gemetar, pelan, bijak tapi ngawur, medok Jawa.",
+   "nada": -1
+  },
+  "sampel": "Ini Mbah Karto. Zaman Mbah dulu, kalau kangen itu jalan kaki dua hari. Sampai sana, lupa mau ngapain."
+ },
+ "bang-jupri": {
+  "nama": "Bang Jupri",
+  "peran": "Tukang ojek",
+  "sifat": "Optimis, selalu nyasar, selalu lima menit lagi",
+  "khas": "Lima menit sampe!",
+  "tampilan": {
+   "kulit": "cokelat",
+   "baju": "jaket-ojol",
+   "celana": "jeans",
+   "sepatu": "sandal-gunung",
+   "rambut": "cepak",
+   "topi": "helm-ojol",
+   "aksesoris": [
+    "tas-pinggang"
+   ],
+   "ekspresi": "senang"
+  },
+  "suara": {
+   "penyedia": "google",
+   "model": "gemini-3.8-flash-tts",
+   "voice": "Sadachbia",
+   "gaya": "Bang Jupri, tukang ojek online umur tiga puluhan. Heboh, optimis, bicara cepat, logat Betawi, selalu semangat."
+  },
+  "sampel": "Bang Jupri di sini! Tenang, Kak, ini bukan nyasar, ini lewat jalan pemandangan. Lima menit sampe!"
+ }
+}
