@@ -44,6 +44,17 @@ Ketik: **"pakai ramai-studio, aku mau bikin video"**
 4. Video dibuat, lalu diperiksa dulu sebelum dikirim ke kamu.
 5. Revisi, atau terima caption dan hashtag untuk TikTok dan YouTube Shorts.
 
+Contoh yang bisa diketik:
+
+| Mau apa | Ketik |
+|---|---|
+| Ide dengan tema tertentu | "kasih ide tema kampus, 40 detik" |
+| Pakai ide sendiri | "ceritanya Nanda salah masuk kondangan" |
+| Tambah warga | "masukin Bu Ratna di akhir" |
+| Ubah storyboard | "panel 7, Nanda lebih kaget" |
+| Ubah video | "musik kecilin, kalimat ke-9 ulang suaranya" |
+| Ganti kanal | "watermark-nya @namakanalku" |
+
 ## Isi aset
 
 | Jenis | Jumlah | | Jenis | Jumlah |
@@ -119,15 +130,17 @@ Daftar lengkap item: [references/daftar.md](references/daftar.md)
 
 ## API key Speko (opsional)
 
+- Buat key di [platform.speko.dev](https://platform.speko.dev/agents/keys).
 - Claude Code cloud: AI akan memunculkan formulir aman untuk `api.speko.dev`.
 - Tempat lain: isi variabel lingkungan `SPEKO_API_KEY`.
 - Jangan menaruh key di file, repo, atau chat publik.
 
-Biaya sekitar 1-2 sen dolar per episode dengan Gemini 3.8 Flash TTS (diuji Desember 2026).
+Biaya sekitar 2-3 sen dolar per episode dengan Gemini 3.8 Flash TTS (diuji Desember 2026).
 
 ## Ganti kanal dan tokoh
 
-- Nama kanal dan tokoh tetap: [references/profil.md](references/profil.md)
+- Nama kanal dan selera gaya: [references/profil.md](references/profil.md)
+- Warga tetap dan suaranya: [references/warga.md](references/warga.md)
 - Format naskah: [references/arahan.md](references/arahan.md)
 - Menambah baju, barang, atau latar: [references/lemari.md](references/lemari.md)
 

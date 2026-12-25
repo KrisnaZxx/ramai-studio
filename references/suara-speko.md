@@ -19,7 +19,7 @@ python3 suara.py buat 9 13     # ulangi kalimat adegan 9 dan 13 saja
 python3 suara.py suara         # daftar suara yang cocok untuk bahasa Indonesia
 ```
 
-Kalimat yang tidak berubah tidak dibuat ulang, jadi tidak ditagih lagi. Satu episode 25 kalimat memakan sekitar 25 detik dan 1-2 sen dolar (Gemini 3.8 Flash TTS). Sebutkan pemakaian dan sisa saldonya setelah selesai.
+Kalimat yang tidak berubah tidak dibuat ulang, jadi tidak ditagih lagi. Satu episode 25 kalimat memakan sekitar satu menit dan 2-3 sen dolar (Gemini 3.8 Flash TTS). Sebutkan pemakaian dan sisa saldonya setelah selesai.
 
 ## Mengatur suara tokoh
 
