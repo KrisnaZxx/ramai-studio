@@ -119,7 +119,7 @@ Dibuat otomatis oleh `scripts/lemari.cjs daftar`. Jangan diedit manual.
 | `botak` | Botak | cowok, lucu | #2a2029 |
 | `botak-tengah` | Botak tengah | cowok, bapak, lucu | #5a5560 |
 
-## topi (21)
+## topi (22)
 
 | id | nama | tag | warna bawaan |
 |---|---|---|---|
@@ -142,6 +142,7 @@ Dibuat otomatis oleh `scripts/lemari.cjs daftar`. Jangan diedit manual.
 | `mahkota` | Mahkota | lucu, keren | #f3c22f #d62f4b |
 | `pesta` | Topi pesta | lucu, pesta | #ff5d8f #ffd23f #3ec6e0 |
 | `santa` | Topi Santa | pesta, dingin | #d62f3a #f7f4ee |
+| `busa` | Busa sampo | lucu, rumah | #ffffff |
 | `bandana` | Bandana | keren, olahraga | #c62839 #f7f4ee |
 | `tudung` | Tudung hoodie dipakai | santai, malam | #f07f1f |
 
@@ -181,7 +182,7 @@ Dibuat otomatis oleh `scripts/lemari.cjs daftar`. Jangan diedit manual.
 | `gelang` | Gelang warna-warni | tangan, santai | #ff5d8f #ffd23f #3ec6e0 |
 | `sarung-tinju` | Sarung tinju | tangan, olahraga, lucu | #d62f3a #f7f4ee |
 
-## barang (44)
+## barang (47)
 
 | id | nama | tag | warna bawaan |
 |---|---|---|---|
@@ -197,6 +198,9 @@ Dibuat otomatis oleh `scripts/lemari.cjs daftar`. Jangan diedit manual.
 | `kopi` | Kopi cup | minum | #f7f4ee #7a4a2a |
 | `es-teh` | Es teh plastik | minum, lokal | #c9691f #d62f3a |
 | `boba` | Boba | minum | #d9a878 #ff7ab8 |
+| `gayung` | Gayung | rumah, lokal | #ffc93c |
+| `ember` | Ember | rumah, lokal | #3b7de0 |
+| `casan` | Casan HP | gadget | #e23b3b |
 | `galon` | Galon air (properti set) | rumah, lokal | #6fb9ea #2f6fd6 |
 | `gas-melon` | Tabung gas melon (properti set) | rumah, dapur, lokal | #7ac74f #aeb6c4 |
 | `seblak` | Mangkok seblak / mie | makan, lokal | #f7f4ee #d9413b #e8742a |
@@ -242,7 +246,7 @@ Dibuat otomatis oleh `scripts/lemari.cjs daftar`. Jangan diedit manual.
 
 `anak-kos`, `mahasiswa`, `mahasiswi`, `siswa-sd`, `siswa-sma`, `siswi-sma`, `ojol`, `bapak-bapak`, `ibu-kos`, `hijaber`, `kondangan-cowok`, `kondangan-cewek`, `kantoran`, `bos`, `gamer`, `tukang`, `petani`, `koki`, `sultan`, `pesepakbola`, `wisudawan`, `pahlawan`
 
-## latar (26)
+## latar (28)
 
 | id | nama | jenis | tag | waktu bawaan | varian warna | teks bawaan |
 |---|---|---|---|---|---|---|
@@ -259,7 +263,9 @@ Dibuat otomatis oleh `scripts/lemari.cjs daftar`. Jangan diedit manual.
 | `rumah-sakit` | Kamar rumah sakit | dalam ruang | drama | siang | 2 | - |
 | `kondangan` | Pelaminan / kondangan | dalam ruang | pesta, lokal | siang | 3 | HAPPY WEDDING |
 | `gang` | Gang perkampungan | luar ruang | jalan, lokal | siang | 3 | - |
-| `teras-kos` | Teras kos-kosan | luar ruang | kos, lokal | siang | 3 | KOS BU TEJO |
+| `lorong-kos` | Lorong antre kamar mandi | dalam ruang | kos, lokal | pagi | 1 | KAMAR MANDI |
+| `kamar-mandi` | Kamar mandi kos | dalam ruang | kos, rumah | pagi | 1 | - |
+| `teras-kos` | Teras kos-kosan | luar ruang | kos, lokal | siang | 3 | KOS BU RATNA |
 | `jalan-raya` | Pinggir jalan kota | luar ruang | jalan, kota | siang | 2 | HALTE |
 | `taman` | Taman kota | luar ruang | santai, romantis | siang | 3 | - |
 | `sekolah` | Halaman sekolah | luar ruang | sekolah | pagi | 2 | SMA HARAPAN JAYA |

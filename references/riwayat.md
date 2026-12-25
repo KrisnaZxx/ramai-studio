@@ -20,3 +20,11 @@ Bagas masih bernama Krisna, dan Nanda masih memakai kupluk kuning, sampai episod
 
 - Utang dan uang pinjaman: sudah dua kali berturut-turut, beri jarak beberapa episode
 - Kejutan "Nanda dirugikan dan telat sadar": sudah dua kali, giliran arah lain
+
+## Tambahan
+
+| No | Judul | Masalah | Kejutan | Tempat |
+|---|---|---|---|---|
+| 20 | Antre Mandi Nomor Satu | Bagas merebut antrean mandi pertama, airnya mati | dia sendiri yang mencabut colokan pompa buat ngecas; jadi nomor satu nimba, nomor duanya juga dia | lorong kos, kamar mandi |
+
+Ditawarkan, tidak dipilih: Hitung Mundur (tahun baru salah tanggal), Perpisahan (kardus ternyata barang Nanda), Tutorial Angkat Galon (galon kosong), Maling Pos Ronda (saling kira maling), Wali Murid Palsu (gurunya guru Bagas), Puasa HP (Mbah Karto viral), Minta Maaf (Maya sakit gigi), Pasien OTW (Bang Jupri nyasar ke rumah sakit)
