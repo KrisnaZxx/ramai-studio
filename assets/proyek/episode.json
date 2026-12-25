@@ -4,16 +4,16 @@
  "durasi": 16,
  "musik": "santai",
  "tokoh": [
-  "krisna",
+  "bagas",
   "nanda"
  ],
  "adegan": [
   {
-   "tokoh": "krisna",
+   "tokoh": "bagas",
    "teks": "Nanda, pinjem seratus ribu dong.",
    "latar": "kamar-kos",
    "ekspresi": {
-    "krisna": "senang",
+    "bagas": "senang",
     "nanda": "netral"
    },
    "lirik": {
@@ -42,11 +42,11 @@
    }
   },
   {
-   "tokoh": "krisna",
+   "tokoh": "bagas",
    "teks": "Bayar utang.",
    "ekspresi": "malu",
    "pose": {
-    "krisna": {
+    "bagas": {
      "ka": [
       -2.75,
       -0.1
@@ -61,12 +61,12 @@
    "jeda": 0.2
   },
   {
-   "tokoh": "krisna",
+   "tokoh": "bagas",
    "teks": "Ke lu.",
    "ekspresi": "licik",
    "shot": "sangat-dekat",
    "pose": {
-    "krisna": null
+    "bagas": null
    },
    "jeda": 0.3
   },
@@ -84,15 +84,15 @@
      "warna": "#17a398",
      "daftar": [
       [
-       "Krisna",
+       "Bagas",
        "Rp100.000"
       ],
       [
-       "Krisna",
+       "Bagas",
        "(seblak)"
       ],
       [
-       "Krisna",
+       "Bagas",
        "(janji besok)"
       ]
      ]
@@ -108,7 +108,7 @@
    "shot": "dua",
    "ekspresi": {
     "nanda": "malas",
-    "krisna": "senang"
+    "bagas": "senang"
    },
    "hening": true
   },
@@ -140,14 +140,14 @@
    }
   },
   {
-   "tokoh": "krisna",
+   "tokoh": "bagas",
    "teks": "Nih, lunas ya!",
    "ekspresi": "licik",
    "barang": {
     "nanda": {
      "ki": null
     },
-    "krisna": {
+    "bagas": {
      "ka": {
       "id": "uang",
       "teks": "20",
@@ -163,7 +163,7 @@
     "kata": 2,
     "ekspresi": "tertawa",
     "pose": {
-     "krisna": {
+     "bagas": {
       "ka": [
        -1.4,
        0.02
@@ -174,10 +174,10 @@
   },
   {
    "tokoh": "nanda",
-   "teks": "Makasih, Kris!",
+   "teks": "Makasih, Bagas!",
    "ekspresi": "tertawa",
    "barang": {
-    "krisna": {
+    "bagas": {
      "ka": null
     },
     "nanda": {
@@ -192,7 +192,7 @@
     }
    },
    "pose": {
-    "krisna": null
+    "bagas": null
    },
    "jeda": 0.2
   },
@@ -232,7 +232,7 @@
   },
   {
    "tokoh": "nanda",
-   "teks": "Krisna!",
+   "teks": "Bagas!",
    "ekspresi": {
     "nanda": "marah"
    },
@@ -257,7 +257,7 @@
     "miring": -0.03
    },
    "posisi": {
-    "krisna": [
+    "bagas": [
      -1.9,
      -0.9
     ],
@@ -268,7 +268,7 @@
     ]
    },
    "gerak": {
-    "krisna": {
+    "bagas": {
      "ke": [
       [
        -2.92,

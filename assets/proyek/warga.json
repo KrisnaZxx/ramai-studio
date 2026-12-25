@@ -1,6 +1,6 @@
 {
- "krisna": {
-  "nama": "Krisna",
+ "bagas": {
+  "nama": "Bagas",
   "peran": "Tokoh utama",
   "sifat": "Pede, banyak akal, selalu punya alasan",
   "khas": "Tenang, gua punya ide.",
@@ -41,7 +41,7 @@
    "voice": "Charon",
    "gaya": "Cowok dua puluhan, pede dan tengil, banyak akal. Ngobrol santai logat Jakarta, tempo cepat, meyakinkan."
   },
-  "sampel": "Halo, gua Krisna. Telat itu bukan salah gua, jamnya aja yang kecepetan. Tenang, gua punya ide!"
+  "sampel": "Halo, gua Bagas. Telat itu bukan salah gua, jamnya aja yang kecepetan. Tenang, gua punya ide!"
  },
  "nanda": {
   "nama": "Nanda",
@@ -51,40 +51,31 @@
   "tampilan": {
    "kulit": "kuning",
    "baju": {
-    "id": "crewneck",
+    "id": "hoodie",
     "warna": [
      "#17a398",
-     "#0d6f68",
      "#fff4e6"
     ],
     "teks": "N"
    },
    "celana": {
-    "id": "pendek",
+    "id": "jogger",
     "warna": [
-     "#e8d2a6"
+     "#5b6475",
+     "#fff4e6"
     ]
    },
    "sepatu": {
-    "id": "sandal-jepit",
-    "warna": [
-     "#ffc93c"
-    ]
+    "id": "slip-on"
    },
    "rambut": {
-    "id": "acak",
-    "warna": "#5b3323"
-   },
-   "topi": {
-    "id": "beanie",
-    "warna": [
-     "#ffc93c",
-     "#e8a91c"
-    ]
+    "id": "keriting",
+    "warna": "#3d2418"
    },
    "aksesoris": [
-    "kacamata-bulat"
-   ]
+    "tws"
+   ],
+   "ekspresi": "senang"
   },
   "suara": {
    "penyedia": "google",
@@ -92,7 +83,7 @@
    "voice": "Puck",
    "gaya": "Cowok dua puluhan, polos, baik, agak lemot. Ngobrol santai logat Jakarta, suara cowok muda yang ringan."
   },
-  "sampel": "Halo, gua Nanda. Kata Krisna ini cuma sebentar. Itu tiga jam yang lalu. Perasaan gua ga enak."
+  "sampel": "Halo, gua Nanda. Kata Bagas ini cuma sebentar. Itu tiga jam yang lalu. Perasaan gua ga enak."
  },
  "bu-yati": {
   "nama": "Bu Yati",
@@ -300,7 +291,7 @@
    "gaya": "Ical, anak laki-laki SD umur delapan tahun. Suara anak kecil, ceria, polos, terlalu jujur, semangat.",
    "nada": 3
   },
-  "sampel": "Aku Ical, kelas dua! Tadi Kak Krisna bilang jangan bilang siapa-siapa. Tapi kata Mama, bohong itu dosa!"
+  "sampel": "Aku Ical, kelas dua! Tadi Kak Bagas bilang jangan bilang siapa-siapa. Tapi kata Mama, bohong itu dosa!"
  },
  "mbah-karto": {
   "nama": "Mbah Karto",

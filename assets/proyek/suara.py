@@ -3,8 +3,8 @@
   python3 suara.py taksir                              perkiraan durasi dari naskah
   python3 suara.py naskah                              teks siap tempel ke TTS, satu kotak per tokoh
   python3 suara.py buat                                buat semua suara lewat Speko AI, cek, dan ulangi yang salah (nomor adegan opsional: buat 9 13)
-  python3 suara.py cek krisna=a.mp3 nanda=b.mp3        cek isi rekaman, potong per kalimat, cari waktu tiap kata (satu file campuran: semua=a.mp3)
-  python3 suara.py cek "krisna#9=c.mp3"                ganti satu kalimat saja (nomor adegan 9), yang lain tetap
+  python3 suara.py cek bagas=a.mp3 nanda=b.mp3        cek isi rekaman, potong per kalimat, cari waktu tiap kata (satu file campuran: semua=a.mp3)
+  python3 suara.py cek "bagas#9=c.mp3"                ganti satu kalimat saja (nomor adegan 9), yang lain tetap
   python3 suara.py sampel [id warga...]                contoh suara tiap warga -> suara/sampel/
   python3 suara.py periksa                             periksa hasil/video.mp4: teknis, volume, dialog, tata letak, lembar gambar
   python3 suara.py efek                                daftar efek, musik, suasana
@@ -13,12 +13,12 @@ import sys,os,re,json,glob,wave,subprocess,numpy as np
 D=os.path.dirname(os.path.abspath(__file__))+'/';SR=44100;FPS=30
 EP=json.load(open(D+'episode.json'));AD=EP['adegan']
 WG=json.load(open(D+'warga.json')) if os.path.exists(D+'warga.json') else {}
-def tokoh_lengkap(T):   # ["krisna","bu-yati"] atau {"yati":"bu-yati"} atau {"yati":{"dari":"bu-yati","topi":...}} -> konfigurasi penuh dari warga.json
+def tokoh_lengkap(T):   # ["bagas","bu-yati"] atau {"yati":"bu-yati"} atau {"yati":{"dari":"bu-yati","topi":...}} -> konfigurasi penuh dari warga.json
     o={}
     for n,c in ({x:x for x in T} if isinstance(T,list) else T).items():
         c={'dari':c} if isinstance(c,str) else dict(c);d=c.pop('dari',None)
         if d and d not in WG: sys.exit(f'warga "{d}" tidak ada. Pilihan: {", ".join(WG)}')
-        o[n]={**(WG[d]['tampilan'] if d else {}),**({'suara':WG[d]['suara']} if d else {}),**c}
+        o[n]={**(WG[d]['tampilan'] if d else {}),**({'suara':{**WG[d]['suara'],'warga':d}} if d else {}),**c}
     return o
 TK=EP['tokoh']=tokoh_lengkap(EP['tokoh'])
 dlg=[i for i,e in enumerate(AD) if e.get('teks')]
@@ -291,14 +291,17 @@ def periksa(f):
         if not aman(float(t)): M.append(f'layar hitam di {float(t):.1f} dtk')
     for t in re.findall(r'freeze_start: ([\d.]+)',r):
         if not aman(float(t)): M.append(f'gambar diam/macet mulai {float(t):.1f} dtk')
-    for t in re.findall(r'silence_start: ([\d.]+)',r): M.append(f'sunyi total mulai {float(t):.1f} dtk')
+    for t in re.findall(r'silence_start: ([\d.]+)',r):
+        sg=[g['i'] for g in J['segmen'] if g['mulai']<=float(t)+.4];sengaja=sg and (AD[sg[-1]].get('hening') or AD[sg[-1]].get('musik') is False)
+        (ok if sengaja else M).append(f'sunyi mulai {float(t):.1f} dtk'+(' (memang diatur hening)' if sengaja else ''))
     R=pengenal()
     if R and a and not J.get('draf'):
         H,eks=cocokkan(dlg,dengar(R,f));jl=[x for x in H if x['cocok']<.6]
         for x in jl: M.append(f"dialog adegan {x['i']+1} kurang jelas di video akhir: \"{AD[x['i']]['teks']}\" terdengar \"{x['terdengar']}\"")
         for x in H:
             q=next(d for d in J['dialog'] if d['i']==x['i'])
-            if x['awal'] is not None and x['cocok']>=.6 and abs(x['awal']-q['mulai']-.05)>.45: M.append(f"dialog adegan {x['i']+1} meleset {x['awal']-q['mulai']:+.1f} dtk dari gambarnya")
+            gs=[w-q['mulai']-t for w,(_,t) in zip(x['kata'],[k for b in q['baris'] for k in b]) if w is not None];gs=float(np.median(gs)) if gs else 0   # median semua kata, supaya satu huruf yang salah dengar tidak dihitung meleset
+            if x['cocok']>=.6 and abs(gs)>.45: M.append(f"dialog adegan {x['i']+1} meleset {gs:+.1f} dtk dari gambarnya")
         ok.append(f'{len(H)-len(jl)} dari {len(H)} dialog terdengar jelas di atas musik')
     else: ok.append('isi dialog tidak bisa dicek di sini')
     t=sh('node',D+'render.cjs','--tata');T=json.load(open(D+'hasil/tata.json')) if t.returncode==0 else None
@@ -324,6 +327,26 @@ def taksir():
         if len(kata(i))>12: print(f'  adegan {i+1}: {len(kata(i))} kata, sebaiknya dipecah')
 # ---------- Speko AI ----------
 SPEKO=os.environ.get('SPEKO_URL','https://api.speko.dev')
+import threading
+_ciri={};_kunci=threading.Lock()
+def ciri(f):   # sidik suara, untuk memastikan warga terdengar seperti orang yang sama di setiap episode
+    with _kunci:
+        if 'X' not in _ciri:
+            try:
+                import sherpa_onnx;_ciri['X']=sherpa_onnx.SpeakerEmbeddingExtractor(sherpa_onnx.SpeakerEmbeddingExtractorConfig(model=MODEL+'/ciri-suara.onnx',num_threads=2)) if os.path.exists(MODEL+'/ciri-suara.onnx') else None
+            except Exception: _ciri['X']=None
+        X=_ciri['X']
+        if not X: return None
+        a=baca(f,16000).astype(np.float32);s=X.create_stream();s.accept_waveform(16000,a);s.input_finished()
+        if not X.is_ready(s): return None
+        v=np.array(X.compute(s));return v/np.linalg.norm(v)
+def patokan(w):   # sampel yang sudah disetujui
+    f=(ASET or '')+f'warga/{w}.mp3'
+    if w and w not in _ciri: _ciri[w]=ciri(f) if ASET and os.path.exists(f) else None
+    return _ciri.get(w)
+def mirip(f,w):
+    r=patokan(w);v=ciri(f) if r is not None else None
+    return None if v is None else float(r@v)
 def geser_nada(f,n):   # n = setengah nada; suara anak kecil +3, kakek -1
     if not n: return
     k=2**(n/12);t=f+'.n.wav'
@@ -339,16 +362,16 @@ def sampel(siapa):   # contoh suara tiap warga -> suara/sampel/<id>.mp3
         for c in range(6):
             kode,b,ct,er=speko('/v1/synthesize',dict(text=w['sampel'],intent=dict(language='id'),voice=v['voice'],model=v['model'],instructions=v['gaya']+' Tempo ngobrol wajar, tanpa jeda panjang.',constraints=dict(allowedProviders=dict(tts=[v['penyedia']]))))
             if kode!='200': time.sleep(2);continue
-            f=f'{D}suara/sampel/{n}.{c}.wav';ke_wav(b,ct,f);geser_nada(f,v.get('nada'));e=huruf(w['sampel']);h=[(x,0) for x,_ in dengar(R,f) if x.isalpha()] if R else [];sk=sum(x is not None for x in sejajar(e,h))/len(e) if R else 1
+            f=f'{D}suara/sampel/{n}.{c}.wav';ke_wav(b,ct,f);geser_nada(f,v.get('nada'));e=huruf(w['sampel']);h=[(x,0) for x,_ in dengar(R,f) if x.isalpha()] if R else [];sk=min(.97,sum(x is not None for x in sejajar(e,h))/len(e)) if R else 1;m=mirip(f,n);sk+=.6*min(m,.85) if m is not None else 0
             if sk>baik[0]:
                 if baik[1]: os.remove(baik[1])
                 baik=(sk,f)
             else: os.remove(f)
-            if sk>=.93: break
+            if (sk>=.93 if m is None else c>=3): break
         if not baik[1]: return n,None
-        subprocess.run(['ffmpeg','-v','error','-y','-i',baik[1],'-af','silenceremove=start_periods=1:start_threshold=-50dB,loudnorm=I=-16:TP=-1.5','-ar','44100','-c:a','libmp3lame','-q:a','3',f'{D}suara/sampel/{n}.mp3'],check=True);os.remove(baik[1]);return n,round(baik[0]*100)
+        subprocess.run(['ffmpeg','-v','error','-y','-i',baik[1],'-af','silenceremove=start_periods=1:start_threshold=-50dB,loudnorm=I=-16:TP=-1.5','-ar','44100','-c:a','libmp3lame','-q:a','3',f'{D}suara/sampel/{n}.mp3'],check=True);m=mirip(baik[1],n);os.remove(baik[1]);return n,'beres' if m is None else f'kemiripan dengan patokan {m:.2f}'
     with ThreadPoolExecutor(4) as p:
-        for n,s in p.map(satu,siapa or list(WG)): print(f'{n}: '+(f'{s}% cocok, suara/sampel/{n}.mp3' if s else 'GAGAL'))
+        for n,s in p.map(satu,siapa or list(WG)): print(f'{n}: '+(f'{s}, suara/sampel/{n}.mp3' if s else 'GAGAL'))
 def speko(jalur,isi=None):
     # Key dari SPEKO_API_KEY, atau disisipkan jaringan cloud. Dikirim lewat stdin curl supaya tidak muncul di daftar proses, dan tidak pernah ditulis ke berkas.
     k=os.environ.get('SPEKO_API_KEY','').strip();cfg=f'url = "{SPEKO}{jalur}"\n'+(f'header = "Authorization: Bearer {k}"\n' if k else '')
@@ -375,10 +398,10 @@ def buat(nomor):
         gy=(v.get('gaya','')+' Untuk kalimat ini: '+(e.get('gaya') or RASA.get(eks.get(e['tokoh'],''),'santai'))+'. Tempo ngobrol cepat seperti bercanda dengan teman, kata-kata nyambung tanpa jeda.').strip()
         q=dict(text=e.get('tts',e['teks']),intent=dict(language=EP.get('bahasa','id')),voice=v['voice'],model=v.get('model','gemini-3.8-flash-tts'),instructions=gy,constraints=dict(allowedProviders=dict(tts=[v.get('penyedia','google')])));kc=hashlib.sha1((json.dumps(q,sort_keys=True)+(f"n{v['nada']}" if v.get('nada') else '')).encode()).hexdigest()[:12];tugas.append((i,q,f'{D}suara/speko/{i+1:02d}-{kc}.wav'))
     def satu(t):
-        i,q,f=t
+        i,q,f=t;v=TK[AD[i]['tokoh']]['suara']
         if os.path.exists(f) and not nomor: return i,f,None,0
-        baik=(-1,None);n=0;gal=''
-        for _ in range(5):
+        baik=(-9,None);n=0;gal=''
+        for _ in range(8):
             kode,b,ct,er=speko('/v1/synthesize',q)
             if kode!='200':
                 gal=f'kode {kode} '+(b[:160].decode(errors='ignore') if b[:1]==b'{' else er)
@@ -389,11 +412,12 @@ def buat(nomor):
             else: sk=1
             z=baca(tm+'.wav');en=energi(z);pj=float(np.sum(en>.06*np.percentile(en,95)))/100   # lama bersuara, tanpa hening
             sk-=min(.5,max(0,pj/(taksiran(i)*1.2+.2)-1)*.6)   # ucapan melar kalah dari yang luwes
-            if sk>baik[0]:
+            m=mirip(tm+'.wav',v.get('warga'));cukup=m is None or m>=(.5 if pj>=1.1 else .44);nl=sk if m is None else min(sk,.92)+.9*min(m,.66)   # benar ucapannya dan tetap terdengar seperti dirinya
+            if nl>baik[0]:
                 if baik[1]: os.remove(baik[1])
-                baik=(sk,tm+'.wav')
+                baik=(nl,tm+'.wav')
             else: os.remove(tm+'.wav')
-            if sk>=.8 or n>=3: break
+            if (sk>=.8 and cukup) or n>=(3 if m is None else 5): break
         if not baik[1]: return i,None,gal,n
         for l in glob.glob(f'{D}suara/speko/{i+1:02d}-*.wav'):
             if l!=baik[1]: os.remove(l)
@@ -403,6 +427,9 @@ def buat(nomor):
     for i,g in gagal: print(f'GAGAL adegan {i+1}: {g}')
     print('dibuat',sum(n for *_,n in H),'kali untuk',len(H),'kalimat')
     if any(f for _,f,_,_ in H): cek([f"{AD[i]['tokoh']}#{i+1}={f}" for i,f,_,_ in H if f])
+    MM=[(mirip(f,TK[AD[i]['tokoh']]['suara'].get('warga')),i) for i,f,_,_ in H if f];MM=[x for x in MM if x[0] is not None]
+    if MM:
+        lm=[f"{i+1} ({m:.2f})" for m,i in sorted(MM) if m<.4];print(f'kemiripan suara warga dengan patokannya: rata-rata {np.mean([m for m,_ in MM]):.2f}'+(f"; paling jauh: adegan {', '.join(lm)}" if lm else ', semua konsisten'))
     k,b,*_=speko('/v1/credits/balance')
     if k=='200' and saldo is not None: s2=json.loads(b).get('balanceUsd');print(f'terpakai {saldo-s2:.3f} USD, sisa {s2:.2f} USD')
 def suara_speko():

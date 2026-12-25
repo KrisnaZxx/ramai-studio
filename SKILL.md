@@ -1,6 +1,6 @@
 ---
 name: ramai-studio
-description: Membuat video pendek komedi 3D (TikTok/Shorts/Reels) bergaya karakter kotak ala avatar Roblox dari ide sampai siap unggah - menawarkan banyak ide, menulis naskah, membuat suara tokoh otomatis lewat Speko AI (atau menyiapkan teks untuk Gemini TTS), mengecek ucapannya, membuat storyboard, merender video dengan caption karaoke dan watermark, memeriksa hasilnya, lalu menulis caption posting dan hashtag. Berisi lemari baju, rambut, topi, aksesoris, barang, ekspresi, dan 26 latar khas Indonesia (kamar kos, warteg, gang, sekolah, angkringan). Pakai skill ini saat pengguna baru mengunggah atau menyebut skill ini, ingin membuat video/animasi/konten/episode baru, menyebut Krisna, Nanda, atau @ramaisebelum, memberi API key Speko atau file TTS untuk video, minta revisi video, atau minta karakter, kostum, figuran, barang, atau latar 3D, walaupun nama skill tidak disebut.
+description: Membuat video pendek komedi 3D (TikTok/Shorts/Reels) bergaya karakter kotak ala avatar Roblox dari ide sampai siap unggah - menawarkan banyak ide, menulis naskah, membuat suara tokoh otomatis lewat Speko AI (atau menyiapkan teks untuk Gemini TTS), mengecek ucapannya, membuat storyboard, merender video dengan caption karaoke dan watermark, memeriksa hasilnya, lalu menulis caption posting dan hashtag. Berisi lemari baju, rambut, topi, aksesoris, barang, ekspresi, dan 26 latar khas Indonesia (kamar kos, warteg, gang, sekolah, angkringan). Pakai skill ini saat pengguna baru mengunggah atau menyebut skill ini, ingin membuat video/animasi/konten/episode baru, menyebut Bagas, Nanda, Krisna, atau @ramaisebelum, memberi API key Speko atau file TTS untuk video, minta revisi video, atau minta karakter, kostum, figuran, barang, atau latar 3D, walaupun nama skill tidak disebut.
 ---
 
 # Ramai Studio
@@ -76,14 +76,14 @@ Beri setelan umum satu kali saja, lalu minta pengguna mengirim **satu file per t
 Untuk file yang dikirim pengguna:
 
 ```bash
-python3 suara.py cek krisna=<file> nanda=<file>
+python3 suara.py cek bagas=<file> nanda=<file>
 ```
 
 Alat ini mendengarkan isi rekaman, membandingkannya dengan naskah, memotong per kalimat, dan mencari waktu tiap kata. Tentukan sendiri mana file milik siapa dari namanya; kalau tertukar, alat membetulkannya.
 
 - **Semua ok:** beri tahu singkat, lalu langsung render tanpa bertanya lagi.
 - **PERIKSA:** nilai sendiri dari kolom "terdengar". Beda ejaan yang bunyinya sama ("ka elu" untuk "ke lu") boleh diterima. Kata yang memang berbeda, tanyakan.
-- **HILANG/SALAH, TAMBAHAN, UJUNG TERPOTONG, atau file tokoh belum ada:** jangan render. Jelaskan kalimat mana yang bermasalah dan apa yang terdengar, lalu tawarkan dua jalan: buat ulang (`buat <nomor>` di jalur Speko, atau kirim ulang; cukup kalimat itu saja, pasang dengan `cek "krisna#9=<file>"`) atau pakai apa adanya dengan mengubah teks di naskah.
+- **HILANG/SALAH, TAMBAHAN, UJUNG TERPOTONG, atau file tokoh belum ada:** jangan render. Jelaskan kalimat mana yang bermasalah dan apa yang terdengar, lalu tawarkan dua jalan: buat ulang (`buat <nomor>` di jalur Speko, atau kirim ulang; cukup kalimat itu saja, pasang dengan `cek "bagas#9=<file>"`) atau pakai apa adanya dengan mengubah teks di naskah.
 
 Kamu tidak bisa menilai enak tidaknya suara, hanya isinya. Katakan itu, dan minta pengguna mendengarkan saat videonya jadi.
 

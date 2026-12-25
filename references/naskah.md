@@ -29,7 +29,7 @@ Hindari menertawakan fisik, agama, suku, atau musibah orang; lelucon datang dari
 - Tulis angka dengan huruf ("seratus ribu") supaya TTS dan pengecek suara tidak salah.
 - Hindari singkatan dan kata asing yang mudah salah dibaca TTS. Tulis sesuai bunyinya bila perlu ("we-a" untuk WA) lewat isian `tts`.
 - Beda tokoh, beda cara bicara. Penonton harus bisa menebak siapa yang bicara tanpa melihat.
-- Panggil tokoh dengan nama yang enak didengar dan jelas diucapkan TTS. Nanda selalu dipanggil "Nanda", jangan disingkat "Nan".
+- Panggil tokoh dengan nama yang enak didengar dan jelas diucapkan TTS. Nanda selalu dipanggil "Nanda" dan Bagas "Bagas", jangan disingkat "Nan" atau "Gas" kecuali memang jadi leluconnya.
 - Jangan menjelaskan leluconnya.
 
 ## Ukuran
@@ -52,8 +52,8 @@ Dua atau tiga tokoh paling pas. Setiap tokoh tambahan berarti satu file suara la
 
 | No | Tokoh | Dialog | Yang terlihat |
 |---|---|---|---|
-| 1 | Krisna | Nanda, pinjem seratus ribu dong. | Nanda sibuk main HP |
+| 1 | Bagas | Nanda, pinjem seratus ribu dong. | Nanda sibuk main HP |
 | 2 | Nanda | Buat apa? | |
-| - | | *(hening sebentar)* | HP Nanda: catatan utang Krisna |
+| - | | *(hening sebentar)* | HP Nanda: catatan utang Bagas |
 
 Adegan tanpa dialog tetap ditulis supaya pengguna bisa membayangkan. Jangan perlihatkan istilah teknis seperti nama shot atau id item.

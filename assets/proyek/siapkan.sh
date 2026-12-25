@@ -17,5 +17,7 @@ M="${LEMARI_ASR:-$HOME/.cache/lemari-asr}"; N=sherpa-onnx-omnilingual-asr-1600-l
 ( cek() { python3 -c "import $1" 2>/dev/null; }; cek numpy || pip install -q numpy >/dev/null 2>&1 || pip install -q --break-system-packages numpy >/dev/null 2>&1; cek sherpa_onnx || pip install -q sherpa-onnx >/dev/null 2>&1 || pip install -q --break-system-packages sherpa-onnx >/dev/null 2>&1
   cek numpy && echo "OK: pengolah suara" || echo "GAGAL: numpy"
   [ -f "$M/$N/model.int8.onnx" ] || { mkdir -p "$M" && curl -fsSL --retry 2 --connect-timeout 15 "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/$N.tar.bz2" 2>/dev/null | tar xj -C "$M" 2>/dev/null; }
+  [ -s "$M/ciri-suara.onnx" ] || { mkdir -p "$M"; curl -fsSL --retry 2 --connect-timeout 15 -o "$M/ciri.tmp" "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx" 2>/dev/null && mv "$M/ciri.tmp" "$M/ciri-suara.onnx"; }
+  [ -s "$M/ciri-suara.onnx" ] && cek sherpa_onnx && echo "OK: penjaga suara warga" || echo "TERBATAS: penjaga suara warga tidak bisa dipasang; suara tetap memakai pilihan yang sama, tapi kemiripannya tidak diukur."
   [ -f "$M/$N/model.int8.onnx" ] && cek sherpa_onnx && echo "OK: pengecek isi suara" || echo "TERBATAS: pengecek isi suara tidak bisa dipasang; suara tetap dipotong otomatis, tapi isinya tidak dicek dan caption kuning hanya perkiraan." ) &
 wait; [ $KURANG = 0 ] && echo "Proyek siap: $P"

@@ -112,6 +112,7 @@ Rekaman dan alat musik asli, bukan bunyi buatan kode. File: [efek](assets/suara/
 - Efek komedi, drama, uang, HP, pintu, dapur, langkah kaki, kentongan, kendang, gong
 - Musik: santai, kocak, licik, kejar, dangdut, tegang, haru, sedih
 - Suasana tempat otomatis: burung, jangkrik, keramaian, angin
+- Sampel suara 10 warga: [assets/suara/warga](assets/suara/warga)
 - Bisa pakai efek dan musik sendiri: kirim filenya ke AI
 
 Daftar lengkap item: [references/daftar.md](references/daftar.md)

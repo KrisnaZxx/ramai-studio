@@ -10,12 +10,12 @@ Profil ini milik pemilik kanal @ramaisebelum. Kalau pengguna menyebut kanal atau
 
 Konfigurasi lengkapnya ada di `assets/proyek/warga.json`; di `episode.json` cukup tulis namanya.
 
-- **Krisna** (cowok): hoodie merah, rambut belah tengah. Pede, banyak akal, selalu punya alasan.
-- **Nanda** (cowok): crewneck tosca berhuruf N, kupluk kuning, kacamata bulat. Polos, baik, telat sadar. Selalu dipanggil "Nanda", tidak pernah "Nan".
+- **Bagas** (cowok, di episode 1 bernama Krisna): hoodie merah, rambut belah tengah. Pede, banyak akal, selalu punya alasan.
+- **Nanda** (cowok): hoodie tosca berhuruf N, rambut keriting cokelat, jogger abu, TWS. Polos, baik, telat sadar. Selalu dipanggil "Nanda", tidak pernah "Nan".
 
 Penampilan dan suara tetap semua tokoh, termasuk delapan warga lain (Bu Yati, Bu Ratna, Pak Darmo, Maya, Reza, Ical, Mbah Karto, Bang Jupri), ada di `warga.md`.
 
-Baju boleh berganti sesuai cerita, asal warna utamanya tetap merah untuk Krisna dan tosca untuk Nanda.
+Baju boleh berganti sesuai cerita, asal warna utamanya tetap merah untuk Bagas dan tosca untuk Nanda.
 
 ## Selera gaya
 

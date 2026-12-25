@@ -13,7 +13,7 @@ Tulis seperti orang mengetik di HP ke temannya, bukan seperti admin merek.
 
 | Aneh, jangan | Wajar |
 |---|---|
-| Saksikan keseruan Krisna yang meminjam uang kepada Nanda! | minjem duit ke temen buat bayar utang ke temen itu juga |
+| Saksikan keseruan Bagas yang meminjam uang kepada Nanda! | minjem duit ke temen buat bayar utang ke temen itu juga |
 | Siapa nih yang relate dengan kisah ini? Yuk komen di bawah! | tag temen lu yang utangnya ga lunas-lunas |
 | Kelakuan kocak bin ajaib anak kos bikin geleng-geleng kepala! | matematika anak kos emang beda |
 
